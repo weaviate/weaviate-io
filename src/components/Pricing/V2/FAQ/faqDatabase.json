@@ -24,6 +24,10 @@
     "answer": "Yes. Weaviate Cloud is SOC 2 audited, and Enterprise Cloud on AWS is HIPAA compliant. See the <a href=\"https://app.drata.com/trust/6e7c8db4-d0a7-4ed1-90ae-f4710a557ea5\">Trust Portal</a> for details."
   },
   {
+    "question": "Do I need a separate database alongside Weaviate?",
+    "answer": "For most AI workloads, no. Weaviate stores your objects, metadata, and vectors together, so you can search them in one place without syncing your source data to a separate database."
+  },
+  {
     "question": "What if my costs aren't what I expected?",
     "answer": "Contact <a href=\"mailto:support@weaviate.io\">support@weaviate.io</a>, and we'll go through your account with you."
   }
