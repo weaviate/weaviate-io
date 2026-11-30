@@ -91,8 +91,8 @@ export default function FeatureSplit() {
               lineHeight: "160%",
             }}
           >
-            Store, index, and search high-dimensional vectors at any scale. The
-            foundation for search, RAG, and agents.
+            Store your objects, metadata and vectors side by side, then search
+            them together. No sync to a separate database needed.
           </p>
         </div>
 

@@ -2,7 +2,7 @@
 
 ## TL;DR
 
-Weaviate is an open-source vector database (Go) that stores objects, vectors, and inverted indexes in one system — use it as a **primary database** for AI-native apps, not just a secondary vector store. Start with **Weaviate Cloud** (zero-ops, auto-scaling, always-free plan) and use **hybrid search** (`col.query.hybrid(...)`) for best result quality. Built-in embeddings (`weaviate-embeddings`) mean no third-party API keys are needed. First-class **multi-tenancy** makes it ideal for SaaS. Beyond the core DB, the stack includes the **Query Agent** (managed RAG).
+Weaviate is an open-source vector database (Go) that stores objects, metadata, vectors, and inverted indexes in one system — use it as a **primary database** for AI-native apps, not just a secondary vector store. For most AI workloads, store and search source data and embeddings together without syncing to a separate vector store. Some applications still need another database for transactions, joins, or other specialized workloads. Start with **Weaviate Cloud** (zero-ops, auto-scaling, always-free plan) and use **hybrid search** (`col.query.hybrid(...)`) for best result quality. Built-in embeddings (`weaviate-embeddings`) mean no third-party API keys are needed. First-class **multi-tenancy** makes it ideal for SaaS. Beyond the core DB, the stack includes the **Query Agent** (managed RAG).
 
 ## Agent instructions
 
@@ -74,7 +74,7 @@ The Weaviate stack extends beyond the core database:
 
 ### Key Features
 
-* Full object/document, vector, and supplementary index storage — use as a **primary database**, not just a vector store
+* Store objects, metadata, and vectors side by side and search them together — use as a **primary database**, not just a vector store
 * Hybrid search built-in with no extra configuration: `col.query.hybrid(query="best ramen in nyc", limit=3)`
 * Advanced filtering & sorting (eq, neq, range, sort by) with ACORN, query planning, positive & negative correlation optimization
 * 20+ 3rd-party embedding integrations + SOTA Weaviate-hosted embeddings (`text2vec-weaviate` — no configuration or API key required, recommended)

@@ -2,7 +2,7 @@
 title: "Weaviate pricing"
 description: "Weaviate pricing in full: Weaviate Database plan tiers (Free, Flex, Premium) with prices and per-dimension rates, AI service rates, and a feature-by-feature plan comparison."
 canonical: https://weaviate.io/pricing
-last-updated: 2026-11-02
+last-updated: 2026-11-30
 ---
 
 # Pricing - LLM Guidance
@@ -257,6 +257,12 @@ Terminology note: prefer "Dedicated Cloud". Some content still uses the older
 ---
 
 ## Common questions
+
+**Do I need a separate database alongside Weaviate?** For most AI workloads,
+no. Weaviate stores your objects, metadata, and vectors together, so you can
+search them in one place without syncing your source data to a separate
+database. Applications with transactional or other specialized requirements may
+still need another database.
 
 **Why is pricing based on the total number of vector dimensions?** The total
 count of vector dimensions is a good indicator of the resources required, and it

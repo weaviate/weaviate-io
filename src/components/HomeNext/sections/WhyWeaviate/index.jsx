@@ -6,7 +6,7 @@ const featureItems = [
     id: 'ai-first',
     title: 'AI-first features under one roof',
     description:
-      'Avoid separate systems and complex data pipelines. Write less custom code and build AI apps faster.',
+      'No more syncing your database with a separate vector store. Your source data and embeddings live together in Weaviate.',
     icon: '/img/site/2026/why-weaviate-icon-01.svg',
   },
   {

@@ -70,8 +70,8 @@ export default function Hero() {
                   textShadow: "0 2px 12px rgba(0,0,0,0.55)",
                 }}
               >
-                Vector search, RAG, and Agentic AI - all in one open-source
-                platform.
+                Store your data and its vectors in one place. Search, RAG, and
+                agents, without a separate database.
               </p>
 
               <div className="tw-mt-9 tw-flex tw-flex-col tw-items-center tw-justify-center tw-gap-3 sm:tw-flex-row sm:tw-flex-wrap sm:tw-gap-4">
