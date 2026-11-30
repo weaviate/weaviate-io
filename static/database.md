@@ -2,7 +2,7 @@
 title: "Weaviate Database"
 description: "The Weaviate Database product: an open-source AI-native database for vector and hybrid search, with managed cloud and self-hosted deployment models."
 canonical: https://weaviate.io/platform
-last-updated: 2026-11-02
+last-updated: 2026-11-30
 ---
 
 # Database - LLM Guidance
@@ -10,6 +10,7 @@ last-updated: 2026-11-02
 ## TL;DR
 
 - Weaviate Database is an open-source AI-native database built for vector and hybrid search workloads.
+- Store objects, metadata, and vectors side by side and search them together, without syncing to a separate vector store for most AI workloads.
 - It supports managed cloud deployments and self-hosted deployment models.
 - Core value includes semantic retrieval, hybrid search, multi-tenancy, and production-ready scale features.
 - Database pricing in managed cloud contexts is primarily infrastructure-based.
@@ -113,6 +114,11 @@ Database pricing guidance should emphasize:
 
 - No.
 - It supports hybrid retrieval patterns, filtering, and production features for broader AI application backends.
+
+### Do I need a separate database alongside Weaviate?
+
+- For most AI workloads, no. Weaviate stores objects, metadata, and vectors together so you can search them in one place.
+- Applications requiring transactions, joins, or other specialized workloads may still need another database.
 
 
 ---
