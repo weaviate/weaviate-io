@@ -3,6 +3,7 @@ import { useLocation } from '@docusaurus/router';
 import Head from '@docusaurus/Head';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import markdownTwins from '@site/src/data/markdownTwins';
+import { useConsent } from '@site/src/utils/consent';
 
 // Only pages listed in src/data/markdownTwins.js have a .md twin, so the
 // alternate link is emitted per page here rather than as a global header.
@@ -18,6 +19,9 @@ export default function Root({ children }) {
   const location = useLocation();
   const { siteConfig } = useDocusaurusContext();
   const twin = markdownTwinFor(location.pathname);
+  // The Kapa widget pulls in Google reCAPTCHA (which sets a cookie on google.com),
+  // so it only loads once the visitor has accepted 'preferences' in Cookiebot.
+  const kapaAllowed = useConsent('preferences');
 
   useEffect(() => {
     // Function to manage Kapi Widget
@@ -26,8 +30,9 @@ export default function Root({ children }) {
 
       
       const isDocsOrBlogs =
-        (currentPath.startsWith('/developers') && !currentPath.startsWith('/developers/weaviate/api/rest')) ||
-        currentPath.startsWith('/blog');
+        kapaAllowed &&
+        ((currentPath.startsWith('/developers') && !currentPath.startsWith('/developers/weaviate/api/rest')) ||
+        currentPath.startsWith('/blog'));
 
       const existingScript = document.querySelector('script[src="https://widget.kapa.ai/kapa-widget.bundle.js"]');
 
@@ -74,7 +79,7 @@ export default function Root({ children }) {
 
     
     manageKapiWidget();
-  }, [location]); 
+  }, [location, kapaAllowed]);
 
   return (
     <>

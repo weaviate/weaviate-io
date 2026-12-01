@@ -81,12 +81,31 @@ module.exports = async function createConfigAsync() {
   }),
       
 
-        [
-            '@docusaurus/plugin-google-tag-manager',
-            {
-                containerId: process.env.GOOGLE_CONTAINER_ID || 'None',
+        // Google Tag Manager, loaded only after the visitor accepts 'statistics'
+        // in Cookiebot. This replaces @docusaurus/plugin-google-tag-manager,
+        // which injects the loader with no way to gate it. Tags inside the
+        // container still need their own consent settings (ad_storage etc.).
+        () => ({
+            name: 'inject-gtm-after-consent',
+            injectHtmlTags() {
+                const containerId = process.env.GOOGLE_CONTAINER_ID;
+                if (!containerId) {
+                    return {};
+                }
+                return {
+                    headTags: [
+                        {
+                            tagName: 'script',
+                            attributes: {
+                                type: 'text/plain',
+                                'data-cookieconsent': 'statistics',
+                            },
+                            innerHTML: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',${JSON.stringify(containerId)});`,
+                        },
+                    ],
+                };
             },
-        ],
+        }),
 
         'docusaurus-plugin-sass',
 
@@ -298,6 +317,8 @@ module.exports = async function createConfigAsync() {
                                 defer: '',
                                 'data-domain': 'weaviate.io',
                                 src: 'https://plausible.io/js/plausible.js',
+                                type: 'text/plain',
+                                'data-cookieconsent': 'statistics',
                             },
                         },
                          
@@ -314,17 +335,20 @@ module.exports = async function createConfigAsync() {
                         },
                         // Add Scarf
                         {
-                            tagName: 'img',
+                            tagName: 'script',
                             attributes: {
-                                src: 'https://pixel.weaviate.cloud/a.png?x-pxid=a41b0758-a3a9-4874-a880-8b5d5a363d40',
-                                alt: '',
-                                referrerPolicy: 'no-referrer-when-downgrade',
-                                style: 'display: none;',
+                                type: 'text/plain',
+                                'data-cookieconsent': 'statistics',
                             },
+                            innerHTML: `(function() { var img = new Image(); img.referrerPolicy = 'no-referrer-when-downgrade'; img.src = 'https://pixel.weaviate.cloud/a.png?x-pxid=a41b0758-a3a9-4874-a880-8b5d5a363d40'; })();`,
                         },
                          // Add CommonRoom
             {
                 tagName: 'script',
+                attributes: {
+                    type: 'text/plain',
+                    'data-cookieconsent': 'marketing',
+                },
                 innerHTML: `(function() { if (typeof window === 'undefined') return; if (typeof window.signals !== 'undefined') return; var script = document.createElement('script'); script.src = 'https://cdn.cr-relay.com/v1/site/3709e2b3-c0eb-4239-9087-775e484fab16/signals.js'; script.async = true; window.signals = Object.assign([], ['page', 'identify', 'form'].reduce(function (acc, method){ acc[method] = function () { signals.push([method, arguments]); return signals; }; return acc; }, {})); document.head.appendChild(script); })();`,
               },
                
