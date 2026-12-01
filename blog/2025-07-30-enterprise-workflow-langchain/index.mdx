@@ -49,7 +49,7 @@ With v3, the Typescript client provides full type safety and clear compile-time 
 
 Install the required npm packages. 
 
-```python
+```bash
 npm install weaviate-client @langchain/core @langchain/weaviate openai dotenv -D
 ```
 
@@ -63,7 +63,7 @@ To initiate a Weaviate store in Langchain, you first need to create an instance 
 
 If connecting to Weaviate Cloud, you’d need both an API key and a url. Configure the necessary environment variables, as shown below. If your model needs an API key to access it, include it too. To learn more how to configure and use the v3 client, visit [this page](https://weaviate.io/developers/weaviate/client-libraries/typescript/typescript-v3).
 
-```python
+```bash
 export WEAVIATE_URL="https://[url]:8080"
 export WEAVIATE_API_KEY="<YOUR-API-KEY>"
 export OPENAI_API_KEY="<YOUR-OPENAI-KEY>"
@@ -72,12 +72,12 @@ export COHERE_API_KEY="<YOUR-COHERE-KEY>"
 
 If using a model that requires an API key, pass these in the headers param, as shown below.
 
-```python
+```typescript
 import weaviate, { ApiKey } from 'weaviate-client';
 
-const weaviateClient = weaviate.connectToWeaviateCloud(
-		clusterURL: process.env.WEAVIATE_URL!,
-		options : {
+const weaviateClient = await weaviate.connectToWeaviateCloud(
+		process.env.WEAVIATE_URL!,
+		{
 				authCredentials: new weaviate.ApiKey(process.env.WEAVIATE_API_KEY || ""),
 				headers: {
 						"X-OpenAI-Api-Key": process.env.OPENAI_API_KEY || "",
@@ -89,7 +89,7 @@ const weaviateClient = weaviate.connectToWeaviateCloud(
 
 Next, use the Weaviate client to initiate a vector store in Langchain. `indexName` is the name of the collection, while `metadataKeys` are the other fields for the collection. If [auto-schema](https://docs.weaviate.io/weaviate/config-refs/schema#auto-schema) is enabled, Weaviate can infer missing elements and add them to the collection definition. 
 
-```python
+```typescript
 import { OpenAIEmbeddings } from '@langchain/openai';
 import { WeaviateStore } from '@langchain/weaviate';
 
@@ -106,7 +106,7 @@ const weaviateStore = new WeaviateStore(
 
 It is best practice to manually define as much of the data schema as possible since manual definition gives you the most control. Following is a simple example of a collection/schema definition. To learn more configuration options, visit the [collection](https://docs.weaviate.io/weaviate/starter-guides/managing-collections#collection-definitions-in-detail) docs. 
 
-```python
+```typescript
 import { OpenAIEmbeddings } from '@langchain/openai';
 import { WeaviateStore } from '@langchain/weaviate';
 
@@ -139,7 +139,7 @@ If a `schema` is provided, the values within its definition (collection name, me
 
 Documents can be indexed in bulk efficiently, with embeddings generated via providers such as OpenAI.
 
-```python
+```typescript
 const weaviateStore = await WeaviateStore.fromTexts(
 		["hello world", "hi there", "how are you", "bye now"],
 		[{ foo: "bar" }, { foo: "baz" }, { foo: "qux" }, { foo: "bar" }],
@@ -155,24 +155,24 @@ const weaviateStore = await WeaviateStore.fromTexts(
 
 Semantic search is done by comparing the vector embeddings of the items in the database. 
 
-```python
+```typescript
 const results = await weaviateStore.similaritySearch(
 			"hello world", 
 			1
-));
+);
 ```
 
 **Using Filters**
 
 The `Filter` helper class makes it easier to use filters with conditions. The v3 client streamlines how you use `Filter` so your code is cleaner and more concise. Check [this page](https://weaviate.io/developers/weaviate/api/graphql/filters) on more ways to use filters
 
-```python
+```typescript
 const results = await weaviateStore.similaritySearch(
 			"hello world", 
 			1, 
 			weaviateClient.collections.use(collectionName).filter
 						.byProperty("foo").equal("baz")
-));
+);
 ```
 
 ### Hybrid search
@@ -181,7 +181,7 @@ Blend vector, keyword, and multimodal techniques to deliver accurate, contextual
 
 Check [docs](https://docs.weaviate.io/weaviate/search/hybrid) for all the options you can use with hybrid search. 
 
-```python
+```typescript
 const results = await weaviateStore.hybridSearch(
 		"greeting", 
 		{
@@ -197,7 +197,7 @@ const results = await weaviateStore.hybridSearch(
 
 For hybrid search to work, you need to provide a vectorizer when defining the schema. Below is an example with named vectors. Learn more about [vectorizers](https://docs.weaviate.io/weaviate/manage-collections/vector-config) and [named vectors](https://docs.weaviate.io/weaviate/search/multi-vector) in the docs. 
 
-```python
+```typescript
 import { OpenAIEmbeddings } from '@langchain/openai';
 import { WeaviateStore } from '@langchain/weaviate';
 
@@ -237,7 +237,7 @@ const weaviateStore = new WeaviateStore(
 
 Retrieval augmented generation (RAG) is a way to combine the retrieval capabilities of semantic search and the generation capabilities of large language models. To use RAG, define a generative module in your schema as shown below.
 
-```python
+```typescript
 import { OpenAIEmbeddings } from '@langchain/openai';
 import { WeaviateStore } from '@langchain/weaviate';
 
@@ -267,7 +267,7 @@ const weaviateStore = new WeaviateStore(
 
 A 'single prompt' generation will perform RAG queries on each retrieved object. This is useful when you want to transform each object separately, with the same prompt.
 
-```python
+```typescript
 const results = await weaviateStore.generate("hello world",
     {           
       singlePrompt: {prompt: "Translate this into German: {title}",},
@@ -277,12 +277,12 @@ const results = await weaviateStore.generate("hello world",
     }
 );
       
-results.generated: "Hallo Welt";
+// results.generated: "Hallo Welt"
 ```
 
 A 'grouped task' generation will perform RAG queries on the set of retrieved objects. This is useful when you want to transform the set of objects as a whole, with one prompt.
 
-```python
+```typescript
 const results = await weaviateStore.generate("all greetings",
     {           // generate options
       groupedTask: {prompt: "Translate these into German",},

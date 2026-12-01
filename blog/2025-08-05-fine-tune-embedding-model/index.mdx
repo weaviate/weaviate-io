@@ -172,8 +172,9 @@ client.collections.create(
         Configure.Vectors.text2vec_huggingface(
             name="title_vector",
             source_properties=["title"],
-                model="<custom_embedding_model_name>",
-    ),
+            model="<custom_embedding_model_name>",
+        ),
+    ],
     # Additional parameters not shown
 )
 ```

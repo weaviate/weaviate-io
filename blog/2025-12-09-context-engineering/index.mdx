@@ -240,7 +240,7 @@ from elysia import configure, preprocess
 # Connect to Weaviate
 configure(
     wcd_url = "...", # replace with your Weaviate REST endpoint URL
-    wcd_api_key = "..." # replace with your Weaviate cluster API key,
+    wcd_api_key = "...", # replace with your Weaviate cluster API key
     base_model="gemini-2.5-flash",
     base_provider="gemini",
     complex_model="gemini-3-pro-preview",
@@ -285,7 +285,7 @@ async def search_live_news(topic: str):
         yield Result(objects=[
             {"title": item["title"], "url": item["link"], "snippet": item.get("snippet", "")}
             for item in results
-        ]
+        ])
 
 @tool(tree=tree)
 async def fetch_article_content(url: str):
