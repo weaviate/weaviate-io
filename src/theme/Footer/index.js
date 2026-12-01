@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import Link from '@docusaurus/Link';
 import { useLocation } from '@docusaurus/router';
+import ConsentIframe from '@site/src/components/ConsentIframe';
 
 const footerGroups = {
   Product: [
@@ -223,7 +224,7 @@ export default function Footer() {
           )}
 
           <div className="tw-mt-6 tw-max-w-[400px] tw-overflow-hidden tw-rounded-xl tw-border tw-border-[#2a2f3f] tw-bg-[#05070b]">
-            <iframe
+            <ConsentIframe
               src={BEEHIIV_EMBED_URL}
               title="Newsletter signup"
               data-test-id="beehiiv-embed"
@@ -231,7 +232,8 @@ export default function Footer() {
               scrolling="no"
               className="tw-h-[53px] tw-w-full"
               style={{ margin: 0, backgroundColor: 'transparent' }}
-            ></iframe>
+              placeholder="Allow preference cookies to show the newsletter signup form"
+            />
           </div>
 
           <p

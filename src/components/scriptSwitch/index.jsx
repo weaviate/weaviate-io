@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { watchConsent } from "@site/src/utils/consent";
 
 const CustomScriptLoader = () => {
   useEffect(() => {
@@ -38,7 +39,15 @@ const CustomScriptLoader = () => {
 
     const currentPath = window.location.pathname;
     const scriptToLoad = getScriptForPath(currentPath);
-    loadScript(scriptToLoad);
+
+    // Only fire the Scarf pixel once the visitor has accepted 'statistics'.
+    let loaded = false;
+    return watchConsent("statistics", (allowed) => {
+      if (allowed && !loaded) {
+        loaded = true;
+        loadScript(scriptToLoad);
+      }
+    });
   }, []);
 
   return null;
