@@ -156,7 +156,7 @@ This method adapts to the document’s structure, keeping structurally related u
 ```python
 from typing import List
 
-def recursive_chunking(text: str, max_chunk_size: int = 1000) -> List[str]
+def recursive_chunking(text: str, max_chunk_size: int = 1000) -> List[str]:
     # Base case: if text is small enough, return as single chunk
     if len(text) <= max_chunk_size:
         return [text.strip()] if text.strip() else []
