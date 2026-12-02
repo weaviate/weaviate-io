@@ -435,7 +435,7 @@ module.exports = async function createConfigAsync() {
             
              announcementBar: {
                id: 'announcement-bar-release',
-                content:`<a href="/blog/weaviate-1-40-release" >Weaviate 1.40 Release - Read More</a>`,
+                content:`<a href="https://luma.com/weaviate-lfaz" target="_blank">Is Your AI Stack Ready for Its Worst Day? -Join the Webinar</a>`,
                backgroundColor: '#160F52',
                 textColor: '#F5F5F5',
                 isCloseable: true,
