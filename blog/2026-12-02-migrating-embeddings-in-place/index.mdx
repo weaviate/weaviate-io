@@ -79,7 +79,7 @@ Given we only need the top-k vectors from the reference set for the z-score calc
 
 ## In Weaviate
 
-Here is a snippet from [an example](https://gist.github.com/trengrj/5064432e8e74b750d1ee92409abc6def) using Weaviate with two named vectors. It runs on a Weaviate HNSW index, migrating NanoBEIR data from `bge-small-en-v1.5` to `gte-modernbert-base`. The reference z-score fusion stayed within about 2% of the ideal line throughout the migration, while RRF dropped by up to 35%.
+Here is the core approach in Weaviate using two named vectors, along with a [full example](https://gist.github.com/trengrj/5064432e8e74b750d1ee92409abc6def) that migrates NanoBEIR data from `bge-small-en-v1.5` to `gte-modernbert-base` on a Weaviate HNSW index. Reference z-score fusion stayed within about 2% of the ideal line throughout the migration, while RRF dropped by up to 35%.
 
 ```python
 collection = client.collections.create(
@@ -90,21 +90,31 @@ collection = client.collections.create(
     ],
 )
 
-# load original data
+# assume the vectors start in the "old" named vector
+# and goal is to migrate to the "new" named vector
+
 collection.data.insert(properties=props, vector={"old": old_vector})
 
-def ref_zscore(hits, query_vector, reference_vectors):
+def ref_zscore(result, query_vector, reference_vectors):
+    # convert cosine to similarity
+    scores = 1.0 - np.array([o.metadata.distance for o in result.objects])
     top = np.sort(reference_vectors @ query_vector)[-50:]
-    return [(doc, (score - top.mean()) / top.std()) for doc, score in hits]
+    zscores = (scores - top.mean()) / top.std()
+    return list(zip(result.objects, zscores))
 
-def ref_zscore_fusion(old_hits, new_hits, q_old, q_new, ref_old, ref_new):
-    hits = ref_zscore(old_hits, q_old, ref_old) + ref_zscore(new_hits, q_new, ref_new)
-    return [doc for doc, _ in sorted(hits, key=lambda hit: -hit[1])][:10]
+# while migrating, search both named vectors and merge on the z-score
 
-# use modified search while updating collection with new vectors
-old_hits = search(collection, q_old, "old")
-new_hits = search(collection, q_new, "new")
-results = ref_zscore_fusion(old_hits, new_hits, q_old, q_new, ref_old, ref_new)
+old = collection.query.near_vector(
+    near_vector=q_old, target_vector="old", limit=10,
+    return_metadata=MetadataQuery(distance=True))
+
+new = collection.query.near_vector(
+    near_vector=q_new, target_vector="new", limit=10,
+    return_metadata=MetadataQuery(distance=True))
+
+old_hits = ref_zscore(old, q_old, ref_old)
+new_hits = ref_zscore(new, q_new, ref_new)
+results = sorted(old_hits + new_hits, key=lambda hit: -hit[1])[:10]
 ```
 
 ## What about fine-tuned models?
