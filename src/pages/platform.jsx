@@ -12,7 +12,7 @@ import Capabilities from "../components/Database/Capabilities";
 export default function DatabasePage() {
   return (
     <Layout
-      title="Open Source Vector Database"
+      title="Open Source AI & Vector Database"
       description="Simplify the development of AI applications and enable developers of all levels to build, iterate, and scale AI capabilities faster."
     >
       <main>

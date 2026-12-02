@@ -116,11 +116,10 @@ export default function FeatureSplit() {
                   lineHeight: "160%",
                 }}
               >
-                Weaviate is an open-source vector database that simplifies the
-                development of AI applications. Built-in vector and hybrid
-                search, easy-to-connect machine learning models, and a focus on
-                data privacy enable developers of all levels to build, iterate,
-                and scale AI capabilities faster.
+                Weaviate is an open-source AI database. Built-in vector and
+                hybrid search, easy-to-connect ML models, and a focus on data
+                privacy help developers of all levels build, iterate, and scale
+                AI features faster.
               </p>
 
               <ul className="tw-m-0 tw-mt-8 tw-space-y-4 tw-p-0">

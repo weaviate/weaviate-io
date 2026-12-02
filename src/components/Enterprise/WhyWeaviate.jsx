@@ -8,9 +8,9 @@ const cards = [
     icon: "/img/site/2026/step-01-enterprise.svg",
     features: [
       {
-        emphasis: "Fastest time to value",
+        emphasis: "Faster time to value:",
         after:
-          " - no complex data pipelines or painstaking performance tuning.",
+          " store your data and vectors together, with no sync pipelines or painstaking performance tuning.",
       },
       {
         emphasis: "Fast ramp-up:",
@@ -63,12 +63,12 @@ export default function WhyWeaviate() {
           </p>
 
           <h2 className="tw-mt-0 tw-font-['Plus_Jakarta_Sans'] tw-text-[2rem] tw-font-semibold tw-leading-[1.08] tw-text-[#DDEBF2] md:tw-mt-4 md:tw-text-[2.5rem]">
-            Most actively used AI vector platform
+            An AI database proven in production
           </h2>
 
           <p className="tw-mt-4 tw-max-w-4xl tw-font-['Inter'] tw-text-[16px] tw-leading-8 tw-text-[#B9C8DE] md:tw-mt-5 md:tw-text-[18px]">
-            Large community &amp; ecosystem make it easy to choose, learn,
-            staff, and integrate Weaviate.
+            From startups to enterprises, teams run AI applications on Weaviate
+            in production.
           </p>
         </div>
 

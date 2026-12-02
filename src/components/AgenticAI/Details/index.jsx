@@ -29,9 +29,10 @@ export default function Details() {
             </div>
             <div className={styles.typeText}>
               <p>
-                Help AI agents quickly adapt to new information and provide
-                context for future interactions with real-time ingestion and
-                querying of multimodal data, at scale.<br></br>
+                Store the data your agents rely on together with its vectors.
+                Ingest and search multimodal data in real time, at scale, so
+                agents can act on new information and recall context in later
+                interactions.<br></br>
                 <Link to="https://docs.weaviate.io/weaviate/concepts/search/hybrid-search">
                   Learn more
                 </Link>
