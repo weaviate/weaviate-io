@@ -29,6 +29,11 @@ const page = {
   ],
   comparisonRows: [
     {
+      capability: "Data storage",
+      weaviate: "Objects, metadata, and vectors stored together.",
+      other: "Vectors stored alongside relational data in PostgreSQL tables.",
+    },
+    {
       capability: "Vector indexes and scale",
       weaviate: "HNSW, flat, dynamic, and HFresh.",
       other:
@@ -125,7 +130,7 @@ const page = {
     {
       title: "Designed around vector workloads.",
       icon: "database-icon-05.svg",
-      body: "Keep vector search in a database purpose-built for AI applications.",
+      body: "Store your data and vectors in a database purpose-built for AI applications.",
     },
     {
       title: "Multi-tenancy from day one.",
@@ -140,7 +145,7 @@ const page = {
     {
       title: "Keep Postgres where it fits.",
       icon: "enterprise-infrastructure.svg",
-      body: "Run Weaviate alongside PostgreSQL rather than replacing your relational database.",
+      body: "Keep Postgres for transactional workloads. Store your AI data and its vectors in Weaviate, with no sync pipeline.",
     },
     {
       title: "Free to evaluate.",
@@ -186,7 +191,7 @@ const page = {
     {
       question: "Can Weaviate work alongside Postgres?",
       answer:
-        "Yes. Keep PostgreSQL for relational data and use Weaviate as a dedicated vector search layer.",
+        "Yes. Many teams keep PostgreSQL for transactional data. Weaviate stores your AI data (objects, metadata, and vectors) together, so you don't need to sync it from Postgres.",
     },
     {
       question: "How hard is it to migrate from pgvector?",

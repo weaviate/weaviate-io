@@ -2,7 +2,7 @@
 title: "Weaviate vs pgvector"
 description: "Compare Weaviate and pgvector for vector search, filtering, hybrid retrieval, scaling, and AI applications."
 canonical: https://weaviate.io/compare/weaviate-vs-pgvector
-last-updated: 2026-11-27
+last-updated: 2026-12-02
 ---
 
 # Weaviate vs pgvector
@@ -21,6 +21,7 @@ pgvector adds vector similarity search to PostgreSQL; Weaviate is a dedicated AI
 
 | Capability | Weaviate | pgvector |
 |---|---|---|
+| Data storage | Objects, metadata, and vectors stored together. | Vectors stored alongside relational data in PostgreSQL tables. |
 | Vector indexes and scale | HNSW, flat, dynamic, and HFresh. | Exact search by default; approximate HNSW and IVFFlat indexes available. |
 | Hybrid search | Combine vector and BM25F keyword search in one query. | Compose keyword and vector scoring in SQL; no single built-in hybrid search API. |
 | Filtering | Structured filters work with vector search. | Use SQL filters; measure filtered ANN recall and query performance. |
@@ -42,7 +43,7 @@ Combine keyword and vector rankings with one search API.
 
 ### Designed around vector workloads.
 
-Keep vector search in a database purpose-built for AI applications.
+Store your data and vectors in a database purpose-built for AI applications.
 
 ### Multi-tenancy from day one.
 
@@ -54,7 +55,7 @@ Add vectorization, reranking, or generative integrations to retrieval.
 
 ### Keep Postgres where it fits.
 
-Run Weaviate alongside PostgreSQL rather than replacing your relational database.
+Keep Postgres for transactional workloads. Store your AI data and its vectors in Weaviate, with no sync pipeline.
 
 ### Free to evaluate.
 
@@ -88,7 +89,7 @@ You can combine SQL-based keyword and vector scoring, but pgvector does not prov
 
 ### Can Weaviate work alongside Postgres?
 
-Yes. Keep PostgreSQL for relational data and use Weaviate as a dedicated vector search layer.
+Yes. Many teams keep PostgreSQL for transactional data. Weaviate stores your AI data (objects, metadata, and vectors) together, so you don't need to sync it from Postgres.
 
 ### How hard is it to migrate from pgvector?
 
