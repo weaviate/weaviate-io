@@ -12,8 +12,8 @@ export default function HomepageHeader() {
           <div className={styles.box}>
             <h1>Products</h1>
             <p>
-              Discover production-ready agents, integrations, and tools to build
-              faster with Weaviate.
+              Build faster with production-ready agents, integrations, and tools,
+              on an AI database that stores your data and vectors together.
             </p>
             <div className={styles.buttons}>
               <a className={styles.buttonGradient} href="#contact-sales">

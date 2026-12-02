@@ -57,7 +57,7 @@
     "id": "2",
     "name": "Model Providers",
     "category": "Embeddings and Integrations",
-    "description": "Seamlessly connect your data with models from a range of providers.",
+    "description": "Use models from a range of providers to vectorize and generate from the data you store in Weaviate.",
     "image": "apps-recommender-icon.svg",
     "overviewImage1": "recommender-screenshot-01.png",
     "overviewImage2": "recommender-screenshot-02.png",

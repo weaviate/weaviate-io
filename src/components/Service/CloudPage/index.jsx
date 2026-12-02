@@ -78,7 +78,7 @@ const pages = {
       {
         title: "No operational overhead",
         icon: "shared-step2.svg",
-        description: "Get started in minutes; just bring your data.",
+        description: "Get started in minutes. Store your data and vectors together, and we'll handle the infrastructure.",
         points: [
           "Weaviate manages all infrastructure, configuration, and upgrades",
           "No servers to run, patch, or tune",
@@ -207,7 +207,7 @@ export default function CloudPage({ variant }) {
             Weaviate Cloud today
           </>
         }
-        description="Spin up a cluster, point it at your data, and go. Weaviate can take care of embeddings, serving, and auto-scaling so you can ship features, not infrastructure."
+        description="Spin up a cluster, store your data in it, and go. Weaviate can take care of embeddings, ranking, and auto-scaling so you can ship features, not infrastructure."
         cta={{ label: "Start building", to: "/go/console" }}
       />
     </main>
