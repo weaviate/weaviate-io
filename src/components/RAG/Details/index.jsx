@@ -23,12 +23,12 @@ export default function Details() {
           <div className={styles.typeBox}>
             <div className={styles.typeIcon}>
               <div className={styles.homeIcon}></div>
-              <h2>Keep data safe within your own environment</h2>
+              <h2>Choose where to run Weaviate</h2>
             </div>
             <div className={styles.typeText}>
               <p>
-                Weaviate can be self-hosted, or we can host and manage it for
-                you within your own VPC environment.
+                Self-host Weaviate in your own environment, or use Weaviate
+                Cloud for a fully managed deployment.
               </p>
             </div>
           </div>

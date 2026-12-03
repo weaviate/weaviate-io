@@ -45,8 +45,9 @@ export default function Details() {
             </div>
             <div className={styles.typeText}>
               <p>
-                Leverage HNSW or flat indexing techniques based on speed and
-                scale needs.
+                Choose HNSW, flat, or HFresh indexing based on your speed,
+                scale, and resource needs. HFresh reduces memory usage with
+                disk-based vector storage.
               </p>
             </div>
           </div>

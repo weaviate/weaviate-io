@@ -43,6 +43,7 @@ const pages = {
         points: [
           "Enhanced security controls and 24/7 monitoring",
           "SOC 2 Type II certified",
+          "ISO 27001 certified",
           "HIPAA compliant",
           "Adherence to industry standards and best practices",
         ],

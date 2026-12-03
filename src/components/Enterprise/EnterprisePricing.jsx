@@ -7,7 +7,7 @@ const plans = [
     title: "Dedicated Cloud",
     icon: "/img/site/2026/dedicated-cloud-enterprise.svg",
     description:
-      "A professionally managed AI database on single-tenant infrastructure. Consistent performance with no noisy neighbors, backed by SOC 2 and HIPAA compliance.",
+      "A professionally managed AI database on single-tenant infrastructure. Consistent performance with no noisy neighbors, backed by SOC 2, ISO 27001, and HIPAA compliance.",
     features: [
       "Isolated, dedicated instance for security and consistency",
       "Up to 99.95% uptime on AWS, GCP & Azure",
