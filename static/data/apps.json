@@ -3,7 +3,7 @@
     "id": "4",
     "name": "Query",
     "category": "Cloud Console Tools",
-    "description": "Work interactively with Weaviate Cloud clusters using GraphQL.",
+    "description": "Work interactively with Weaviate Cloud databases using GraphQL.",
     "image": "apps-query-icon.svg",
     "overviewImage1": "query-screenshot-01.png",
     "overviewImage2": "query-screenshot-01.png",

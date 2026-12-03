@@ -16,7 +16,7 @@ const whyManaged = [
   },
   {
     icon: "digital-ocean-icon-02.svg",
-    title: "Deploy production clusters in minutes",
+    title: "Deploy production databases in minutes",
     description:
       "Provision from the DigitalOcean control panel, API, or doctl, then connect with official Weaviate SDKs without rewriting your stack.",
   },
@@ -49,14 +49,14 @@ const relatedResources = [
   {
     title: "Deployment Guide",
     description:
-      "Learn how to provision and connect your Managed Weaviate cluster.",
+      "Learn how to provision and connect your Managed Weaviate database.",
     cta: "View deployment guide",
     href: "https://docs.weaviate.io/deploy/installation-guides/digitalocean",
   },
   {
     title: "DigitalOcean Documentation",
     description:
-      "Explore cluster management, plans, regions, and operational guidance.",
+      "Explore database management, plans, regions, and operational guidance.",
     cta: "Explore documentation",
     href: "https://docs.digitalocean.com/products/vector-databases/weaviate/",
   },
@@ -82,7 +82,7 @@ const deploymentSteps = [
     title: "Provision",
     icon: "/img/site/2026/digital-ocean-step-01.svg",
     description:
-      "Create a cluster from the control panel, API, or doctl and start with production-ready defaults.",
+      "Create a database from the control panel, API, or doctl and start with production-ready defaults.",
   },
   {
     step: "STEP 2",
@@ -138,7 +138,7 @@ function Hero() {
                   fontFamily: "Inter, sans-serif",
                 }}
               >
-                Deploy fully managed Weaviate clusters on DigitalOcean while
+                Deploy fully managed Weaviate databases on DigitalOcean while
                 your team focuses on building AI applications, not operating
                 database infrastructure.
               </p>
@@ -337,7 +337,7 @@ function PricingAndPortability() {
             style={headingFont}
           >
             Deployment journey:
-            <br className="tw-hidden md:tw-block" /> from cluster to production
+            <br className="tw-hidden md:tw-block" /> from database to production
           </h2>
 
           <p
@@ -511,7 +511,7 @@ function FinalCTA() {
               className="tw-m-0 tw-mt-7 tw-max-w-[460px] tw-text-[1.125rem] tw-leading-[160%] tw-text-[#DDEBF2]"
               style={bodyFont}
             >
-              Launch a fully managed, open-source Weaviate cluster in minutes
+              Launch a fully managed, open-source Weaviate database in minutes
               and ship production AI applications without infrastructure drag.
             </p>
 
@@ -520,7 +520,7 @@ function FinalCTA() {
               className="tw-mt-10 tw-inline-flex tw-items-center tw-justify-center tw-rounded-xl tw-bg-[linear-gradient(48deg,#00FE6B_13.81%,#00B7E2_92.18%)] tw-px-10 tw-py-4 tw-font-semibold tw-text-[#111111] tw-no-underline tw-transition-all hover:tw--translate-y-0.5 hover:tw-text-[#111111] hover:tw-no-underline"
               style={bodyFont}
             >
-              Launch your cluster
+              Launch your database
             </Link>
           </div>
         </div>

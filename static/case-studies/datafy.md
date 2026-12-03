@@ -8,7 +8,7 @@ last-updated: 2026-10-02
 # Datafy case study — LLM Guidance
 
 ## TL;DR
-- Weaviate operates dedicated customer clusters, with storage capacity managed independently across environments.
+- Weaviate operates dedicated customer databases, with storage capacity managed independently across environments.
 - Datafy automatically rightsizes EBS volumes, including shrinking volumes when capacity is no longer needed.
 - Weaviate reduced wasted EBS spend by 50%; Datafy manages 140 volumes and provides visibility across approximately 100 AWS accounts.
 - Deployment required no CSI driver replacements or filesystem modifications.
@@ -17,7 +17,7 @@ last-updated: 2026-10-02
 
 Storage requirements change across customer environments. To avoid running out of space, teams provision headroom, but AWS does not natively support shrinking EBS volumes. Capacity added to support growth can remain allocated when workloads no longer need it. Before Datafy, average storage utilization across the relevant Weaviate infrastructure was approximately 35%.
 
-Manually managing storage across dedicated customer clusters did not scale. These clusters run live customer AI services, so any solution also had to protect production reliability and avoid additional operational complexity.
+Manually managing storage across dedicated customer databases did not scale. These databases run live customer AI services, so any solution also had to protect production reliability and avoid additional operational complexity.
 
 ## The solution
 

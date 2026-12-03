@@ -53,7 +53,7 @@ export const useCaseCards = [
     ctaLabel: "Read Case Study",
     ctaTo: "/case-studies/docsbot",
     stats: [
-      { value: "50K+", label: "Tenants stored in a single cluster" },
+      { value: "50K+", label: "Tenants stored in a single database" },
       { value: "6.1M+", label: "Customer questions answered" },
     ],
     accent: "linear-gradient(180deg, #61D384 0%, #43E2C5 100%)",

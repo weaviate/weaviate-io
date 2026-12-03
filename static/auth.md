@@ -11,13 +11,13 @@ Use this guide with the [official authentication documentation](https://docs.wea
 
 ## Weaviate Cloud
 
-Weaviate Cloud (WCD) clusters are pre-configured for API-key authentication.
+Weaviate Cloud (WCD) databases are pre-configured for API-key authentication.
 
-1. Open the cluster in the [Weaviate Cloud Console](https://console.weaviate.cloud/).
-2. Open the cluster's API keys section and choose **Create an API key**.
+1. Open the database in the [Weaviate Cloud Console](https://console.weaviate.cloud/).
+2. Open the database's API keys section and choose **Create an API key**.
 3. Assign only the RBAC roles required by the application, then copy the key when it is shown.
 
-Store the key in a secret manager or an environment variable. The cluster URL and key are application inputs, not values to infer:
+Store the key in a secret manager or an environment variable. The database URL and key are application inputs, not values to infer:
 
 ```sh
 export WEAVIATE_URL="https://your-cluster.weaviate.cloud"
@@ -40,13 +40,13 @@ Authentication identifies a user; RBAC authorizes actions. Use a separate identi
 
 ## Rotation and revocation
 
-- Cloud: rotate or delete keys in the cluster API keys section; rotation invalidates the old key and deletion revokes it.
+- Cloud: rotate or delete keys in the database API keys section; rotation invalidates the old key and deletion revokes it.
 - Self-hosted: the user management API can create and delete users, assign and revoke roles, and rotate user API keys. See [Manage users](https://docs.weaviate.io/weaviate/configuration/rbac/manage-users).
 - Replace the value in the secret manager or environment, deploy the new value, verify access, and then revoke the old credential.
 
 ## Cloud onboarding
 
-Sign in to [Weaviate Cloud](https://console.weaviate.cloud/) and create a cluster, trial, or free product option currently offered in the console. Use the endpoint and generated API key supplied for that resource, then follow the [Cloud connection guide](https://docs.weaviate.io/cloud/manage-clusters/connect). Pricing, quotas, expiry, and available plans can change, so use the values shown in the console rather than assuming them.
+Sign in to [Weaviate Cloud](https://console.weaviate.cloud/) and create a database, trial, or free product option currently offered in the console. Use the endpoint and generated API key supplied for that resource, then follow the [Cloud connection guide](https://docs.weaviate.io/cloud/manage-clusters/connect). Pricing, quotas, expiry, and available plans can change, so use the values shown in the console rather than assuming them.
 
 ## Official SDKs
 

@@ -21,7 +21,7 @@ export default function Integration() {
               {' '}
               Build scalable enterprise infrastructure for Weaviate using Google
               Cloud’s Virtual Machines (VMs), enabling horizontal scaling and
-              High Availability (HA) for clusters. Load data into Weaviate from
+              High Availability (HA) for databases. Load data into Weaviate from
               any one of Google’s managed databases or cloud storage services,
               keeping your data contained within your Virtual Private Cloud
               (VPC).

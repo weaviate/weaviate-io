@@ -23,12 +23,12 @@ last-updated: 2026-03-20
 - Strict data residency / governance constraints that require dedicated infrastructure decisions.
 
 ## What you get (practical benefits)
-- Fast provisioning and simple cluster management.
+- Fast provisioning and simple database management.
 - Managed operations (upgrades, maintenance, reliability).
 - Good default for hybrid search + RAG pipelines, with a clear upgrade path.
 
 ## Quickstart (Python)
-Connect to your Weaviate Cloud cluster URL + API key:
+Connect to your Weaviate Cloud database URL + API key:
 
 ```py
 import os

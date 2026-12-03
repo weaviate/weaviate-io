@@ -149,7 +149,7 @@ export default function GetStarted() {
             className="tw-m-0 tw-mt-6 tw-max-w-4xl tw-text-[18px] tw-leading-8 tw-text-[#B9C8DE]"
             style={{ fontFamily: 'Inter, sans-serif' }}
           >
-            Spin up a cluster, store your data in it, and go. Weaviate can take
+            Spin up a database, store your data in it, and go. Weaviate can take
             care of embeddings, ranking, and auto-scaling so you can ship
             features, not infrastructure.
           </p>

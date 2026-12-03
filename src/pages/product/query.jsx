@@ -15,7 +15,7 @@ export default function QueryPage() {
     <div className="custom-page noBG">
       <Layout
         title="Query | Weaviate Workbench"
-        description="Work interactively with Weaviate Cloud clusters using GraphQL."
+        description="Work interactively with Weaviate Cloud databases using GraphQL."
       >
         <MetaSEO />
         <section className={styles.productBG}>
@@ -76,7 +76,7 @@ export default function QueryPage() {
                       <p>
                         The Query tool in Weaviate Cloud enables users to query
                         data using GraphQL, making it easier to interact with
-                        data within your clusters.The Query tool enables the
+                        data within your databases. The Query tool enables the
                         following functionality:
                       </p>
                       <ul>

@@ -236,7 +236,7 @@ function DeploymentPanel() {
   const sharedCloud = [
     "Fully-managed SaaS on shared infrastructure",
     "Automatic scalability based on vector memory",
-    "Simple one-click cluster management",
+    "Simple one-click database management",
     "Consumption-based pricing (vector dimensions, storage, backups)",
     "Available across five cloud regions",
     "99.5% - 99.9% uptime SLA",
@@ -585,7 +585,7 @@ export default function DeveloperExperience() {
           className="tw-mt-5 tw-max-w-4xl tw-text-[18px] tw-leading-8 tw-text-[#B9C8DE]"
           style={{ fontFamily: "Inter, sans-serif" }}
         >
-          Spin up a cluster, store your data in it, and go. Weaviate can take
+          Spin up a database, store your data in it, and go. Weaviate can take
           care of embeddings, ranking, and auto-scaling so you can ship
           features, not infrastructure.
         </p>

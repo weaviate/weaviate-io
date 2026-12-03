@@ -100,7 +100,7 @@ const pages = {
         icon: "shared-step4.svg",
         description: "Everything you need in one console.",
         points: [
-          "Create and manage clusters with one click through the Weaviate Console",
+          "Create and manage databases with one click through the Weaviate Console",
           "Explore your data interactively",
           "Monitor usage in real time",
         ],
@@ -113,7 +113,7 @@ const steps = [
   {
     title: "Explore Console",
     description:
-      "Go directly to the Weaviate Cloud console and create your first cluster.",
+      "Go directly to the Weaviate Cloud console and create your first database.",
     label: "Go to Console",
     to: "/go/console",
     icon: "launch.svg",
@@ -207,7 +207,7 @@ export default function CloudPage({ variant }) {
             Weaviate Cloud today
           </>
         }
-        description="Spin up a cluster, store your data in it, and go. Weaviate can take care of embeddings, ranking, and auto-scaling so you can ship features, not infrastructure."
+        description="Spin up a database, store your data in it, and go. Weaviate can take care of embeddings, ranking, and auto-scaling so you can ship features, not infrastructure."
         cta={{ label: "Start building", to: "/go/console" }}
       />
     </main>

@@ -115,7 +115,7 @@ export default function Study() {
           <div className={styles.topSection}>
             <h2>Rapid performance</h2>
             <p>
-              Instabase is able to store 50K+ tenants in the Weaviate cluster
+              Instabase is able to store 50K+ tenants in the Weaviate database
               and query data from specific tenants within milliseconds.
             </p>
             <h2>Scales to unlimited document size</h2>

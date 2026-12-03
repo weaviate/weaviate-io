@@ -3,7 +3,7 @@
     "name": "Google Cloud Platform",
     "image": "/img/site/gcp-icon-partners.svg",
     "link": "google-cloud-platform",
-    "description": "Launch a Weaviate cluster from the Google Cloud Platform (GCP) marketplace. Weaviate integrates with Google Gemini API and Google Vertex AI.",
+    "description": "Launch a Weaviate database from the Google Cloud Platform (GCP) marketplace. Weaviate integrates with Google Gemini API and Google Vertex AI.",
     "tags": ["Cloud Hyperscalers", "Model Providers", "Module", "Popular"],
     "company": "GCP",
     "howItWorks": "Weaviate integrates with GCP infrastructure and services like <a href=\"https://ai.google.dev/aistudio\">Gemini API</a> and <a href=\"https://cloud.google.com/vertex-ai\">Vertex AI</a>.",
@@ -101,7 +101,7 @@
     "name": "Amazon Web Services",
     "image": "/img/site/awsLogo.svg",
     "link": "amazon-web-services",
-    "description": "Launch a Weaviate cluster from the Amazon Web Services (AWS) marketplace. AWS supports model provider integrations through SageMaker and Bedrock.",
+    "description": "Launch a Weaviate database from the Amazon Web Services (AWS) marketplace. AWS supports model provider integrations through SageMaker and Bedrock.",
     "tags": ["Cloud Hyperscalers", "Model Providers", "Module", "Popular"],
     "company": "AWS",
     "howItWorks": "Weaviate integrates with AWS infrastructure and services like <a href=\"https://aws.amazon.com/sagemaker/\">Amazon SageMaker</a> and <a href=\"https://aws.amazon.com/bedrock/\">Amazon Bedrock</a>.",
@@ -591,7 +591,7 @@
     "list": "<ol><li>Unstructured has two offerings:</li><li><a href=\"https://unstructured.io/platform\">Unstructured Platform</a>: No-code user interface</li><li><a href=\"https://docs.unstructured.io/api-reference/api-services/overview\">Serverless API</a>: Run scripts or code to call the Unstructured Ingest CLI</li></ol>",
     "tags": ["Data Platforms", "Integration"],
     "company": "Unstructured",
-    "howItWorks": "You can ingest and process data from a variety of sources into your Weaviate cluster. Weaviate is a destination connector in the <a href=\"https://docs.unstructured.io/platform/platform-destination-connectors/weaviate\">Platform</a> and <a href=\"https://docs.unstructured.io/api-reference/ingest/destination-connector/weaviate\">API</a>.",
+    "howItWorks": "You can ingest and process data from a variety of sources into your Weaviate database. Weaviate is a destination connector in the <a href=\"https://docs.unstructured.io/platform/platform-destination-connectors/weaviate\">Platform</a> and <a href=\"https://docs.unstructured.io/api-reference/ingest/destination-connector/weaviate\">API</a>.",
     "setup": [
       "Create an Unstructured account.",
       "Set up a Weaviate instance.",
@@ -813,7 +813,7 @@
     "description": "Haystack is a framework for building large language model applications.",
     "tags": ["LLM and Agent Frameworks", "Integration"],
     "company": "Haystack",
-    "howItWorks": "Weaviate is a <a href=\"https://haystack.deepset.ai/integrations/weaviate-document-store\">supported document store</a> in Haystack. You need a running Weaviate cluster to build the document store.",
+    "howItWorks": "Weaviate is a <a href=\"https://haystack.deepset.ai/integrations/weaviate-document-store\">supported document store</a> in Haystack. You need a running Weaviate database to build the document store.",
     "setup": [
       "To configure the integration, create the vector store and connect to your Weaviate instance:",
       {
@@ -870,7 +870,7 @@
         "items": [
           {
             "topic": "Data Loaders in LlamaIndex",
-            "description": "Learn how to load data into Weaviate using LlamaIndex, and how to connect LlamaIndex to an existing Weaviate cluster.",
+            "description": "Learn how to load data into Weaviate using LlamaIndex, and how to connect LlamaIndex to an existing Weaviate database.",
             "type": "Notebook",
             "url": "https://github.com/weaviate/recipes/blob/main/integrations/llm-agent-frameworks/llamaindex/data-loaders-episode1/episode1.ipynb"
           },
@@ -986,9 +986,9 @@
     "description": "LangChain is a framework for building applications that use large language models (LLMs).",
     "tags": ["LLM and Agent Frameworks", "Integration", "Popular"],
     "company": "LangChain",
-    "howItWorks": "Weaviate is a supported <a href=\"https://python.langchain.com/v0.2/docs/integrations/vectorstores/weaviate/#step-1-data-import\">vector store</a> in LangChain. You will need a running Weaviate cluster to use the integration.",
+    "howItWorks": "Weaviate is a supported <a href=\"https://python.langchain.com/v0.2/docs/integrations/vectorstores/weaviate/#step-1-data-import\">vector store</a> in LangChain. You will need a running Weaviate database to use the integration.",
     "setup": [
-      "Connect LangChain to your Weaviate cluster:",
+      "Connect LangChain to your Weaviate database:",
       {
         "type": "code",
         "lang": "python",
@@ -1066,7 +1066,7 @@
     "company": "DSPy",
     "howItWorks": "Weaviate is integrated with DSPy through the retriever model!",
     "setup": [
-      "Connect your Weaviate cluster (WCD or local instance) to DSPy, use the <a href=\"https://github.com/stanfordnlp/dspy/blob/6270e951b1f20b2cb02a3fdc769156e7e16dbd26/dspy/retrieve/weaviate_rm.py#L17\">retriever module</a> and pass in your collection:",
+      "Connect your Weaviate database (WCD or local instance) to DSPy, use the <a href=\"https://github.com/stanfordnlp/dspy/blob/6270e951b1f20b2cb02a3fdc769156e7e16dbd26/dspy/retrieve/weaviate_rm.py#L17\">retriever module</a> and pass in your collection:",
       {
         "type": "code",
         "lang": "python",
@@ -1437,14 +1437,14 @@
     "description": "Nomic AI's Atlas uses algorithms such as t-SNE, UMAP, or PCA to reduce high-dimensional vectors into 2 or 3 dimensions. The lower dimensional vectors are useful for visualizing vector embeddings.",
     "tags": ["Model Providers", "Operations", "Integration", "Module"],
     "company": "Nomic",
-    "howItWorks": "Connect Nomic to your Weaviate cluster to visualize the embeddings in your collection.",
+    "howItWorks": "Connect Nomic to your Weaviate database to visualize the embeddings in your collection.",
     "resourcesGroups": [
       {
         "title": "Hands-on Learning",
         "items": [
           {
             "topic": "Vector Space Visual",
-            "description": "Visualize the embeddings in your Weaviate cluster.",
+            "description": "Visualize the embeddings in your Weaviate database.",
             "type": "Notebook",
             "url": "https://github.com/weaviate/recipes/blob/main/integrations/operations/nomic/vector_space_visual.ipynb"
           }
@@ -1493,7 +1493,7 @@
     "description": "Langtrace is an open-source project that uses OpenTelemetry for observability.",
     "tags": ["Operations", "Integration"],
     "company": "Langtrace",
-    "howItWorks": "This integration allows you to view vector search queries and generative calls that are made to your Weaviate cluster.",
+    "howItWorks": "This integration allows you to view vector search queries and generative calls that are made to your Weaviate database.",
     "resourcesGroups": [
       {
         "title": "Hands-on Learning",
@@ -1668,7 +1668,7 @@
     "company": "Dynamiq",
     "howItWorks": "Weaviate is integrated with Dynamiq through the retriever model!",
     "setup": [
-      "Weaviate is a <a href=\"https://docs.getdynamiq.ai/low-code-builder/rag-nodes/inference-rag-workflow/document-retrievers#weaviate-retriever\">supported document retriever</a> in Dynamiq. The integration allows you to read and write to your Weaviate cluster to build robust RAG applications."
+      "Weaviate is a <a href=\"https://docs.getdynamiq.ai/low-code-builder/rag-nodes/inference-rag-workflow/document-retrievers#weaviate-retriever\">supported document retriever</a> in Dynamiq. The integration allows you to read and write to your Weaviate database to build robust RAG applications."
     ],
     "resourcesGroups": [
       {
@@ -1703,7 +1703,7 @@
     "description": "CrewAI is a framework for building multi-agent applications.",
     "tags": ["LLM and Agent Frameworks", "Integration"],
     "company": "CrewAI",
-    "howItWorks": "Weaviate is a supported vector search tool in CrewAI. It enables you to run semantic search queries over your documents stored in your Weaviate cluster.",
+    "howItWorks": "Weaviate is a supported vector search tool in CrewAI. It enables you to run semantic search queries over your documents stored in your Weaviate database.",
     "setup": [
       "You can initialize the tool with:",
       {

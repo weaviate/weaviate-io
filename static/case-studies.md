@@ -20,7 +20,7 @@ last-updated: 2026-09-28
 | Delegance Brokerage | Builds an AI-native insurance brokerage on Weaviate | https://weaviate.io/case-studies/delegance |
 | Booking.com | Selects Weaviate as its vector database standard | https://weaviate.io/case-studies/booking |
 | MetaBuddy | Unifies wellness data for personalized AI coaching with Query Agent | https://weaviate.io/case-studies/metabuddy |
-| DocsBot | Answers millions of customer questions, 50,000+ tenants in a single cluster | https://weaviate.io/case-studies/docsbot |
+| DocsBot | Answers millions of customer questions, 50,000+ tenants in a single database | https://weaviate.io/case-studies/docsbot |
 | Instabase | Turns 450+ data types into customer insights | https://weaviate.io/case-studies/instabase |
 | Kapa | Production-ready AI assistant built in 7 days | https://weaviate.io/case-studies/kapa |
 | Neople | Customer service agents with 90% faster search | https://weaviate.io/case-studies/neople |
