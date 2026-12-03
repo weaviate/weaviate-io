@@ -53,7 +53,7 @@ The subsequent sections address general matters. More specifically, **Section** 
 
 <br></br>
 
-This privacy policy was most recently amended in **[publication month] 2026** and this version replaces earlier versions. We may need to amend this privacy policy from time to time. The most recent version of this privacy policy is available on our [website](/service). In case of important changes, we will actively inform you on these changes. 
+This privacy policy was most recently amended in **November 2026** and this version replaces earlier versions. We may need to amend this privacy policy from time to time. The most recent version of this privacy policy is available on our [website](/service). In case of important changes, we will actively inform you on these changes. 
 
 <br></br>
 
@@ -61,7 +61,7 @@ This privacy policy was most recently amended in **[publication month] 2026** an
 
 <br></br>
 
-Weaviate is an open-source vector database that permits you to store data objects and vector embeddings. You may use our Weaviate vector database in different manners. You may use our open-source vector database technology yourself by deploying it within your own self-managed environment. You may also simplify your cloud management with our cloud solution called Weaviate Cloud, which we offer serverless (referred to as our “**Serverless service**”) or inside your customer managed VPC (referred to as our “**BYOC service**”).
+Weaviate is an open-source vector database that permits you to store data objects and vector embeddings. You may use our Weaviate vector database in different manners. You may use our open-source vector database technology yourself by deploying it within your own self-managed environment. You may also simplify your cloud management with our cloud solution called Weaviate Cloud, which we offer serverless (referred to as our “**Shared service**”), a single-tenant deployment (**Dedicated**) or inside your self-managed VPC (referred to as our “**Assurance service**”).
 
 <br></br>
 
@@ -73,7 +73,7 @@ You may provide us with personal data relating to another individual than yourse
 
 <br></br>
 
-a. If you **download or use our open-source database**, or if you **use our Weaviate vector database via GCP or AWS marketplace**: when you run the open-source Weaviate database yourself, we do not have access to the data you store in it, and we generally do not process personal data about you. The exception is the telemetry described in this section.
+a. If you **download or use our open-source database**, or if you **use our self-hosted Weaviate vector database via GCP, Azure or AWS marketplace**: when you run the Weaviate database yourself, we do not have access to the data you store in it, and we generally do not process personal data about you. The exception is the telemetry described in this section.
 
 **Telemetry.** Weaviate includes a telemetry function that is **enabled by default**. When it is enabled, each Weaviate node sends a report to Weaviate on startup, every 24 hours, and on shutdown. The report contains:
 
@@ -93,7 +93,7 @@ In addition, while telemetry is enabled, each node periodically retrieves a star
 
 <br></br>
 
-b. If you make **use of our Serverless service**, we process the following personal data, for the following purposes and on the following legal basis:
+b. If you make **use of our Shared or Dedicated service**, we process the following personal data, for the following purposes and on the following legal basis:
 
 <br></br>
 
@@ -111,7 +111,7 @@ Although Weaviate may access personal data you store in the Weaviate database th
 
 <br></br>
 
-c. If you make **use of our BYOC Offering**, we process the following personal data, for the following purposes and on the following legal basis:
+c. If you make **use of our Assurance Offering**, we process the following personal data, for the following purposes and on the following legal basis:
 
 <br></br>
 
