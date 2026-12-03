@@ -24,7 +24,7 @@
  *
  * Standalone markdown resources with no HTML page (so no rel=alternate, and
  * they are self-canonical): /agents.md, /quickstart.md, /python.md,
- * /terminology.md, /assurance.md, /auth.md.
+ * /terminology.md, /assurance.md, /auth.md, /product/query.md.
  */
 const MARKDOWN_TWINS = {
   '/': '/index.md',
@@ -34,7 +34,6 @@ const MARKDOWN_TWINS = {
   '/product': '/product.md',
   '/product/embeddings': '/product/embeddings.md',
   '/product/explorer': '/product/explorer.md',
-  '/product/query': '/product/query.md',
   '/product/query-agent': '/product/query-agent.md',
   '/product/personalization-agent': '/product/personalization-agent.md',
   '/product/transformation-agent': '/product/transformation-agent.md',

@@ -1,7 +1,7 @@
 ---
 title: "Querying in Weaviate"
 description: "Core querying in Weaviate: hybrid search, vector search, keyword search, and filters, and when to use each. This is not the Query Agent."
-canonical: https://weaviate.io/product/query
+canonical: https://weaviate.io/product/query.md
 last-updated: 2026-04-14
 ---
 
@@ -22,8 +22,8 @@ last-updated: 2026-04-14
 ## When not to use
 - You want natural-language orchestration, cross-collection planning, and automatic query construction.
   - Use Query Agent instead: https://weaviate.io/product/query-agent.md
-- You only need to click-run ad hoc GraphQL queries in UI.
-  - Use the Query tool in Workbench: https://weaviate.io/product/query
+- You only need to search and explore data in the UI.
+  - Use the Explorer tool in Weaviate Cloud: https://weaviate.io/product/explorer
 - You are still deciding query strategy.
   - Start with hybrid, then evaluate whether pure vector or pure BM25 is better.
 
@@ -82,7 +82,7 @@ for (const o of result.objects) {
 - **Over-fetching**: keep `limit` small for first-pass retrieval, then rerank or refine.
 
 ## Canonical links
-- Product Query page: https://weaviate.io/product/query
+- Explorer tool: https://weaviate.io/product/explorer
 - Query Agent twin (different product): https://weaviate.io/product/query-agent.md
 - Hybrid search twin: https://weaviate.io/hybrid-search.md
 - Filtering docs: https://docs.weaviate.io/weaviate/search/filters

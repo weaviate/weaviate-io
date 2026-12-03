@@ -29,7 +29,7 @@ const cards = [
         emphasis: "backed by enterprise support.",
       },
       {
-        emphasis: "Multi-tenancy built in, SOC 2 Type II audited, ",
+        emphasis: "Multi-tenancy built in, SOC 2 Type II audited, ISO 27001 certified, ",
         after: "HIPAA available on Dedicated Cloud (AWS).",
       },
     ],

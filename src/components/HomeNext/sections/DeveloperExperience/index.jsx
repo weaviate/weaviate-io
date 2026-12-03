@@ -12,7 +12,7 @@ const navItems = [
     iconActive: "/img/site/2026/Quickstart.svg",
     iconPressed: "/img/site/2026/Quickstart-3.svg",
     description:
-      "Use SDKs for Python, Go, TypeScript, or JavaScript, or connect to GraphQL or REST APIs.",
+      "Use SDKs for Python, Go, TypeScript, or JavaScript, or connect to REST APIs.",
   },
   {
     id: "agent-skills",
