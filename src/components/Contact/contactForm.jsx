@@ -129,7 +129,7 @@ export default function ContactForm({
                 <div className={styles.supportNotice}>
                   <h3>Developer Support</h3>
                   <p>
-                    Ask technical questions, get help with your cluster, share
+                    Ask technical questions, get help with your database, share
                     ideas, and connect with other developers and the Weaviate
                     team.
                   </p>

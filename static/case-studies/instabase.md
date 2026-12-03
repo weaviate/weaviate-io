@@ -28,7 +28,7 @@ Instabase also had to support customers in highly regulated environments: Europe
 
 ## Results
 
-- 50,000+ tenants stored in the Weaviate cluster, with tenant-scoped queries answered in milliseconds.
+- 50,000+ tenants stored in the Weaviate database, with tenant-scoped queries answered in milliseconds.
 - Consistent results across document sizes, from single-page handwritten notes to 400-page financial filings.
 - 450+ data types supported for a single customer solution.
 

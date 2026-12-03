@@ -10,9 +10,9 @@ description: "Available support tiers and plans for Weaviate Cloud users with di
 
 ### Available plans
 
-Sandboxes are not eligible for paid support. Paid support is available for **Shared Cloud** and **Dedicated Cloud** clusters with Flex, Plus, and Premium plans.
+Sandboxes are not eligible for paid support. Paid support is available for **Shared Cloud** and **Dedicated Cloud** databases with Flex, Plus, and Premium plans.
 
-All paid plans include highly available (HA) clusters by default. Weaviate provides comprehensive [service level agreements (SLA)](https://weaviate.io/sla) that define availability guarantees, backup policies, and service credits.
+All paid plans include highly available (HA) databases by default. Weaviate provides comprehensive [service level agreements (SLA)](https://weaviate.io/sla) that define availability guarantees, backup policies, and service credits.
 
 <br></br>
 
@@ -30,7 +30,7 @@ Exclusions from availability calculations include planned maintenance windows (a
 
 ### Sandbox
 
-Free sandbox clusters for experimentation and prototyping.
+Free sandbox databases for experimentation and prototyping.
 <br></br>
 
 **Features:**
@@ -127,7 +127,7 @@ Weaviate Cloud uses transparent, metric-based pricing based on three dimensions:
 - **Storage**: Total disk space for indexes, metadata, and database state
 - **Backups**: Volume of snapshots and retention period
 
-Pricing varies by cloud provider, region, and deployment type. All paid plans include highly available clusters as standard.
+Pricing varies by cloud provider, region, and deployment type. All paid plans include highly available databases as standard.
 
 <br></br>
 

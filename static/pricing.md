@@ -47,7 +47,7 @@ the cloud provider and region.
 ### Free
 
 - **$0 / month, always free.** No credit card required.
-- 1 cluster per user, upgrade to paid at any time.
+- 1 database per user, upgrade to paid at any time.
 - 100,000 objects, 1 GB memory, 10 GB disk.
 - 1 collection, up to 3 tenants.
 - Weaviate Embeddings: 2,000 requests / day. Query Agent: 1,000 requests / month.
@@ -56,9 +56,9 @@ the cloud provider and region.
 ### Flex
 
 - **From $45 / month.** Pay-as-you-go, monthly, no commitment.
-- Shared cloud cluster with the full core database toolkit plus replication.
+- Shared cloud database with the full core database toolkit plus replication.
 - Baseline security with RBAC.
-- Highly available clusters, 99.5% uptime.
+- Highly available databases, 99.5% uptime.
 - Query Agent free tier plus usage-based billing. Embeddings usage-based.
 - Standard support, next-business-day Severity 1 response.
 
@@ -149,7 +149,7 @@ Premium is split into its Shared and Dedicated deployment columns.
 
 | Feature | Free | Flex | Premium (Shared) | Premium (Dedicated) |
 | :--- | :--- | :--- | :--- | :--- |
-| Cluster upgrades | Weaviate-managed | Weaviate-managed | Weaviate-managed | Customer-directed |
+| Database upgrades | Weaviate-managed | Weaviate-managed | Weaviate-managed | Customer-directed |
 
 ### Cloud availability
 
@@ -270,7 +270,7 @@ is a simple number you can calculate rather than abstract read/write units or CP
 cycles. You are also billed for persistent and backup storage of objects and
 their embeddings.
 
-**What is the minimum monthly amount?** The minimum covers the baseline cluster
+**What is the minimum monthly amount?** The minimum covers the baseline database
 cost and includes charges for vector dimensions and storage: $45/month on Flex.
 Contact sales for Premium pricing. Backups are charged on top, based on data
 volume and retention.

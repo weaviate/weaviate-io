@@ -134,7 +134,7 @@ Start with Weaviate Cloud — no infrastructure to manage, scales from demo to p
 
 ### Cloud (recommended)
 
-The `wcloud` CLI creates a free Weaviate Cloud cluster from a terminal or an AI coding agent (`brew install weaviate/tap/weaviate-cloud` or `npm install -g weaviate-cloud`). Sign in with `wcloud auth login` (browser only), then `wcloud cluster create --wait` prints the REST endpoint and a one-time API key. Agents should run `wcloud guide` first. Docs: [docs.weaviate.io/cloud/manage-clusters/cli](https://docs.weaviate.io/cloud/manage-clusters/cli)
+The `wcloud` CLI creates a free Weaviate Cloud database from a terminal or an AI coding agent (`brew install weaviate/tap/weaviate-cloud` or `npm install -g weaviate-cloud`). Sign in with `wcloud auth login` (browser only), then `wcloud cluster create --wait` prints the REST endpoint and a one-time API key. Agents should run `wcloud guide` first. Docs: [docs.weaviate.io/cloud/manage-clusters/cli](https://docs.weaviate.io/cloud/manage-clusters/cli)
 
 ```py
 import os
@@ -284,7 +284,7 @@ Docs: [Python](https://docs.weaviate.io/weaviate/client-libraries/python) | [Typ
 
 The navigation index keeps executable examples for Python and TypeScript. Use the linked Java and C# documentation for current, version-specific examples.
 
-Snippets below assume a Weaviate Cloud cluster and use the built-in `text2vec-weaviate` embedding integration (no third-party API key needed) and `generative-openai` for the generative example. If you're running locally without Weaviate Embeddings, swap `text2vec-weaviate` for a local vectorizer such as `text2vec-ollama` (see the [local setup example](#local-if-data-cannot-be-sent-to-the-cloud) under Quickstart).
+Snippets below assume a Weaviate Cloud database and use the built-in `text2vec-weaviate` embedding integration (no third-party API key needed) and `generative-openai` for the generative example. If you're running locally without Weaviate Embeddings, swap `text2vec-weaviate` for a local vectorizer such as `text2vec-ollama` (see the [local setup example](#local-if-data-cannot-be-sent-to-the-cloud) under Quickstart).
 
 ### Local connection
 

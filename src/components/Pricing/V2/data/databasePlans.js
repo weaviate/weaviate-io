@@ -13,7 +13,7 @@ const databasePlans = [
     ctaHref: '/go/console',
     ctaVariant: 'ghost',
     features: [
-      'Always free — 1 cluster per user, upgrade to paid anytime.',
+      'Always free — 1 database per user, upgrade to paid anytime.',
       '100,000 objects · 1 GB memory · 10 GB disk.',
       '1 collection, up to 3 tenants.',
       'Embeddings (2,000 req/day) + Query Agent (1,000 req/mo).',
@@ -35,9 +35,9 @@ const databasePlans = [
     ctaVariant: 'primary',
     features: [
       'Pay-as-you-go, monthly, no commitment.',
-      'Shared cloud cluster with full core DB toolkit + replication.',
+      'Shared cloud database with full core DB toolkit + replication.',
       'Baseline security with RBAC.',
-      'Highly available clusters — 99.5% uptime.',
+      'Highly available databases — 99.5% uptime.',
       'Query Agent free tier + usage-based; Embeddings usage-based.',
       'Standard support — next-business-day Sev 1',
     ],
@@ -57,7 +57,7 @@ const databasePlans = [
     ctaVariant: 'ghost',
     features: [
       'Prepaid contract with predictable spend.',
-      'Shared cloud cluster with full core DB toolkit.',
+      'Shared cloud database with full core DB toolkit.',
       'SSO / SAML single sign-on.',
       '30-day backup retention with 99.9% uptime.',
       'Query Agent free tier + usage-based; Embeddings usage-based.',

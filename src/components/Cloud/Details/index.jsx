@@ -51,7 +51,7 @@ export default function Details() {
       </div>
       <div className={styles.serviceBox}>
         <div className={styles.serviceText}>
-          <h2>Create your first cluster for free</h2>
+          <h2>Create your first database for free</h2>
 
           <p>
             The easiest way to get started with Weaviate Cloud - create an

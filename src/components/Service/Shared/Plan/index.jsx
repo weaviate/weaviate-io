@@ -26,7 +26,7 @@ export default function ServicePlan() {
               <div className={styles.featureItem}>
                 <span>Simple management</span>
                 <p>
-                  Create and manage clusters with one click through the Weaviate
+                  Create and manage databases with one click through the Weaviate
                   Console. Explore your data interactively and monitor usage in
                   real time.
                 </p>

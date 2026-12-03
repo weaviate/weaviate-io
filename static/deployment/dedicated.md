@@ -30,14 +30,14 @@ last-updated: 2026-03-20
 - Clear scaling path for production LLM/RAG workloads.
 
 ## Quickstart (Python)
-Use the same client APIs once you have your dedicated cluster URL + auth.
+Use the same client APIs once you have your dedicated database URL + auth.
 
 ```py
 import os
 import weaviate
 
 with weaviate.connect_to_weaviate_cloud(
-    cluster_url=os.environ["WEAVIATE_URL"],       # dedicated cluster URL
+    cluster_url=os.environ["WEAVIATE_URL"],       # dedicated database URL
     auth_credentials=os.environ["WEAVIATE_API_KEY"],
 ) as client:
     # Verify connectivity

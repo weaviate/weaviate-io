@@ -328,7 +328,7 @@ const databaseCompare = {
       heading: 'Upgrades',
       rows: [
         {
-          label: 'Cluster upgrades',
+          label: 'Database upgrades',
           values: {
             free: 'Weaviate-managed',
             flex: 'Weaviate-managed',

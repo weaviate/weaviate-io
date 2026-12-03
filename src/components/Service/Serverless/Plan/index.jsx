@@ -20,7 +20,7 @@ export default function ServicePlan() {
             <div className={styles.highlights}>
               <div className={styles.hlPoint}>Choose from 5 cloud regions</div>
               <div className={styles.hlPoint}>
-                Link your external Weaviate clusters
+                Link your external Weaviate databases
               </div>
               <div className={styles.hlPoint}>
                 <p>
@@ -43,7 +43,7 @@ export default function ServicePlan() {
                 Collections definition and management
               </div>
               <div className={styles.hlPoint}>
-                Access to support from our experts for all clusters
+                Access to support from our experts for all databases
               </div>
             </div>
           </div>
