@@ -53,7 +53,7 @@ The subsequent sections address general matters. More specifically, **Section** 
 
 <br></br>
 
-This privacy policy was most recently amended in **March 2026** and this version replaces earlier versions. We may need to amend this privacy policy from time to time. The most recent version of this privacy policy is available on our [website](/service). In case of important changes, we will actively inform you on these changes. 
+This privacy policy was most recently amended in **November 2026** and this version replaces earlier versions. We may need to amend this privacy policy from time to time. The most recent version of this privacy policy is available on our [website](/service). In case of important changes, we will actively inform you on these changes. 
 
 <br></br>
 
@@ -61,7 +61,7 @@ This privacy policy was most recently amended in **March 2026** and this version
 
 <br></br>
 
-Weaviate is an open-source vector database that permits you to store data objects and vector embeddings. You may use our Weaviate vector database in different manners. You may use our open-source vector database technology yourself by deploying it within your own self-managed environment. You may also simplify your cloud management with our cloud solution called Weaviate Cloud, which we offer serverless (referred to as our “**Serverless service**”) or inside your customer managed VPC (referred to as our “**BYOC service**”).
+Weaviate is an open-source vector database that permits you to store data objects and vector embeddings. You may use our Weaviate vector database in different manners. You may use our open-source vector database technology yourself by deploying it within your own self-managed environment. You may also simplify your cloud management with our cloud solution called Weaviate Cloud, which we offer serverless (referred to as our “**Shared service**”), a single-tenant deployment (**Dedicated**) or inside your self-managed VPC (referred to as our “**Assurance service**”).
 
 <br></br>
 
@@ -73,11 +73,27 @@ You may provide us with personal data relating to another individual than yourse
 
 <br></br>
 
-a. If you **download or use our open-source database**, or if you **use our Weaviate vector database via GCP or AWS marketplace**, we generally do not process your personal data. Weaviate OSS includes an optional [telemetry module](https://docs.weaviate.io/deploy/configuration/telemetry) that collects basic system and cloud metadata. This telemetry data includes basic cluster statistics (such as the number of objects) and, where applicable, cloud metadata such as your cloud provider ID. If such cloud metadata can be linked to an identifiable person, it qualifies as personal data. We may share cloud metadata with your cloud provider for the purpose of enabling them to contact you regarding Weaviate support, maintenance, or hosting services. For this processing, we rely on our legitimate interest in promoting and making available our products and services. You can disable the telemetry module at any time by following the instructions in the [telemetry documentation](https://docs.weaviate.io/deploy/configuration/telemetry).
+a. If you **download or use our open-source database**, or if you **use our self-hosted Weaviate vector database via GCP, Azure or AWS marketplace**: when you run the Weaviate database yourself, we do not have access to the data you store in it, and we generally do not process personal data about you. The exception is the telemetry described in this section.
+
+**Telemetry.** Weaviate includes a telemetry function that is **enabled by default**. When it is enabled, each Weaviate node sends a report to Weaviate on startup, every 24 hours, and on shutdown. The report contains:
+
+- **Identifiers**: a random identifier for the running process (new on every restart), a random identifier for the cluster that persists for the lifetime of the cluster, and an identifier for the node. We recommend upgrading or setting `CLUSTER_HOSTNAME` to a value that does not identify you. We also receive the IP address from which the report is sent.
+- **Software and platform**: the Weaviate version, operating system and CPU architecture.
+- **Cluster statistics and configuration**: the number of objects and collections, the number of nodes, the replication factor, the number of collections using multi-tenancy or named vectors, the vector index types in use, and whether asynchronous indexing is enabled. We do not receive your data objects, the names of your collections, properties or tenants, or any content from your datasets.
+- **Modules and client software**: the names of the Weaviate modules (such as vectorizer or generative modules) referenced in your collection definitions, and the number of requests received from each official Weaviate client library and from each integration that identifies itself to Weaviate, by name and version.
+- **Cloud metadata**: if Weaviate detects that it is running on Amazon Web Services, Google Cloud or Microsoft Azure, the name of the provider and your account identifier with that provider (AWS account ID, Google Cloud project ID or Azure subscription ID).
+
+In addition, while telemetry is enabled, each node periodically retrieves a startup banner from weaviate.io, which sends your IP address and Weaviate version to our website hosting provider. Links to our documentation that Weaviate writes into its logs and error messages also include your cluster identifier. If you open such a link, your cluster identifier is sent to our documentation website, and we combine it with the website analytics data described in Section 3. This allows us to connect a Weaviate deployment to the website visits and, where you have identified yourself to us, to the contact records that relate to it.
+
+**Why we process this data and on what basis.** We use telemetry to understand how Weaviate is used, to prioritise and improve our products, to understand the scale of deployments, and to identify organisations that may be interested in our commercial services. Where cloud metadata can be linked to an identifiable person, it is personal data, and we may share it with the relevant cloud provider so that they can contact you about Weaviate support, maintenance or hosting services. For all of this processing we rely on our legitimate interest in improving, promoting and making available our products and services. We have assessed that this interest is not overridden by your interests, because the data is limited to technical and statistical information, does not include the content of your database, and can be switched off at any time.
+
+**How to switch it off.** You can disable telemetry on every node at any time by setting the environment variable `DISABLE_TELEMETRY=true`, as described in our [telemetry documentation](https://docs.weaviate.io/deploy/configuration/telemetry). Disabling telemetry also stops the cloud metadata lookup, the banner retrieval and the cluster identifier in documentation links. You may also object to this processing by contacting us as described in Section 11.
+
+**Retention.** We retain telemetry reports for five years. The IP address from which a report was sent is deleted after six months.
 
 <br></br>
 
-b. If you make **use of our Serverless service**, we process the following personal data, for the following purposes and on the following legal basis:
+b. If you make **use of our Shared or Dedicated service**, we process the following personal data, for the following purposes and on the following legal basis:
 
 <br></br>
 
@@ -95,7 +111,7 @@ Although Weaviate may access personal data you store in the Weaviate database th
 
 <br></br>
 
-c. If you make **use of our BYOC Offering**, we process the following personal data, for the following purposes and on the following legal basis:
+c. If you make **use of our Assurance Offering**, we process the following personal data, for the following purposes and on the following legal basis:
 
 <br></br>
 
@@ -141,13 +157,13 @@ Below, you can read more about the cookies we use and why we use them.
 
 <br></br>
 
-- Essential cookies: These cookies are strictly necessary to provide you with services available through our websites.
+- Necessary cookies: These cookies are strictly necessary to provide you with services available through our websites, including remembering your cookie choices.
 
-- Performance cookies: These cookies are used to enhance the performance and functionality of our websites but are non-essential to their use. However, without these cookies, certain functionality may become unavailable.
+- Preferences cookies: These cookies enable optional functionality on our websites, such as the newsletter sign-up embed, community comments and the documentation chat assistant. Without them, that functionality is replaced by a placeholder until you allow it.
 
-- Analytics cookies: These cookies collect information that is used either in aggregate form to help us understand how our websites are being used or how effective our marketing campaigns are, or to help us customize our websites for you.
+- Statistics cookies: These cookies collect information that is used either in aggregate form to help us understand how our websites are being used or how effective our marketing campaigns are, or to help us customize our websites for you. If you open a documentation link from a Weaviate node that has telemetry enabled, the link contains the identifier of your Weaviate cluster, and we combine it with the analytics data described here. See Section 2(a).
 
-- Advertising cookies: These cookies are used to make advertising messages more relevant to you. They perform functions like preventing the same ad from continuously reappearing, ensuring that ads are properly displayed for advertisers, and in some cases selecting advertisements that are based on your interests.
+- Marketing cookies: These cookies are used to make advertising messages more relevant to you and to recognise you across visits for sales and marketing purposes. They perform functions like preventing the same ad from continuously reappearing, ensuring that ads are properly displayed for advertisers, and in some cases selecting advertisements that are based on your interests.
 
 <br></br>
 
@@ -159,68 +175,53 @@ Cookies categorized as “Embedded” may qualify as any of the above types and 
 
 <br></br>
 
-|                                        |                           |                                                                                                                                                                                                                                 |              |              |
-| -------------------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | ------------ |
-| **Name**                               | **Provider**              | **Purpose**                                                                                                                                                                                                                     | **Duration** | **Category** |
-| \_\_cf\_bm                             | beehiiv                   | Cloudflare places the \_\_cf\_bm cookie on end-user devices that access customer sites protected by Bot Management or Bot Fight Mode. The \_\_cf\_bm cookie is necessary for these bot solutions to function properly.          | 1 day        | Essential    |
-|  cf\_clearance                         | beehiiv                   | Specifies the duration a website is accessible to a specific visitor after passing an access challenge.                                                                                                                         | 1 year       | Essential    |
-| test\_cookie                           | doubleclick.net           | Unclassified.                                                                                                                                                                                                                   | 1 day        | Essential    |
-| VISITOR\_PRIVACY\_METADATA             | youtube.com               | Stores the user's cookie consent state for the current domain.                                                                                                                                                                  | 180 days     | Essential    |
-| XSRF-TOKEN                             | emailpig.com              | Ensures visitor browsing-security by preventing cross-site request forgery. This cookie is essential for the securityof the website and visitor.                                                                                | Session      | Essential    |
-| CookieConsent                          | weaviate.io               | Stores the user's cookie consent state for the current domain.                                                                                                                                                                  | 1 year       | Performance  |
-| \_hjAbsoluteSessionInProgress          | Hotjar                    | This cookie is used to count how many times a website has been visited by different visitors - this is done by assigning the visitor an ID, so the visitor does not get registered twice.                                       | 1 day        | Analytics    |
-| \_hjFirstSeen                          | Hotjar                    | This cookie is used to determine if the visitor has visited the website before, or if it is a new visitor on the website.                                                                                                       | 1 day        | Analytics    |
-| \_hjIncludedInSessionSample\_#         | Hotjar                    | Collects statistics on the visitor's visits to the website, such as the number of visits, average time spent on the website and what pages have been read.                                                                      | 1 day        | Analytics    |
-| \_hjSession\_#                         | Hotjar                    | Collects statistics on the visitor's visits to the website, such as the number of visits, average time spent on the website and what pages have been read.                                                                      | 1 day        | Analytics    |
-| \_hjSessionUser\_#                     | Hotjar                    | Collects statistics on the visitor's visits to the website, such as the number of visits, average time spent on the website and what pages have been read.                                                                      | 1 year       | Analytics    |
-| td                                     | googletagmanager.com      | Registers statistical data on users' behavior on the website. Used for internal analytics by the website operator.                                                                                                              | Session      | Analytics    |
-| \_ga                                   | Google Analytics          | Registers a unique ID that is used to generate statistical data on how the visitor uses the website.                                                                                                                            | 2 years      | Advertising  |
-| \_ga\_#                                | Google Analytics          | Used by Google Analytics to collect data on the number of times a user has visited the website as well as dates for the first and most recent visit.                                                                            | 2 years      | Advertising  |
-| \_gcl\_au                              | Google                    | Used by Google AdSense for experimenting with advertisement efficiency across websites using their services.                                                                                                                    | 3 months     | Advertising  |
-| elfsight\_viewed\_recently             | core.service.elfsight.com | Determines which products the user has viewed, allowing the website to promote related products.                                                                                                                                | 1 day        | Advertising  |
-| IDE                                    | doubleclick.net           | Used by Google DoubleClick to register and report the website user's actions after viewing or clicking one of the advertiser's ads with the purpose of measuring the efficacy of an ad and to present targeted ads to the user. | 1 year       | Advertising  |
-| LAST\_RESULT\_ENTRY\_KEY               | youtube.com               | Used to track user’s interaction with embedded content.                                                                                                                                                                         | Session      | Embedded     |
-| LogsDatabaseV2:V#\|\|LogsRequestsStore | youtube.com               | Unclassified.                                                                                                                                                                                                                   | Persistent   | Embedded     |
-| nextld                                 | youtube.com               | Used to track user’s interaction with embedded content.                                                                                                                                                                         | Session      | Embedded     |
-| pagead/1p-conversion/#/                | google.com                | Unclassified.                                                                                                                                                                                                                   | Session      | Embedded     |
-| remote\_sid                            | youtube.com               | Necessary for the implementation and functionality of YouTube video-content on the website.                                                                                                                                     | Session      | Embedded     |
-| Requests                               | youtube.com               | Used to track user’s interaction with embedded content.                                                                                                                                                                         | Session      | Embedded     |
-| ServiceWorkerLogsDatabase#SWHealthLog  | youtube.com               | Necessary for the implementation and functionality of YouTube video-content on the website.                                                                                                                                     | Persistent   | Embedded     |
-| TESTCOOKIESENABLED                     | youtube.com               | Used to track user’s interaction with embedded content.                                                                                                                                                                         | 1 day        | Embedded     |
-| VISITOR\_INFO1\_LIVE                   | youtube.com               | Unclassified                                                                                                                                                                                                                    | 180 days     | Embedded     |
-| YSC                                    | youtube.com               | Unclassified                                                                                                                                                                                                                    | Session      | Embedded     |
-| ytidb::LAST\_RESULT\_ENTRY\_KEY        | youtube.com               | Used to track user’s interaction with embedded content.                                                                                                                                                                         | Persistent   | Embedded     |
-| YtIdbMeta#databases                    | youtube.com               | Used to track user’s interaction with embedded content.                                                                                                                                                                         | Persistent   | Embedded     |
-| yt-remote-cast-available               | youtube.com               | Stores the user's video player preferences using embedded YouTube video.                                                                                                                                                        | Session      | Embedded     |
-| yt-remote-cast-installed               | youtube.com               | Stores the user's video player preferences using embedded YouTube video.                                                                                                                                                        | Session      | Embedded     |
-| yt-remote-connected-devices            | youtube.com               | Stores the user's video player preferences using embedded YouTube video.                                                                                                                                                        | Persistent   | Embedded     |
-| yt-remote-device-id                    | youtube.com               | Stores the user's video player preferences using embedded YouTube video.                                                                                                                                                        | Persistent   | Embedded     |
-| yt-remote-fast-check-period            | youtube.com               | Stores the user's video player preferences using embedded YouTube video.                                                                                                                                                        | Session      | Embedded     |
-| yt-remote-session-app                  | youtube.com               | Stores the user's video player preferences using embedded YouTube video.                                                                                                                                                        | Session      | Embedded     |
-| yt-remote-session-name                 | youtube.com               | Stores the user's video player preferences using embedded YouTube video.                                                                                                                                                        | Session      | Embedded     |
+The table lists the cookies weaviate.io can set after you accept all categories in the cookie banner. Before you make a choice, or if you decline, only the `CookieConsent` cookie is set. Cookies in the Preferences, Statistics and Marketing categories are set only after you allow that category. We also use Plausible for aggregate visit statistics and a Scarf pixel to understand which organisations visit our site; neither sets a cookie, and both load only if you allow statistics cookies.
+
+|  |  |  |  |  |
+| --- | --- | --- | --- | --- |
+| **Name** | **Provider** | **Purpose** | **Duration** | **Category** |
+| CookieConsent | weaviate.io (Cookiebot) | Stores your cookie consent choice for weaviate.io. | 1 year | Necessary |
+| \_GRECAPTCHA | google.com (Google reCAPTCHA) | Spam protection for forms. Set when a page with a protected form loads. | 6 months | Necessary |
+| \_\_cf\_bm | beehiiv.com (Cloudflare) | Bot detection for the newsletter sign-up embed. | 30 minutes | Preferences |
+| cf\_clearance | beehiiv.com (Cloudflare) | Records that your browser passed a Cloudflare security check for the newsletter embed. | 1 year | Preferences |
+| \_px3 | beehiiv.com (HUMAN Security) | Bot and fraud detection for the newsletter embed. | A few minutes | Preferences |
+| \_pxvid | beehiiv.com (HUMAN Security) | Bot and fraud detection for the newsletter embed. | 1 year | Preferences |
+| pxcts | beehiiv.com (HUMAN Security) | Bot and fraud detection for the newsletter embed. | Session | Preferences |
+| \_ga | weaviate.io (Google Analytics) | Distinguishes visitors to generate aggregate usage statistics. | 13 months | Statistics |
+| \_ga\_# | weaviate.io (Google Analytics) | Keeps the state of the current visit for Google Analytics. | 13 months | Statistics |
+| \_gcl\_au | weaviate.io (Google Ads) | Stores a click identifier to attribute conversions to Google Ads campaigns. | 3 months | Marketing |
+| IDE | doubleclick.net (Google Ads) | Measures ad effectiveness and shows ads relevant to you across sites. | 13 months | Marketing |
+| test\_cookie | doubleclick.net (Google Ads) | Checks whether your browser accepts cookies. | 15 minutes | Marketing |
+| hubspotutk | weaviate.io (HubSpot) | Identifies you to HubSpot across visits and links form submissions to your contact record. | 6 months | Marketing |
+| \_\_hstc | weaviate.io (HubSpot) | Tracks visits: domain, first visit, last visit, current visit and visit count. | 6 months | Marketing |
+| \_\_hssc | weaviate.io (HubSpot) | Tracks the current visit for HubSpot. | 30 minutes | Marketing |
+| \_\_hssrc | weaviate.io (HubSpot) | Detects whether you restarted your browser between visits. | Session | Marketing |
+| \_\_cf\_bm | hs-scripts.com, hs-analytics.net, hs-banner.com, hsadspixel.net, hsforms.com (Cloudflare) | Bot detection for HubSpot scripts and forms. | 30 minutes | Marketing |
+| signals-sdk-user-id | weaviate.io (Common Room) | Identifies you across visits so that Common Room can link website activity to community and product activity. | 1 year | Marketing |
+| signals-sdk-session-id | weaviate.io (Common Room) | Identifies your current visit for Common Room. | 30 minutes | Marketing |
+| bcookie | linkedin.com (LinkedIn Insight) | LinkedIn browser identifier used for ad measurement and audience building. | 1 year | Marketing |
+| li\_gc | linkedin.com (LinkedIn Insight) | Stores the consent state of guests for LinkedIn's non-essential cookies. | 6 months | Marketing |
+| lidc | linkedin.com (LinkedIn Insight) | Routes requests to the right LinkedIn data centre. | 24 hours | Marketing |
+| \_\_cf\_bm | linkedin.com (Cloudflare) | Bot detection for the LinkedIn Insight tag. | 30 minutes | Marketing |
+| VISITOR\_INFO1\_LIVE | youtube.com | Estimates your bandwidth and stores player preferences for embedded YouTube videos. | 6 months | Embedded |
+| VISITOR\_PRIVACY\_METADATA | youtube.com | Stores your YouTube privacy settings for embedded videos. | 6 months | Embedded |
+| YSC | youtube.com | Tracks views of embedded YouTube videos within a session. | Session | Embedded |
+| \_\_Secure-ROLLOUT\_TOKEN | youtube.com | Used by YouTube to roll out player features. | 6 months | Embedded |
+| \_\_Secure-YNID | youtube.com | Used by YouTube for embedded player functionality. | 6 months | Embedded |
 
 ****
 
 **console.weaviate.cloud**
 
-|                                   |                        |                                                                                                                                                                                                      |              |              |
-| --------------------------------- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | ------------ |
-| **Name**                          | **Provider**           | **Purpose**                                                                                                                                                                                          | **Duration** | **Category** |
-| \_\_Host-next-auth.csrf-token     | console.weaviate.cloud | Ensures visitor browsing-security by preventing cross-site request forgery. This cookie is essential for the securityof the website and visitor.                                                     | Session      | Necessary    |
-| \_\_Secure-next-auth.callback-url | console.weaviate.cloud | Used in order to detect spam and improve the website's security.                                                                                                                                     | Session      | Necessary    |
-| graphiql:theme                    | console.weaviate.cloud | Used to store the query module design theme.                                                                                                                                                         | Persistent   | Necessary    |
-| nextauth.message                  | console.weaviate.cloud | Preserves users' states across page requests.                                                                                                                                                        | Persistent   | Necessary    |
-| CookieConsent                     | console.weaviate.cloud | Stores the user's cookie consent state for the current domain.                                                                                                                                       | 1 year       | Performance  |
-| \_hjAbsoluteSessionInProgress     | Hotjar                 | This cookie is used to count how many times a website has been visited by different visitors - this is done by assigning the visitor an ID, so the visitor does not get registered twice.            | 1 day        | Analytics    |
-| \_hjCookieTest                    | Hotjar                 | Collects data on the user’s navigation and behavior on the website. This is used to compile statistical reports andheatmaps for the website owner.                                                   | Session      | Analytics    |
-| \_hjFirstSeen                     | Hotjar                 | This cookie is used to determine if the visitor has visited the website before, or if it is a new visitor on the website.                                                                            | 1 day        | Analytics    |
-| \_hjIncludedInSessionSample\_#    | Hotjar                 | Collects statistics on the visitor's visits to the website, such as the number of visits, average time spent on the website and what pages have been read.                                           | 1 day        | Analytics    |
-| \_hjSession\_#                    | Hotjar                 | Collects statistics on the visitor's visits to the website, such as the number of visits, average time spent on the website and what pages have been read.                                           | 1 day        | Analytics    |
-| \_hjSessionUser\_#                | Hotjar                 | Collects statistics on the visitor's visits to the website, such as the number of visits, average time spent on the website and what pages have been read.                                           | 1 year       | Analytics    |
-| \_hjTLDTest                       | Hotjar                 | Registers statistical data on users' behavior on the website. Used for internal analytics by the website operator.                                                                                   | Session      | Analytics    |
-| hjActiveViewportIds               | Hotjar                 | This cookie contains an ID string on the current session. This contains non-personal information on whatsubpages the visitor enters – this information is used to optimize the visitor's experience. | Persistent   | Analytics    |
-| hjViewportId                      | Hotjar                 | Saves the user's screen size in order to adjust the size of images on the website.                                                                                                                   | Session      | Analytics    |
-| hjActiveViewportIds               | Hotjar                 | This cookie contains an ID string on the current session. This contains non-personal information on what subpage the visitor enters – this information is used to optimize the visitor's experience. | Persistent   | Analytics    |
+The console sets only cookies that are necessary for signing in and keeping you signed in, so it does not show a cookie banner. It uses Plausible for aggregate usage statistics and a Scarf pixel to understand which organisations use the console; neither sets a cookie. Your interface preferences, such as the query editor theme, are kept in your browser's local storage and are not shared with third parties.
+
+|  |  |  |  |  |
+| --- | --- | --- | --- | --- |
+| **Name** | **Provider** | **Purpose** | **Duration** | **Category** |
+| \_\_cf\_bm | auth.weaviate.cloud (Cloudflare) | Bot detection for the sign-in service. | 30 minutes | Necessary |
+| \_cfuvid | auth.weaviate.cloud (Cloudflare) | Rate limiting for the sign-in service. | Session | Necessary |
+| DS | console.weaviate.cloud (Descope) | Your sign-in session token. | Duration of your session | Necessary |
+| DSR | console.weaviate.cloud (Descope) | Refresh token that keeps you signed in between visits. | Until you sign out [confirm refresh-token lifetime] | Necessary |
 
 Kindly note that our websites may contain links to websites of third parties. This privacy policy is not applicable to the collection and use of personal data via said websites, and neither are we responsible for it. Please see the privacy policies of the relevant third-party websites (where available) for more information on how, why, and what personal data are collected on these websites:
 
@@ -445,13 +446,13 @@ We may disclose your personal data or make your personal data available to third
 
 - Stripe, for payment processing;
 
-- Google, for email, document storage, and data warehousing;
+- Google, for email, document storage, data warehousing, and storing and analysing telemetry data;
 
 - Zapier, for workflow automation.
 
 - Zoom, for hosting online events and webinars;
 
-- Cloud providers (such as AWS and GCP), for sharing cloud metadata collected via our optional telemetry module, to enable them to contact you regarding Weaviate support, maintenance, or hosting services.
+- Cloud providers (such as AWS and GCP), for sharing cloud metadata collected via the telemetry function of our open-source database (see Section 2(a)), to enable them to contact you regarding Weaviate support, maintenance, or hosting services.
 
 - Condens, for securely storing and analyzing UX research sessions, managing participant information, and organizing research findings.
 
@@ -470,7 +471,7 @@ Weaviate has implemented various measures to protect your personal data. For ins
 
 <br></br>
 
-We retain your personal data for a period of 5 years or as long as required to realize the objectives as described in this privacy policy. If we no longer require personal data, then we delete this personal data or anonymize it in order that they can no longer be linked to you.
+We retain your personal data for a period of 5 years or as long as required to realize the objectives as described in this privacy policy. Telemetry reports from the open-source database (Section 2(a)) are retained for [two years]; the IP address in each report is deleted after six months. If we no longer require personal data, then we delete this personal data or anonymize it in order that they can no longer be linked to you.
 
 <br></br>
 
