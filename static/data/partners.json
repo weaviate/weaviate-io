@@ -48,7 +48,7 @@
           },
           {
             "topic": "Deploy a Weaviate vector database on GKE",
-            "description": "This tutorial shows you how to deploy a Weaviate vector database cluster on Google Kubernetes Engine (GKE).",
+            "description": "This tutorial shows you how to deploy a Weaviate vector database on Google Kubernetes Engine (GKE).",
             "type": "Guide",
             "url": "https://cloud.google.com/kubernetes-engine/docs/tutorials/deploy-weaviate"
           },
@@ -1070,7 +1070,7 @@
       {
         "type": "code",
         "lang": "python",
-        "code": "weaviate_client = weaviate.Client(\"http://localhost:8080\") # or pass in your WCD cluster url \n retriever_module = WeaviateRM(\"WeaviateBlogChunk\", # collection name weaviate_client=weaviate_client)"
+        "code": "weaviate_client = weaviate.Client(\"http://localhost:8080\") # or pass in your WCD database URL \n retriever_module = WeaviateRM(\"WeaviateBlogChunk\", # collection name weaviate_client=weaviate_client)"
       }
     ],
     "resourcesGroups": [

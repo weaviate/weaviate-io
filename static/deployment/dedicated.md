@@ -37,7 +37,7 @@ import os
 import weaviate
 
 with weaviate.connect_to_weaviate_cloud(
-    cluster_url=os.environ["WEAVIATE_URL"],       # dedicated cluster URL
+    cluster_url=os.environ["WEAVIATE_URL"],       # dedicated database URL
     auth_credentials=os.environ["WEAVIATE_API_KEY"],
 ) as client:
     # Verify connectivity
