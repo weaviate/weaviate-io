@@ -1,6 +1,7 @@
 import Link from '@docusaurus/Link';
 import React from 'react';
 import styles from './styles.module.scss';
+import ConsentIframe from '@site/src/components/ConsentIframe';
 
 export default function Highlights() {
   return (
@@ -79,7 +80,11 @@ export default function Highlights() {
           </div>
           <div className={styles.imageCard}>
             <div className={styles.videoWrapper}>
-              <iframe
+              {/* YouTube sets cookies as soon as the frame loads, so the frame is
+                  only rendered after the visitor allows marketing cookies. */}
+              <ConsentIframe
+                category="marketing"
+                placeholder="Allow marketing cookies to watch this video"
                 className={styles.videoFrame}
                 src="https://www.youtube-nocookie.com/embed/PhCrlpUwEhU?rel=0&modestbranding=1"
                 title="Elysia – Agentic RAG Framework (Demo)"
