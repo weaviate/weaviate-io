@@ -5,17 +5,17 @@ date: 2026-12-10
 draft: true
 ---
 
-If you follow AI news, you have probably heard of Jev. The day it was released, it became a phenomenon in the AI ecosystem. However, when I first read about it, I wondered: what is this? Jev sounds like a Pokémon.
+If you follow AI news, you have probably heard of Jev. The day it was released, it became a phenomenon in the AI ecosystem. However, when I first read about it, I wondered: what is this? "Jev" sounds like a Pokémon.
 
 [![](./img/Gemini_Generated_Image_sezaccsezaccseza.jpg)](./img/Gemini_Generated_Image_sezaccsezaccseza.jpg)
 
-I am probably biased, as I’ve always been a huge Pokémon fan, but this is how I imagined it in my mind. Of course, Jev isn’t a Pokémon (even though it would make a cool one); it’s the name of the first decision model released by TypeSafe AI. This release was followed by a wave of similar decision models being released by other companies like OpenAI, LiquidAI, Perplexity, Google and Microsoft. The Pokémon motto got a new version: “Gotta build ’em all”. But why is Jev so important? And why does every company want its own Jev?
+I am probably biased, as I’ve always been a huge Pokémon fan, but this is how I imagined it. Of course, Jev isn’t a Pokémon (even though it would make a cool one); it’s the name of the first decision model released by TypeSafe AI. This release was followed by a wave of similar decision models being released by other companies like OpenAI, LiquidAI, Perplexity, Google and Microsoft. The Pokémon motto got a new version: “Gotta **build** ’em all”.
 
-I'll answer that in a minute. But first, let me show you the trick that got me hooked.
+But why is Jev so important? And why does every company want its own Jev? I'll answer that in a minute. But first, let me show you the trick that got me hooked.
 
 Imagine a Pokédex. You search for "water" and you get 20 Pokémon back. Nothing special, any search can do that. Now ask for something else: which of them are blue? The Pokédex almost never tells you the color of a Pokémon. To find out, you have to look at the picture.
 
-And that is a job for Jev. Weaviate runs the search, Jev looks at the artwork of every result, and the blue ones go to the top:
+Enter Jev. Weaviate runs the initial search, Jev looks at the artwork of every result, and the blue ones go to the top, with very little additional latency added to the search:
 
 [![](./img/Screenshot_2026-12-02_at_15.30.50.png)](./img/Screenshot_2026-12-02_at_15.30.50.png)
 
@@ -26,11 +26,13 @@ We will build this Pokédex together at the end of the post, and you will be abl
 <details open>
   <summary><h3>Jev & decision models - A brief background</h3></summary>
 
-Jev was the first System 1 model (now you understand why Jev has a number one on its forehead, right?). The idea of System 1 comes from the concept Daniel Kahneman popularized in his book *Thinking, Fast and Slow*. He describes two modes of thinking, System 1 and System 2. System 1 thinking is fast, pattern-based and intuitive. For example, it would trigger when you are driving on an empty highway, or when adding 2 + 2. System 2 is slower and more deliberate. It would be used when you follow a recipe or park your car. Following that analogy, TypeSafe AI released a new type of AI model called a decision model or System 1 model, which answers one fixed question about one input. It returns a probability, a choice or a position on a scale. And it does it fast and at a low price.
+Jev was the first System 1 model (now you understand why Jev has a number one on its forehead, right?). The idea of System 1 comes from the concept Daniel Kahneman popularized in his book *Thinking, Fast and Slow*. He describes two modes of thinking, System 1 and System 2. System 1 thinking is fast, pattern-based and intuitive. For example, it triggers when you are driving on an empty highway, or when adding 2 + 2. System 2 is slower and more deliberate. You use it when you follow a recipe or park your car. Following that analogy, TypeSafe AI released a new type of AI model called a decision model, which answers one fixed question about one input. It returns a probability, a choice or a position on a scale. And it does it fast and at a low price. So they called it a "System 1 model".
 
-Decision models do not charge by output as generative models do. They charge by input and generate no text; that’s what makes them so cheap and fast. Following the concepts from *Thinking, Fast and Slow*, a generative model like ChatGPT would be a System 2 model. Slower and more deliberate.
+Following the concepts from *Thinking, Fast and Slow*, a generative model like ChatGPT would be a System 2 model. Slower and more deliberate.
 
-That is also why so many AI companies rushed to build their own. Much of production AI work is classification, filtering, routing or scoring, where teams have had to use slow, expensive generative LLMs just to get a yes, a label or a number. Decision models are purpose-built for that job.
+Decision models are not charged for its outputs as generative models are. They are only charged for their input tokens and generate no text; and they tend to be smaller than generative models.
+
+That's what makes them so cheap and fast. But they are still extremely useful. Much of production AI work is classification, filtering, routing or scoring, where teams have had to use slow, expensive generative LLMs just to get a yes, a label or a number. Decision models are purpose-built for that job. That is why so many AI companies rushed to build their own.
 
 </details>
 
@@ -72,11 +74,11 @@ And that small change opens a lot of doors. A search finds what is close to your
 
 It also keeps the bill under control. The model only judges the results the search returns. If you ask for 20 results, it reads 20 documents. Not your whole collection.
 
-### But is it any good at reranking?
+### So how good is it at reranking?
 
-Fair question, and I didn’t want to answer it with a feeling. So we ran a benchmark: the two decision models (Jev and OpenAI’s gpt-6-luna) against two of the best classic rerankers out there (Voyage rerank-3 and Cohere Rerank 5 Pro), all of them through Weaviate.
+Fair question, and I didn’t want to answer it on a hunch. Instead, we ran a benchmark: the two decision models (Jev and OpenAI’s gpt-6-luna) against two of the best classic rerankers out there (Voyage rerank-3 and Cohere Rerank 5 Pro), all of them through Weaviate.
 
-There will be a separate blog post with all the details, so here is just a small appetizer. This is **NevIR**, a dataset built to be nasty: every question comes in two versions, one of which has a negation, and each version has a different right document. To score a point, the reranker has to get both right.
+There will be a separate blog post with all the details, so here is just a small appetizer. This is **NevIR**, a dataset built to be *nasty*: every question comes in two versions, one of which has a negation, and each version has a different right document. To score a point, the reranker has to get both right.
 
 [![](./img/benchmark-nevir.png)](./img/benchmark-nevir.png)
 
@@ -88,7 +90,7 @@ A decision model judges a statement, and the questions in these datasets are sea
 The document answers or directly addresses this query: {query}
 ```
 
-The classic rerankers received the plain query. The wrapper lives in the benchmark, not in Weaviate: Weaviate doesn’t add any relevance wording to what you write in the rerank query. We tried four wordings on a separate set of validation questions and this one was the best on average for both models. Sending the bare query was also in the test. For Jev it did slightly better on the negation questions, but clearly worse on plain relevance. The takeaway for you: if all you want is “sort these by relevance”, wrap your query like we did. If you have a real condition, like “The customer is about to churn”, just write the condition.
+The classic rerankers received the plain query. The wrapper lives in the benchmark, not in Weaviate: Weaviate doesn’t add any relevance wording to what you write in the rerank query. We tried four wordings on a separate set of validation questions and this one was the best on average for both models. We also tested sending the bare query. For Jev it did slightly better on the negation questions, but clearly worse on plain relevance. The takeaway for you: if all you want is “sort these by relevance”, wrap your query like we did. If you have a real condition, like “The customer is about to churn”, just write the condition.
 
 To be fair to everybody: this is not the whole story. On plain “find me the most relevant document” datasets, Voyage rerank-3 was still ahead of Jev (0.559 against 0.523 nDCG@10 on FIQA), and on NevIR OpenAI’s model trailed Voyage as well. So I wouldn’t say a decision model is automatically a better reranker. It is a reranker that answers a different kind of question, and when you pair a strong one like Jev with a condition, a negation or an instruction, that’s where it shines. On speed and price, both models played in the same league as the classic rerankers in our runs (we will share the full latency and cost numbers in the upcoming benchmark post).
 
@@ -99,7 +101,7 @@ As of Weaviate 1.41, there are two new reranker modules:
 - `rerank-typesafeai`, which uses Jev.
 - `rerank-openai`, which uses OpenAI’s decision model.
 
-If you have ever used a reranker in Weaviate, there is nothing new to learn. You set the reranker in the collection and pass a `Rerank` in the query. The only difference is what you write in it: the query of the rerank is the statement you want the module to judge, and the `rerank_score` you get back is the probability that the statement is true.
+If you have ever used a reranker in Weaviate, there is nothing new to learn. You set the reranker in the collection and pass a `Rerank` in the query. The only difference is what you write in it: the rerank query is the statement you want the module to judge, and the `rerank_score` you get back is the probability that the statement is true.
 
 ```python
 tickets = client.collections.create(
@@ -127,9 +129,9 @@ Let’s build a small Pokédex and ask it questions about how the Pokémon *look
 
 1. Create your cluster and grab the credentials
 
-Log in to the Weaviate Cloud console and create a Free Tier cluster. When it is ready, open the cluster details and copy two things: the REST endpoint (this is your cluster URL) and an API key. If it is your first time accessing your instance, you will need to create one; an admin key is the simplest for this demo, because we are going to create a collection.
+Log in to the Weaviate Cloud console and create a Free Tier cluster. When it is ready, open the cluster details and copy two things: the REST endpoint (this is your cluster URL) and an API key. If it is your first time accessing your instance, create an admin key.
 
-Now put them in your terminal, together with the key of the provider you picked:
+Now export them in your terminal, together with the key for the provider you picked:
 
 ```bash
 export WEAVIATE_URL="https://your-cluster.weaviate.cloud"
@@ -338,4 +340,6 @@ And three things I learned while playing with it:
 
 This is only the first step. Today Weaviate reranks using the predicate. The other two primitives, choice and score, are not there yet. If you have a use case for them, tell us in the [forum](https://forum.weaviate.io/).
 
-*Pokémon and all Pokémon character names are trademarks of Nintendo, Creatures Inc. and GAME FREAK inc. This post is not affiliated with, sponsored by or endorsed by any of them, or by The Pokémon Company. The names appear here only to illustrate a technical example. Weaviate does not host or distribute any Pokémon data or artwork: the demo downloads it to your own machine from [PokéAPI](https://pokeapi.co/), an independent community project, and its use is subject to their terms. The header image is an original illustration made for this post and does not depict any Pokémon character.*
+-----
+
+*Pokémon and Pokémon character names are trademarks of Nintendo, Creatures Inc., and GAME FREAK inc.; this post is not affiliated with or endorsed by them or The Pokémon Company. Weaviate does not host or distribute any Pokémon data or artwork-the demo downloads it directly to your machine from [PokéAPI](https://pokeapi.co/), subject to their terms.*
