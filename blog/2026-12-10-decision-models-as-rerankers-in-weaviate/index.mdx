@@ -19,6 +19,8 @@ And that is a job for Jev. Weaviate runs the search, Jev looks at the artwork of
 
 [![](./img/Screenshot_2026-12-02_at_15.30.50.png)](./img/Screenshot_2026-12-02_at_15.30.50.png)
 
+Look at the four columns. With hybrid search, a classic text reranker (Voyage) or even Jev reading only the text, only 7 of the top 10 results are blue, because the Pokédex entries rarely mention color. When Jev looks at the artwork instead (rightmost column), all 10 blue Pokémon rise to the top, with a sharp drop from 0.80 for the last blue match to 0.28 for Dewgong (white).
+
 We will build this Pokédex together at the end of the post, and you will be able to run it yourself. But first, let me introduce Jev properly.
 
 <details open>
@@ -28,11 +30,13 @@ Jev was the first System 1 model (now you understand why Jev has a number one on
 
 Decision models do not charge by output as generative models do. They charge by input and generate no text; that’s what makes them so cheap and fast. Following the concepts from *Thinking, Fast and Slow*, a generative model like ChatGPT would be a System 2 model. Slower and more deliberate.
 
+That is also why so many AI companies rushed to build their own. Much of production AI work is classification, filtering, routing or scoring, where teams have had to use slow, expensive generative LLMs just to get a yes, a label or a number. Decision models are purpose-built for that job.
+
 </details>
 
 ### Decision model outputs
 
-Most decision models support the following primitives: predicate (or noul), score and choice.
+Most decision models support three primitives: predicate (or noul), choice and score. Our Weaviate integration uses the predicate today; choice and score round out what these models can do.
 
 #### Predicate
 
@@ -52,11 +56,11 @@ A score places the input on a scale that you define. Imagine the levels “no si
 
 [![](./img/slide-07-score.png)](./img/slide-07-score.png)
 
-All three have something in common: the answer is a number, not text. You can sort by it, filter by it or use it to route a ticket, and you never have to parse what the model wrote. And the input is not limited to text. Most of the released decision models can answer the same kinds of questions about an image.
+All three have something in common: the answer is structured and numeric, not free-form text. You can sort by it, filter by it or use it to route a ticket, and you never have to parse what the model wrote. And the input is not limited to text. Most of the released decision models can answer the same kinds of questions about an image, whether picking a label like below or evaluating a yes/no predicate:
 
 [![](./img/slide-08-images.png)](./img/slide-08-images.png)
 
-Look again at what a predicate gives you: **one number per document**. For the question “The customer is about to churn”, the model returns 0.94 for one ticket or 0.12 for another one.
+Look again at what a predicate gives you: **one number per document**. For the statement “The customer is about to churn”, the model returns 0.94 for one ticket or 0.12 for another one.
 
 ## Jev in Weaviate
 
@@ -76,7 +80,7 @@ There will be a separate blog post with all the details, so here is just a small
 
 [![](./img/benchmark-nevir.png)](./img/benchmark-nevir.png)
 
-Vector search alone gets it right 18% of the time, which is not a surprise: for an embedding, “has” and “doesn’t have” look almost the same. The classic rerankers get that up to just above 70%. And Jev gets all the way to 80%!
+Vector search alone gets it right 18% of the time, which is not a surprise: for an embedding, “has” and “doesn’t have” look almost the same. The classic rerankers do much better, reaching 62% (Cohere) and 71% (Voyage). Between the two decision models, results split: OpenAI’s gpt-6-luna lands at 65% (behind Voyage), while Jev gets all the way to 80%!
 
 A decision model judges a statement, and the questions in these datasets are search queries, not statements. So in the benchmark, we didn’t send the query as is. We wrapped it in a statement that asks for relevance, which is exactly what a classic reranker measures:
 
@@ -86,7 +90,7 @@ The document answers or directly addresses this query: {query}
 
 The classic rerankers received the plain query. The wrapper lives in the benchmark, not in Weaviate: Weaviate doesn’t add any relevance wording to what you write in the rerank query. We tried four wordings on a separate set of validation questions and this one was the best on average for both models. Sending the bare query was also in the test. For Jev it did slightly better on the negation questions, but clearly worse on plain relevance. The takeaway for you: if all you want is “sort these by relevance”, wrap your query like we did. If you have a real condition, like “The customer is about to churn”, just write the condition.
 
-To be fair to everybody: this is not the whole story. On plain “find me the most relevant document” datasets, Voyage rerank-3 was still ahead of Jev (0.559 against 0.523 nDCG@10 on FIQA). So I wouldn’t say a decision model is a better reranker. It is a reranker that answers a different kind of question, and when the question is a condition, a negation or an instruction, that’s where it shines. On speed and price it played in the same league as the classic rerankers in our runs.
+To be fair to everybody: this is not the whole story. On plain “find me the most relevant document” datasets, Voyage rerank-3 was still ahead of Jev (0.559 against 0.523 nDCG@10 on FIQA), and on NevIR OpenAI’s model trailed Voyage as well. So I wouldn’t say a decision model is automatically a better reranker. It is a reranker that answers a different kind of question, and when you pair a strong one like Jev with a condition, a negation or an instruction, that’s where it shines. On speed and price, both models played in the same league as the classic rerankers in our runs (we will share the full latency and cost numbers in the upcoming benchmark post).
 
 ### Decision models in Weaviate
 
@@ -110,7 +114,7 @@ result = tickets.query.hybrid(
 )
 ```
 
-And here comes my favorite part: `prop` can also be an image. Both models can look at a picture, so you can ask a question about a `blob` property. As far as I know, no other reranker in Weaviate can do that.
+And here comes my favorite part: `prop` can also be an image. Both models can look at a picture, so you can ask a question about a `blob` property. As far as I know, no other reranker in Weaviate can do that. You don’t need to embed your images or re-index your collection to do this. Even if you already use multimodal embeddings, they struggle with specific visual conditions or negations, while a decision model can judge any new yes/no statement directly on the retrieved images at query time.
 
 Which brings us back to where we started.
 
@@ -307,7 +311,7 @@ with connect() as client:
     pokemon.config.update(reranker_config=Reconfigure.Reranker.openai())  # or .typesafeai()
 ```
 
-Then run `3_query.py` and you will get the same results using the other provider.
+Then run `3_query.py` to run the same queries with the other provider and compare the rankings.
 
 ### Jev was caught! Now what?
 
