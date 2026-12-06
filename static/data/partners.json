@@ -2249,5 +2249,58 @@
         ]
       }
     ]
+  },
+  {
+    "name": "Nodecode",
+    "image": "/img/site/nodecode_logo.svg",
+    "link": "nodecode",
+    "description": "Nodecode provides Cyber v1 (nodecode-cyber-v1), an OpenAI-compatible generative AI API from Foresight Labs built for private cybersecurity analysis and coding RAG workloads with architectural zero data retention.",
+    "tags": [
+      "Model Providers",
+      "Integration"
+    ],
+    "company": "Nodecode",
+    "howItWorks": "Connect Weaviate's built-in <code>generative-openai</code> module directly to <a href=\"https://nodecode.ai/cyber\">Nodecode Cyber v1</a> by setting <code>base_url=\"https://api.nodecode.ai\"</code> and passing your Nodecode API key in the <code>X-OpenAI-Api-Key</code> header. Weaviate runs retrieval and calls <code>/v1/chat/completions</code> directly for <code>single_prompt</code> and <code>grouped_task</code> RAG workflows over private security advisories or codebases with memory-only processing and zero prompt logging. You can also pair Weaviate search with the standard OpenAI SDK pointed at <code>https://api.nodecode.ai/v1</code>; see the <a href=\"https://nodecode.ai/docs\">Nodecode documentation</a> for API details.",
+    "setup": [
+      "Start Weaviate with ENABLE_MODULES=generative-openai and obtain an API key from https://nodecode.ai/cyber.",
+      "Connect via weaviate-client passing headers={'X-OpenAI-Api-Key': os.environ['NODECODE_API_KEY']}.",
+      "Create a collection with Configure.Generative.openai(model='nodecode-cyber-v1', base_url='https://api.nodecode.ai') and run collection.generate queries."
+    ],
+    "resourcesGroups": [
+      {
+        "title": "Hands-on Learning",
+        "items": [
+          {
+            "topic": "Private Security RAG with Nodecode Cyber v1",
+            "description": "End-to-end Jupyter notebook demonstrating native Weaviate generative-openai and OpenAI SDK RAG with nodecode-cyber-v1.",
+            "type": "Notebook",
+            "url": "https://github.com/weaviate/recipes/pull/328"
+          },
+          {
+            "topic": "Nodecode documentation",
+            "description": "API reference, authentication, model endpoints, and CLI guides for Nodecode.",
+            "type": "Guide",
+            "url": "https://nodecode.ai/docs"
+          }
+        ]
+      },
+      {
+        "title": "Read and Listen",
+        "items": [
+          {
+            "topic": "Nodecode Cyber v1 overview",
+            "description": "Architecture, zero-data-retention guarantees, and pricing for Nodecode Cyber v1.",
+            "type": "Guide",
+            "url": "https://nodecode.ai/cyber"
+          }
+        ]
+      }
+    ],
+    "cta": [
+      {
+        "label": "Explore Nodecode",
+        "url": "https://nodecode.ai/cyber"
+      }
+    ]
   }
 ]
