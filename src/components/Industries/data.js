@@ -11,24 +11,28 @@ export const industries = [
         title: "Search a visual archive by meaning",
         description:
           "Find shots, scenes, products, and concepts without depending on exact filenames or manual tags.",
+        icon: "/img/site/2026/database-icon-01.svg",
         accent: "#00FE6B",
       },
       {
         title: "Build a multimodal research assistant",
         description:
           "Explore images, transcripts, briefs, and documents through one conversational experience.",
+        icon: "/img/site/2026/database-icon-04.svg",
         accent: "#26D6FF",
       },
       {
         title: "Recommend what audiences discover next",
         description:
           "Use semantic similarity and context to create more relevant content journeys.",
+        icon: "/img/site/2026/database-icon-02.svg",
         accent: "#D77AFF",
       },
       {
         title: "Reuse the best ideas in your library",
         description:
           "Surface related campaigns and creative work before teams start from scratch.",
+        icon: "/img/site/2026/database-icon-03.svg",
         accent: "#FFB648",
       },
     ],
@@ -92,24 +96,28 @@ export const industries = [
         title: "Build an investment research assistant",
         description:
           "Search reports, filings, earnings calls, and market commentary through one grounded conversational experience.",
+        icon: "/img/site/2026/database-icon-04.svg",
         accent: "#00FE6B",
       },
       {
         title: "Find answers across policies and controls",
         description:
           "Help teams retrieve relevant internal guidance, procedures, and regulatory context without relying on exact keywords.",
+        icon: "/img/site/2026/database-icon-01.svg",
         accent: "#26D6FF",
       },
       {
         title: "Give service teams better context",
         description:
           "Bring together product knowledge and customer history to support more relevant, consistent responses.",
+        icon: "/img/site/2026/database-icon-03.svg",
         accent: "#D77AFF",
       },
       {
         title: "Surface similar cases and documents",
         description:
           "Connect related claims, transactions, investigations, or agreements to accelerate specialist review.",
+        icon: "/img/site/2026/database-icon-02.svg",
         accent: "#FFB648",
       },
     ],
@@ -135,6 +143,20 @@ export const industries = [
           "See how a leading US financial data company created a shared foundation for secure internal and customer-facing AI applications.",
         href: "/case-studies/finance",
       },
+      {
+        type: "Customer story",
+        title: "Delegance builds an AI-native insurance brokerage",
+        description:
+          "See how Delegance uses Weaviate to work with insurance documents and support agentic brokerage workflows.",
+        href: "/case-studies/delegance",
+      },
+      {
+        type: "Customer story",
+        title: "MarvelX scales insurance processing",
+        description:
+          "Explore how MarvelX uses Weaviate for AI agents handling high-volume insurance workflows.",
+        href: "/case-studies/marvelx",
+      },
     ],
     resources: [
       {
@@ -158,6 +180,13 @@ export const industries = [
           "Understand when semantic retrieval is enough and when connected data calls for a graph-based approach.",
         href: "/blog/graph-rag",
       },
+      {
+        type: "Guide",
+        title: "Extract meaning from charts and tables in PDFs",
+        description:
+          "Search investor presentations with multi-vector retrieval and use Query Agent to answer questions with page-image citations.",
+        href: "/blog/charts-tables-pdfs",
+      },
     ],
   },
   {
@@ -172,24 +201,28 @@ export const industries = [
         title: "Let shoppers search the way they speak",
         description:
           "Match natural descriptions such as style, occasion, and intent to the most relevant products in your catalogue.",
+        icon: "/img/site/2026/database-icon-01.svg",
         accent: "#00FE6B",
       },
       {
         title: "Recommend products with more context",
         description:
           "Combine semantic similarity with customer preferences to create useful alternatives, bundles, and discovery journeys.",
+        icon: "/img/site/2026/database-icon-02.svg",
         accent: "#26D6FF",
       },
       {
         title: "Build a conversational shopping assistant",
         description:
           "Help customers compare options and narrow large catalogues through grounded, product-aware conversations.",
+        icon: "/img/site/2026/database-icon-04.svg",
         accent: "#D77AFF",
       },
       {
         title: "Enrich and organise product content",
         description:
           "Connect descriptions, imagery, reviews, and attributes so merchandising teams can find gaps and improve listings.",
+        icon: "/img/site/2026/database-icon-03.svg",
         accent: "#FFB648",
       },
     ],
@@ -252,24 +285,28 @@ export const industries = [
         title: "Build search that understands your product",
         description:
           "Help users discover features, documentation, and answers even when their language differs from your internal terminology.",
+        icon: "/img/site/2026/database-icon-01.svg",
         accent: "#00FE6B",
       },
       {
         title: "Create an AI support engineer",
         description:
           "Ground answers in documentation, tickets, release notes, and known issues to speed up technical support.",
+        icon: "/img/site/2026/database-icon-04.svg",
         accent: "#26D6FF",
       },
       {
         title: "Give agents long-term context",
         description:
           "Let AI workflows retrieve the relevant history, preferences, and decisions they need across sessions.",
+        icon: "/img/site/2026/database-icon-02.svg",
         accent: "#D77AFF",
       },
       {
         title: "Connect knowledge across your company",
         description:
           "Make engineering discussions, product decisions, documentation, and research accessible through one intelligent layer.",
+        icon: "/img/site/2026/database-icon-03.svg",
         accent: "#FFB648",
       },
     ],
@@ -302,6 +339,13 @@ export const industries = [
           "Instabase processes more than 500,000 documents each day and supports over 450 data types with Weaviate.",
         href: "/case-studies/instabase",
       },
+      {
+        type: "Customer story",
+        title: "predori builds a patent intelligence platform",
+        description:
+          "See how predori uses Weaviate for patent research and reduced operational costs by over 80%.",
+        href: "/case-studies/predori",
+      },
     ],
     resources: [
       {
@@ -312,18 +356,18 @@ export const industries = [
         href: "/blog/coding-assistant-weaviate-mcp",
       },
       {
-        type: "Framework",
-        title: "Build Agentic RAG with Elysia",
+        type: "Product",
+        title: "Build with Query Agent",
         description:
-          "Explore a decision-tree agent that selects tools, evaluates results, and adapts its response to the data it retrieves.",
-        href: "/blog/elysia-agentic-rag",
+          "Explore agentic search and answers grounded in data stored in Weaviate.",
+        href: "/product/query-agent",
       },
       {
-        type: "GitHub project",
-        title: "Elysia",
+        type: "Blog",
+        title: "Accelerating Data Workflows with Query Agent",
         description:
-          "Use Weaviate's open-source agentic RAG framework as a foundation for building data-aware AI applications.",
-        href: "https://github.com/weaviate/elysia",
+          "Learn how Query Agent uses Ask and Search modes to help retrieve and answer questions across collections.",
+        href: "/blog/query-agent-generally-available",
       },
     ],
   },
@@ -339,24 +383,28 @@ export const industries = [
         title: "Build a clinical knowledge assistant",
         description:
           "Retrieve relevant guidance, medical literature, and organisational knowledge with traceable source context.",
+        icon: "/img/site/2026/database-icon-04.svg",
         accent: "#00FE6B",
       },
       {
         title: "Give care teams a unified patient view",
         description:
           "Connect visits, laboratory results, medication history, and notes for contextual retrieval at the point of care.",
+        icon: "/img/site/2026/database-icon-03.svg",
         accent: "#26D6FF",
       },
       {
         title: "Create personalised wellness guidance",
         description:
           "Bring together nutrition, activity, sleep, and user context in a conversational experience.",
+        icon: "/img/site/2026/database-icon-02.svg",
         accent: "#D77AFF",
       },
       {
         title: "Search visually rich medical material",
         description:
           "Retrieve diagrams, scans, charts, tables, and document pages using multimodal representations.",
+        icon: "/img/site/2026/database-icon-01.svg",
         accent: "#FFB648",
       },
     ],
@@ -397,6 +445,13 @@ export const industries = [
         description:
           "Learn how to retrieve information from images, visually rich documents, audio, and video in their native formats.",
         href: "/blog/multimodal-guide",
+      },
+      {
+        type: "Guide",
+        title: "Extract meaning from charts and tables in PDFs",
+        description:
+          "Learn how multi-vector retrieval can find visually rich pages in PDFs, including scientific papers.",
+        href: "/blog/charts-tables-pdfs",
       },
       {
         type: "Security guide",

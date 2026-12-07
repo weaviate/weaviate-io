@@ -11,7 +11,7 @@ export default function IdeaCards({ ideas }) {
 
   return (
     <div className="tw-grid tw-gap-6 md:tw-grid-cols-2 xl:tw-grid-cols-4">
-      {ideas.map((idea, index) => (
+      {ideas.map((idea) => (
         <article
           key={idea.title}
           className="tw-group tw-relative tw-min-h-[290px] tw-overflow-hidden tw-rounded-[1.5rem] tw-border tw-border-white/[0.06] tw-bg-[#1A1A1A] tw-p-8 tw-transition hover:tw--translate-y-1 hover:tw-border-white/15"
@@ -20,12 +20,12 @@ export default function IdeaCards({ ideas }) {
             className="tw-absolute tw-inset-x-0 tw-top-0 tw-h-1"
             style={{ backgroundColor: idea.accent }}
           />
-          <div
-            className="tw-mb-12 tw-flex tw-h-11 tw-w-11 tw-items-center tw-justify-center tw-rounded-full tw-text-sm tw-font-bold tw-text-[#111111]"
-            style={{ backgroundColor: idea.accent }}
-          >
-            {String(index + 1).padStart(2, "0")}
-          </div>
+          <img
+            src={idea.icon}
+            alt=""
+            aria-hidden="true"
+            className="tw-mb-8 tw-h-14 tw-w-14 tw-object-contain"
+          />
           <h3 className="tw-m-0 tw-font-['Plus_Jakarta_Sans'] tw-text-2xl tw-font-semibold tw-leading-tight tw-text-[#DDEBF2]">
             {idea.title}
           </h3>

@@ -25,6 +25,7 @@ const navGroups = {
     {
       title: 'Use Cases',
       items: [
+        { label: 'Industries', to: '/industries' },
         { label: 'RAG', to: '/rag/' },
         { label: 'Hybrid Search', to: '/hybrid-search/' },
         { label: 'Agentic AI', to: '/agentic-ai/' },

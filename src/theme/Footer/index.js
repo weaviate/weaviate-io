@@ -18,6 +18,7 @@ const footerGroups = {
     { label: 'Pricing', to: '/pricing' },
   ],
   Solutions: [
+    { label: 'Industries', to: '/industries' },
     { label: 'RAG', to: '/rag' },
     { label: 'Hybrid Search', to: '/hybrid-search' },
     { label: 'Agentic AI', to: '/agentic-ai' },
