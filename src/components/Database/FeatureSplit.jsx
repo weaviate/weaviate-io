@@ -91,8 +91,8 @@ export default function FeatureSplit() {
               lineHeight: "160%",
             }}
           >
-            Store, index, and search high-dimensional vectors at any scale. The
-            foundation for search, RAG, and agents.
+            Store your objects, metadata and vectors side by side, then search
+            them together. No sync to a separate database needed.
           </p>
         </div>
 
@@ -100,7 +100,7 @@ export default function FeatureSplit() {
           <div className="tw-grid tw-items-center tw-gap-10 lg:tw-grid-cols-[1.65fr_1fr]">
             <div>
               <img
-                src="/img/site/2026/database-component-diagram.svg"
+                src="/img/site/2026/weaviate-db-arch.png"
                 alt="Weaviate architecture diagram"
                 className="tw-h-auto tw-w-full"
               />
@@ -116,11 +116,10 @@ export default function FeatureSplit() {
                   lineHeight: "160%",
                 }}
               >
-                Weaviate is an open-source vector database that simplifies the
-                development of AI applications. Built-in vector and hybrid
-                search, easy-to-connect machine learning models, and a focus on
-                data privacy enable developers of all levels to build, iterate,
-                and scale AI capabilities faster.
+                Weaviate is an open-source AI database. Built-in vector and
+                hybrid search, easy-to-connect ML models, and a focus on data
+                privacy help developers of all levels build, iterate, and scale
+                AI features faster.
               </p>
 
               <ul className="tw-m-0 tw-mt-8 tw-space-y-4 tw-p-0">

@@ -36,6 +36,12 @@
     "team": "partnerships"
   },
   {
+    "name": "Andy Ellicott",
+    "title": "Director of Marketing",
+    "photo": "Andy.jpg",
+    "team": "marketing"
+  },
+  {
     "name": "André Mourão",
     "title": "Software Engineer",
     "photo": "andre-m.jpg",
@@ -67,12 +73,6 @@
     "team": "applied-research"
   },
   {
-    "name": "Augustas Skaburskas",
-    "title": "Full Stack Engineer",
-    "photo": "augustas.jpg",
-    "team": "weaviate-labs"
-  },
-  {
     "name": "Bob van Luijt",
     "title": "CEO & Co-founder",
     "photo": "bob.jpg",
@@ -85,7 +85,7 @@
     "name": "Brandon Holwerda",
     "title": "Product Marketing Manager",
     "photo": "Brandon-Holwerda.jpg",
-    "team": "product"
+    "team": "marketing"
   },
   {
     "name": "Brave Okafor",
@@ -151,7 +151,7 @@
     "title": "Machine Learning Engineer",
     "photo": "daniel-williams.jpg",
     "linkedin": "dannyjameswilliams",
-    "team": "developer-growth"
+    "team": "weaviate-labs"
   },
   {
     "name": "Dirk Kulawiak",
@@ -175,15 +175,6 @@
     "photo": "duda.jpg",
     "linkedin": "dudanogueira",
     "team": "support-engineering"
-  },
-  {
-    "name": "Edward Schmuhl",
-    "title": "Machine Learning Engineer",
-    "photo": "edward.jpg",
-    "linkedin": "edward-schmuhl-563161195",
-    "twitter": "aestheticedwar1",
-    "github": "thomashacker",
-    "team": "developer-growth"
   },
   {
     "name": "Emma Dikmessalim",
@@ -222,6 +213,12 @@
     "linkedin": "etienne-dilocker-60727b175",
     "twitter": "etiennedi",
     "github": "etiennedi",
+    "team": "cto"
+  },
+  {
+    "name": "Evan Whelchel",
+    "title": "CRO",
+    "photo": "evan.jpg",
     "team": "cto"
   },
   {
@@ -300,10 +297,18 @@
     "linkedin": "joe-green-11381620a"
   },
   {
+    "name": "Joon-Pil (JP) Hwang",
+    "title": "Lead Developer & Agent Experience Engineer",
+    "photo": "jp.jpg",
+    "team": "database",
+    "linkedin": "jphwang",
+    "twitter": "_jphwang"
+  },
+  {
     "name": "Kamil Tyborowski",
-    "title": "Software Engineer",
+    "title": "GTM Engineer",
     "photo": "Kamil.jpg",
-    "team": "developer-growth"
+    "team": "marketing"
   },
   {
     "name": "Laura Stoye",
@@ -369,22 +374,7 @@
     "photo": "paul-de-grijp.jpg",
     "linkedin": "pauldegrijp",
     "twitter": "pauldegrijp",
-    "team": ["wcd", "database", "applied-research", "weaviate-labs"]
-  },
-  {
-    "name": "Philip Vollet",
-    "title": "VP of Growth",
-    "photo": "philip.jpg",
-    "linkedin": "philipvollet",
-    "twitter": "philipvollet",
-    "team": "developer-growth"
-  },
-  {
-    "name": "Prajjwal Yadav",
-    "title": "Developer Growth Intern",
-    "photo": "prajjwal.jpg",
-    "linkedin": "prajjwal-yadav",
-    "team": "developer-growth"
+    "team": ["wcd", "database", "applied-research"]
   },
   {
     "name": "Rodrigo López",
@@ -394,26 +384,11 @@
     "team": "applied-research"
   },
   {
-    "name": "Sean Forde",
-    "title": "Technical Sales Specialist",
-    "photo": "Sean-Forde.jpg",
-    "team": "partnerships",
-    "linkedin": "seanf0rde"
-  },
-  {
     "name": "Shan Blackwood",
-    "title": "Web Developer",
+    "title": "Senior Growth Engineer",
     "photo": "shan.jpg",
     "linkedin": "shan-blackwood-79251876",
-    "team": "developer-growth"
-  },
-  {
-    "name": "Silvio Martinico",
-    "title": "Research Engineer",
-    "photo": "silvio.jpg",
-    "linkedin": "silvio-martinico-434285221/",
-    "twitter": "SilvioMartinico",
-    "team": "applied-research"
+    "team": "marketing"
   },
   {
     "name": "Spiros Andreou",
@@ -427,7 +402,7 @@
     "photo": "svitlana.jpg",
     "linkedin": "svitlana-sm",
     "twitter": "switlana_c",
-    "team": "developer-growth"
+    "team": "marketing"
   },
   {
     "name": "Thomas Maurice",
@@ -442,14 +417,6 @@
     "photo": "tommy.jpg",
     "linkedin": "tbs181194",
     "team": "database"
-  },
-  {
-    "name": "Victoria Slocum",
-    "title": "Machine Learning Engineer",
-    "photo": "victoria.jpg",
-    "linkedin": "victorialslocum",
-    "twitter": "victorialslocum",
-    "team": "developer-growth"
   },
   {
     "name": "Weronika Krajcarz",

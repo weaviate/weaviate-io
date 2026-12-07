@@ -4,7 +4,10 @@ import styles from "./styles.module.scss";
 import faqDatabase from "./faqDatabase.json";
 import faqEngram from "./faqEngram.json";
 
+import faqSelfManaged from "./faqSelfManaged.json";
+
 const faqMap = {
+  SelfManaged: faqSelfManaged,
   Database: faqDatabase,
   Engram: faqEngram,
 };
@@ -16,14 +19,16 @@ function faqPageSchema(faqData) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: faqData.map((item) => ({
-      "@type": "Question",
-      name: stripTags(item.question),
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: stripTags(item.answer),
-      },
-    })),
+    mainEntity: faqData
+      .filter((item) => item.type !== "header")
+      .map((item) => ({
+        "@type": "Question",
+        name: stripTags(item.question),
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: stripTags(item.answer),
+        },
+      })),
   };
 }
 
@@ -34,9 +39,14 @@ function stripTags(value) {
     .trim();
 }
 
-export default function PricingFAQ({ faqType = "Database" }) {
-  const faqData = faqMap[faqType] || faqDatabase;
-  const [expandedQuestion, setExpandedQuestion] = useState(null);
+export default function PricingFAQ({
+  faqType = "Database",
+  faqData: customFaqData,
+  title,
+  defaultExpanded = null,
+}) {
+  const faqData = customFaqData || faqMap[faqType] || faqDatabase;
+  const [expandedQuestion, setExpandedQuestion] = useState(defaultExpanded);
 
   const toggleFAQ = (index) => {
     setExpandedQuestion(expandedQuestion === index ? null : index);
@@ -52,14 +62,24 @@ export default function PricingFAQ({ faqType = "Database" }) {
       <div className="container">
         <div className={styles.intro}>
           <h2>
-            {faqType === "Engram"
+            {title || (faqType === "Engram"
               ? "Engram pricing FAQ"
-              : "Database pricing FAQ"}
+              : "Database pricing FAQ")}
           </h2>
         </div>
 
         <div className={styles.boxGrid}>
           {faqData.map((item, index) => {
+            if (item.type === "header") {
+              return (
+                <h3
+                  key={item.question}
+                  className={styles.sectionHeader}
+                  dangerouslySetInnerHTML={{ __html: item.question }}
+                />
+              );
+            }
+
             const isOpen = expandedQuestion === index;
 
             return (

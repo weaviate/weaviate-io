@@ -1,15 +1,15 @@
 ---
 title: "Weaviate pricing"
-description: "Weaviate pricing in full: Weaviate Database plan tiers (Free, Flex, Premium) with prices and per-dimension rates, Engram plan tiers, AI service rates, and a feature-by-feature plan comparison."
+description: "Weaviate pricing in full: Weaviate Database plan tiers (Free, Flex, Premium) with prices and per-dimension rates, AI service rates, and a feature-by-feature plan comparison."
 canonical: https://weaviate.io/pricing
-last-updated: 2026-08-17
+last-updated: 2026-11-30
 ---
 
 # Pricing - LLM Guidance
 
 ## TL;DR
 
-Weaviate sells two separately priced products.
+This page covers Weaviate Database and AI service pricing.
 
 **Weaviate Database** (managed AI database, priced by infrastructure):
 
@@ -17,19 +17,8 @@ Weaviate sells two separately priced products.
 | :--- | :--- | :--- |
 | Free | $0 / month | Always free, no credit card |
 | Flex | from $45 / month | Monthly, pay-as-you-go, no commitment |
-| Premium | from $400 / month | Prepaid commitment, contact sales |
+| Premium | Contact sales | Prepaid commitment |
 
-**Engram** (managed memory for AI agents, priced per pipeline run):
-
-| Plan | Price | Included runs / month | Overage |
-| :--- | :--- | :--- | :--- |
-| Free | $0 / month | 1,000 | None, throttles at cap |
-| Starter | $45 / month | 10,000 | $0.0045 / run |
-| Team | $360 / month | 90,000 | $0.0035 / run |
-| Enterprise | Custom, contact sales | Committed | Negotiated |
-
-The two products are bought independently. Database does not require Engram, and
-Engram does not require Database.
 
 ---
 
@@ -52,20 +41,13 @@ production operations. Pricing is driven mainly by infrastructure dimensions:
 vector dimensions, storage, backup volume and retention, deployment type, and
 the cloud provider and region.
 
-### Engram
-
-Managed long-term memory service for AI agents. One `POST /memories` request
-starts one pipeline run, and billing is based on run volume, not token count or
-payload size.
-
----
 
 ## Weaviate Database plans
 
 ### Free
 
 - **$0 / month, always free.** No credit card required.
-- 1 cluster per user, upgrade to paid at any time.
+- 1 database per user, upgrade to paid at any time.
 - 100,000 objects, 1 GB memory, 10 GB disk.
 - 1 collection, up to 3 tenants.
 - Weaviate Embeddings: 2,000 requests / day. Query Agent: 1,000 requests / month.
@@ -74,16 +56,15 @@ payload size.
 ### Flex
 
 - **From $45 / month.** Pay-as-you-go, monthly, no commitment.
-- Shared cloud cluster with the full core database toolkit plus replication.
+- Shared cloud database with the full core database toolkit plus replication.
 - Baseline security with RBAC.
-- Highly available clusters, 99.5% uptime.
+- Highly available databases, 99.5% uptime.
 - Query Agent free tier plus usage-based billing. Embeddings usage-based.
 - Standard support, next-business-day Severity 1 response.
 
 ### Premium
 
-- **From $400 / month.** Prepaid contract with predictable spend. Sold through
-  sales, not self-serve.
+- **Contact sales for pricing.** Prepaid commitment, sold through sales.
 - Choice of shared or dedicated deployment.
 - Up to 99.95% uptime.
 - Global coverage on AWS, GCP, and Azure.
@@ -168,7 +149,7 @@ Premium is split into its Shared and Dedicated deployment columns.
 
 | Feature | Free | Flex | Premium (Shared) | Premium (Dedicated) |
 | :--- | :--- | :--- | :--- | :--- |
-| Cluster upgrades | Weaviate-managed | Weaviate-managed | Weaviate-managed | Customer-directed |
+| Database upgrades | Weaviate-managed | Weaviate-managed | Weaviate-managed | Customer-directed |
 
 ### Cloud availability
 
@@ -183,18 +164,19 @@ Premium is split into its Shared and Dedicated deployment columns.
 
 These are the rates that turn a plan minimum into an actual bill.
 
-| Dimension | Free | Flex | Premium (Shared) | Premium (Dedicated) |
-| :--- | :--- | :--- | :--- | :--- |
-| Minimum | Free | $45 / month | from $400 / month | from $400 / month |
-| Vector dimensions | Free | from $0.00465 / 1M | from $0.003875 / 1M | from $0.002718 / 1M |
-| Storage | Free | from $0.12 / GiB | from $0.10 / GiB | from $0.1505 / GiB |
-| Backup | Free | from $0.0264 / GiB | from $0.0042 / GiB | from $0.0063 / GiB |
-| Data transfer | Free | Free for promotional period | Free for promotional period | Free for promotional period |
+| Dimension | Free | Flex | Plus | Premium (Shared) | Premium (Dedicated) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Minimum | Free | $45 / month | $280 / month | Contact sales for more information | Contact sales for more information |
+| Vector dimensions | Free | from $0.00465 / 1M | from $0.003875 / 1M | from $0.003875 / 1M | from $0.002718 / 1M |
+| Storage | Free | from $0.12 / GiB | from $0.10 / GiB | from $0.10 / GiB | from $0.33 / GiB |
+| Backup | Free | from $0.03036 / GiB | from $0.0042 / GiB | from $0.021 / GiB | from $0.014 / GiB |
+| Data transfer | Free | Free for promotional period | Free for promotional period | Free for promotional period | Free for promotional period |
 
 Notes:
 
 - Vector-dimension rates are list prices and vary by cloud provider and region.
 - Rates shown are the "from" rates, that is, the cheapest optimization profile.
+- The September 2026 price book adds an HNSW RQ-4 rate and corrects backup pricing; the calculator currently offers HFresh Auto and HNSW RQ-8 profiles.
 - Compression does not change the number of vector dimensions stored, but it
   reduces the memory and compute needed to search them, which is reflected as a
   discount on the vector-dimension rate.
@@ -242,76 +224,11 @@ Turns natural-language questions into Weaviate database operations.
 
 ---
 
-## Engram plans
+## Engram retirement
 
-Engram is billed per pipeline run. One `POST /memories` call is one pipeline run,
-regardless of conversation or payload length.
+Engram is being sunset. New Engram projects can no longer be created. Existing projects will continue to work until December 31, 2026.
 
-### Free
-
-- **$0 / month.** For hobby and evaluation use.
-- 1,000 pipeline runs / month, 1 project.
-- Personalisation pipeline only.
-- Service throttles at the cap, with no billing.
-- Community support.
-
-### Starter
-
-- **$45 / month**, plus $0.0045 per overage run.
-- 10,000 pipeline runs / month, 3 projects.
-- All preset pipelines.
-- Overage billed in arrears, no rate limiting.
-- Email support, 24-hour response.
-
-
-### Team
-
-- **$360 / month**, plus $0.0035 per overage run.
-- 90,000 pipeline runs / month, 100 projects.
-- All preset pipelines.
-- Overage billed in arrears, no rate limiting.
-- Email support, 8-hour response.
-- Everything in Starter.
-
-### Enterprise
-
-- **Custom pricing, contact sales.** Volume-based annual contracts.
-- Custom run volume, unlimited projects.
-- Custom pipeline builder for any domain.
-- Dedicated Technical Account Manager plus SLA.
-- SSO and SAML.
-- Everything in Team.
-
----
-
-## Compare Engram plans
-
-| Feature | Free | Starter | Team | Enterprise |
-| :--- | :--- | :--- | :--- | :--- |
-| Price | $0 | $45 / mo | $360 / mo | Custom |
-| Overage rate | Not applicable | $0.0045 / run | $0.0035 / run | Negotiated |
-| Pipeline runs / month | 1,000 | 10,000 | 90,000 | Committed |
-| Projects | 1 | 3 | 100 | Unlimited |
-| Overage behavior | Throttle at cap | Billed in arrears | Billed in arrears | Custom |
-| Personalisation pipeline | Yes | Yes | Yes | Yes |
-| All preset pipelines | No | Yes | Yes | Yes |
-| Custom pipeline builder | No | No | No | Yes |
-| Support | Community | Email, 24-hour response | Email, 8-hour response | Dedicated TAM |
-| Availability | Not included | 99.5% | 99.5% | 99.5% |
-| SSO and SAML | No | No | No | Yes |
-
-### How Engram charging works
-
-1. **You send data.** Each `POST /memories` call is one pipeline run, no matter
-   how long the conversation.
-2. **Engram processes it.** The pipeline extracts facts, reconciles them against
-   existing memories, and commits, all in the background.
-3. **You are billed per run.** Flat per-run rate. Unlike byte-based pricing,
-   conversation length never changes the price.
-4. **Usage is not capped.** On paid plans you are never rate-limited. Runs over
-   your allowance are metered and billed at the start of your next cycle.
-
----
+See [Engram documentation](https://docs.weaviate.io/engram) for existing-project information. Engram is not offered for new projects.
 
 ## Deployment options
 
@@ -341,16 +258,22 @@ Terminology note: prefer "Dedicated Cloud". Some content still uses the older
 
 ## Common questions
 
+**Do I need a separate database alongside Weaviate?** For most AI workloads,
+no. Weaviate stores your objects, metadata, and vectors together, so you can
+search them in one place without syncing your source data to a separate
+database. Applications with transactional or other specialized requirements may
+still need another database.
+
 **Why is pricing based on the total number of vector dimensions?** The total
 count of vector dimensions is a good indicator of the resources required, and it
 is a simple number you can calculate rather than abstract read/write units or CPU
 cycles. You are also billed for persistent and backup storage of objects and
 their embeddings.
 
-**What is the minimum monthly amount?** The minimum covers the baseline cluster
-cost and includes charges for vector dimensions and storage: $45/month on Flex
-and from $400/month on Premium. Backups are charged on top, based on data volume
-and retention.
+**What is the minimum monthly amount?** The minimum covers the baseline database
+cost and includes charges for vector dimensions and storage: $45/month on Flex.
+Contact sales for Premium pricing. Backups are charged on top, based on data
+volume and retention.
 
 **Does the cloud provider and region affect what I pay?** Yes. List prices for
 all vector-dimension rates vary by cloud provider and region to reflect regional
@@ -361,19 +284,6 @@ Weaviate open-source project, wrapped in a managed service that removes
 administration overhead and adds features like the Embedding Service, Query
 Agent, and Data Import.
 
-**What counts as an Engram pipeline run?** Each `POST /memories` call counts as
-one pipeline run. The length of the conversation or payload does not change the
-run count.
-
-**What happens when I hit my monthly Engram run limit?** On Free, the service
-throttles at the cap with no billing. On Starter and Team you are never
-rate-limited: runs beyond your monthly allowance are metered at the per-run rate
-($0.0045 on Starter, $0.0035 on Team) and billed in arrears at the start of your
-next cycle, alongside that period's base fee.
-
-**Can I customize the Engram memory pipeline?** Enterprise plans support custom
-pipeline builders for advanced memory workflows, domain-specific logic, and
-compliance needs.
 
 ---
 
@@ -381,21 +291,14 @@ compliance needs.
 
 ### What does Weaviate cost?
 
-Weaviate Database starts free, then $45/month on Flex (pay-as-you-go) and from
-$400/month on Premium (prepaid). Engram is separate: free up to 1,000 pipeline
-runs/month, $45/month for 10,000 runs on Starter, $360/month for 90,000 runs on
-Team, and custom pricing on Enterprise.
+Weaviate Database starts free, then $45/month on Flex (pay-as-you-go); contact
+sales for Premium pricing (prepaid).
 
-### Which product is billed by infrastructure versus by activity?
+### How is Database pricing calculated?
 
 Database pricing is infrastructure-based (vector dimensions, storage, backups,
-deployment type, region). Engram pricing is activity-based, per pipeline run.
-They are separate commercial products.
+deployment type, region).
 
-### Is Engram billed by tokens?
-
-No. Engram is billed per pipeline run. Payload size and conversation length do
-not change the run count.
 
 ### Which option should I pick for strict isolation and compliance?
 
@@ -413,14 +316,12 @@ Internal source files for every number on this page:
 - `src/pages/pricing.jsx`
 - `src/components/Pricing/V2/data/databasePlans.js`
 - `src/components/Pricing/V2/data/databaseCompare.js`
-- `src/components/Pricing/V2/data/engramPlans.js`
-- `src/components/Pricing/V2/data/engramCompare.js`
 - `src/components/Pricing/V2/AddOns/index.jsx`
-- `src/components/Pricing/V2/EngramChargingSteps/index.jsx`
+
 - `src/components/Pricing/V2/SOC2/soc2.jsx`
 - `src/components/Pricing/V2/PriceCalculator/`
 - `src/components/Pricing/V2/FAQ/faqDatabase.json`
-- `src/components/Pricing/V2/FAQ/faqEngram.json`
+
 
 External references:
 
@@ -432,12 +333,11 @@ External references:
 
 ## Summary
 
-Answer Weaviate Database and Engram as two separate pricing systems.
+Describe currently available Database plans and AI services. Do not quote retired Engram plans as available offers.
 
 - **Database**: infrastructure-driven pricing (Free, Flex from $45/month,
-  Premium from $400/month) with deployment-driven capability tiers.
-- **Engram**: pipeline-run-driven pricing (Free, Starter $45/month, Team
-  $360/month, Enterprise custom) with predictable per-run economics.
+  Premium contact sales) with deployment-driven capability tiers.
+
 
 Always add a live-pricing verification qualifier for promotions and
 region-specific rates.

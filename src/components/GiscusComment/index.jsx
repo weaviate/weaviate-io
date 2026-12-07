@@ -4,6 +4,7 @@ import { useColorMode } from '@docusaurus/theme-common';
 import { useDoc } from '@docusaurus/plugin-content-docs/client';
 import { useBlogPost } from '@docusaurus/plugin-content-blog/client';
 import { useLocation } from 'react-router-dom';
+import { useConsent, openConsentSettings } from '@site/src/utils/consent';
 
 const GiscusParams = {
   repo: "weaviate/weaviate-io",
@@ -20,6 +21,38 @@ const GiscusParams = {
   loading: "eager",
 };
 
+// Giscus loads an iframe from giscus.app, so it waits for the visitor's
+// 'preferences' consent in Cookiebot.
+function ConsentedGiscus(props) {
+  const allowed = useConsent('preferences');
+
+  if (!allowed) {
+    return (
+      <p>
+        Comments are loaded from GitHub Discussions via giscus.{' '}
+        <button
+          type="button"
+          onClick={openConsentSettings}
+          style={{
+            padding: 0,
+            border: 0,
+            background: 'none',
+            color: 'inherit',
+            font: 'inherit',
+            textDecoration: 'underline',
+            cursor: 'pointer',
+          }}
+        >
+          Allow preference cookies
+        </button>{' '}
+        to show them.
+      </p>
+    );
+  }
+
+  return <Giscus {...GiscusParams} {...props} />;
+}
+
 export function GiscusDocComment() {
   const { colorMode } = useColorMode();
   const { frontMatter } = useDoc();
@@ -29,8 +62,7 @@ export function GiscusDocComment() {
   const path = location.pathname.replace('https://docs.weaviate.io/weaviate', '');
 
   return (
-    <Giscus
-      {...GiscusParams}
+    <ConsentedGiscus
       term={`Doc comment on ${frontMatter.title} (${path})`}
       theme={colorMode}
     />
@@ -42,8 +74,7 @@ export function GiscusBlogPostComment() {
   const { frontMatter } = useBlogPost();
 
   return (
-    <Giscus
-      {...GiscusParams}
+    <ConsentedGiscus
       term={'Blog comment on ' + frontMatter.title}
       theme={colorMode}
     />

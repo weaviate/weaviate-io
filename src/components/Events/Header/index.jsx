@@ -1,27 +1,34 @@
-import Link from '@docusaurus/Link';
-import React from 'react';
-import styles from './styles.module.scss';
+import React from "react";
+import events from "/data/events.json";
+import styles from "./styles.module.scss";
 
 export default function WorkshopsHeader() {
+  const featuredWebinar = events.find((event) => event.featured) || events[0];
+  const hasUpcomingWebinar = featuredWebinar && featuredWebinar.featured != false;
+
   return (
     <header className={styles.headerSecurity}>
       <div className="container">
         <div className={styles.box}>
-          <h1>Online Workshops & Events</h1>
+          <p className={styles.topText}>Weaviate webinars</p>
+          <h1>Build AI applications, live with the experts</h1>
 
           <div className={styles.headerBox}>
             <p>
-              We hold workshops for different experience levels.<br />
-              Sign up below to learn how to build AI-native apps.
+              Join practical sessions with Weaviate engineers, partners, and
+              community experts. Watch past sessions on demand or explore our
+              on-demand library.
             </p>
           </div>
           <div className={styles.buttons}>
-            {/* <Link
-              className={styles.buttonGradient}
-              to="https://newsletter.weaviate.io/subscribe"
-            >
-              Subscribe to Newsletter
-            </Link> */}
+            {hasUpcomingWebinar && (
+              <a className={styles.buttonGradient} href="#upcoming-webinars">
+                View upcoming webinars
+              </a>
+            )}
+            <a className={styles.buttonOutline} href="#past-webinars">
+              Watch on demand
+            </a>
           </div>
         </div>
       </div>

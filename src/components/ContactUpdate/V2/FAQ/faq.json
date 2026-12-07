@@ -37,7 +37,7 @@
   },
   {
     "question": "How does Multi-tenancy work in Weaviate?",
-    "answer": "If you want to use a single Weaviate cluster to store data that is segregated from other data in the cluster, use multi-tenancy. When multi-tenancy is enabled, Weaviate uses partition shards to store each tenant's data.\n\n Sharding has several benefits: \n - Data isolation \n - Fast, efficient querying\n- Easy and robust setup and clean up\n\nMulti-tenancy is especially useful when you want to store data for multiple customers, or when you want to store data for multiple projects."
+    "answer": "If you want to use a single Weaviate database to store data that is segregated from other data in the database, use multi-tenancy. When multi-tenancy is enabled, Weaviate uses partition shards to store each tenant's data.\n\n Sharding has several benefits: \n - Data isolation \n - Fast, efficient querying\n- Easy and robust setup and clean up\n\nMulti-tenancy is especially useful when you want to store data for multiple customers, or when you want to store data for multiple projects."
   },
   {
     "question": "Which indexing algorithm does Weaviate use?",

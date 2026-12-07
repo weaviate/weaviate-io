@@ -24,7 +24,7 @@
  *
  * Standalone markdown resources with no HTML page (so no rel=alternate, and
  * they are self-canonical): /agents.md, /quickstart.md, /python.md,
- * /terminology.md, /assurance.md, /auth.md.
+ * /terminology.md, /assurance.md, /auth.md, /product/query.md.
  */
 const MARKDOWN_TWINS = {
   '/': '/index.md',
@@ -33,9 +33,7 @@ const MARKDOWN_TWINS = {
   '/platform': '/database.md',
   '/product': '/product.md',
   '/product/embeddings': '/product/embeddings.md',
-  '/product/engram': '/product/engram.md',
   '/product/explorer': '/product/explorer.md',
-  '/product/query': '/product/query.md',
   '/product/query-agent': '/product/query-agent.md',
   '/product/personalization-agent': '/product/personalization-agent.md',
   '/product/transformation-agent': '/product/transformation-agent.md',
@@ -47,6 +45,7 @@ const MARKDOWN_TWINS = {
   '/deployment/shared': '/deployment/shared.md',
   '/deployment/dedicated': '/deployment/dedicated.md',
   '/enterprise': '/enterprise.md',
+  '/enterprise-edition': '/enterprise-edition.md',
   '/security': '/security.md',
 
   // Use cases
@@ -56,6 +55,7 @@ const MARKDOWN_TWINS = {
   '/cost-performance-optimization': '/cost-performance-optimization.md',
 
   // Build
+  '/migrate-from-chroma': '/migrate-from-chroma.md',
   '/javascript': '/javascript.md',
   '/learn/what-is-an-ai-database': '/learn/what-is-an-ai-database.md',
 
@@ -68,6 +68,7 @@ const MARKDOWN_TWINS = {
 
   // Case studies
   '/case-studies': '/case-studies.md',
+  '/case-studies/datafy': '/case-studies/datafy.md',
   '/case-studies/docsbot': '/case-studies/docsbot.md',
   '/case-studies/instabase': '/case-studies/instabase.md',
   '/case-studies/kapa': '/case-studies/kapa.md',

@@ -15,7 +15,8 @@ const categoryDescriptions = {
         </strong>
       </u>{' '}
       can be self-hosted or run as a managed service in Weaviate Cloud to reduce
-      operational overhead.
+      operational overhead. Store your objects, metadata and vectors side by
+      side, then search them together. No sync to a separate database needed.
     </>
   ),
   'Weaviate Agents':
@@ -47,6 +48,7 @@ export default function AppFilter() {
   const filteredApps = sortedApps(
     appData.filter((app) => {
       return (
+        app.listed !== false &&
         (selectedCategory === 'All' || app.category === selectedCategory) &&
         (app.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
           app.description.toLowerCase().includes(searchQuery.toLowerCase()))

@@ -52,12 +52,12 @@ export default function Main() {
                   Production-ready<br></br> AI applications, faster
                 </h3>
                 <p>
-                  Spin up a cluster, point it at your data, and go. Weaviate can
+                  Spin up a database, point it at your data, and go. Weaviate can
                   take care of embeddings, ranking, and auto-scaling so you can
                   ship features, not infrastructure.
                 </p>
                 <Link
-                  to="https://console.weaviate.cloud/&__hstc=76629258.2a08ce98ef4ed956e84f6755a768e341.1750342624201.1750342624201.1750342624201.1&__hssc=76629258.1.1750342624201&__hsfp=2985992378"
+                  to="/go/console"
                   className={styles.buttonLight}
                 >
                   Try Weaviate Cloud

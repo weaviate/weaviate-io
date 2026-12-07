@@ -1,71 +1,68 @@
-import React, { useEffect } from 'react';
+import React, { useEffect } from "react";
+import { getUtmsFromSearch, getSessionUtms } from "../../components/UTM/capture";
 
-const UTM_KEYS = [
-  'utm_source',
-  'utm_medium',
-  'utm_campaign',
-  'utm_content',
-  'utm_term',
-  'gclid',
-  'fbclid',
-  'msclkid',
-];
+// ---------------------------------------------------------------------------
+// Config
+// ---------------------------------------------------------------------------
+const CONSOLE_ORIGIN = "https://console.weaviate.cloud";
 
-function getUtmsFromUrl() {
-  if (typeof window === 'undefined') return {};
-  const q = new URLSearchParams(window.location.search);
-  const out = {};
-  UTM_KEYS.forEach((k) => {
-    const v = q.get(k);
-    if (v) out[k] = v;
-  });
-  return out;
-}
+// Console paths we allow deep-linking to via /go/console?path=/...
+// Add any real console paths your CTAs need.
+const ALLOWED_PATHS = ["/", "/signup"];
 
-function getUtmsFromStorage() {
-  if (typeof window === 'undefined') return {};
-  try {
-    const raw = localStorage.getItem('first_touch_utms');
-    return raw ? JSON.parse(raw) : {};
-  } catch {
-    return {};
-  }
-}
+const REDIRECT_FALLBACK_MS = 800; // max wait for GA before redirecting
 
-function saveFirstTouchUtmsIfMissing() {
-  const existing = getUtmsFromStorage();
-  if (Object.keys(existing).length) return;
-  const now = getUtmsFromUrl();
-  if (!Object.keys(now).length) return;
-  try {
-    localStorage.setItem('first_touch_utms', JSON.stringify(now));
-  } catch {}
-}
-
+// ---------------------------------------------------------------------------
+// Console URL
+// ---------------------------------------------------------------------------
 function buildConsoleUrl(utms) {
-  const url = new URL('https://console.weaviate.cloud/');
+  const q = new URLSearchParams(window.location.search);
+  const path = q.get("path");
+  const safePath = ALLOWED_PATHS.includes(path) ? path : "/";
+  const url = new URL(safePath, CONSOLE_ORIGIN);
   Object.entries(utms || {}).forEach(([k, v]) => {
-    if (v != null && v !== '') url.searchParams.set(k, v);
+    if (v != null && v !== "") url.searchParams.set(k, v);
   });
   return url.toString();
 }
 
+// ---------------------------------------------------------------------------
+// Page
+// ---------------------------------------------------------------------------
 export default function GoConsole() {
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    if (typeof window === "undefined") return;
 
-    saveFirstTouchUtmsIfMissing();
-
-    const current = getUtmsFromUrl();
-    const utms = Object.keys(current).length ? current : getUtmsFromStorage();
-
+    // UTMs on the /go/console link itself win as a complete set; otherwise
+    // fall back to what the visitor landed with this session. Never merge the
+    // two, so params from different campaigns can't be mixed together.
+    const fromLink = getUtmsFromSearch();
+    const utms = Object.keys(fromLink).length ? fromLink : getSessionUtms();
     const target = buildConsoleUrl(utms);
-    window.location.replace(target);
+
+    let done = false;
+    const go = () => {
+      if (done) return;
+      done = true;
+      window.location.replace(target);
+    };
+
+    // Give GA4 a chance to send the page_view / console_click before leaving.
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "console_redirect", {
+        transport_type: "beacon",
+        event_callback: go,
+      });
+    }
+
+    // Fallback if gtag is blocked, missing or slow.
+    const timer = setTimeout(go, REDIRECT_FALLBACK_MS);
+    return () => clearTimeout(timer);
   }, []);
 
   return (
     <noscript>
-      Redirecting to Weaviate Console…{' '}
+      Redirecting to Weaviate Console…{" "}
       <a href="https://console.weaviate.cloud/">Continue</a>
     </noscript>
   );

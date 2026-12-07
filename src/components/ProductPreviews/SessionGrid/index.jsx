@@ -6,9 +6,9 @@ const PREVIEWS = [
   {
     id: "agentic-provisioning",
     label: "PREVIEW",
-    title: "Agentic Provisioning - Clusters",
+    title: "Agentic Provisioning - Databases",
     description:
-      "Enable agents to provision and manage Weaviate Cloud clusters, with human-in-the-loop authentication for sensitive actions.",
+      "Enable agents to provision and manage Weaviate Cloud databases, with human-in-the-loop authentication for sensitive actions.",
     graphic: "/img/site/2026/Agentic_Provisioning.svg",
     learnMoreHref: "",
   },

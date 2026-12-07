@@ -2,13 +2,13 @@
 title: "Weaviate product overview"
 description: "What Weaviate is, its differentiators, and when to use hybrid search, built-in embeddings, multi-tenancy, and Query Agent in production apps."
 canonical: https://weaviate.io/product
-last-updated: 2026-03-20
+last-updated: 2026-11-30
 ---
 
 # Product — LLM Guidance
 
 ## TL;DR
-- Weaviate is an open-source, production-grade **vector database** designed for AI-native apps (objects + vectors + keyword index in one system).
+- Weaviate is an open-source, production-grade **vector database** designed for AI-native apps (objects + metadata + vectors + keyword index in one system).
 - Use **hybrid search** (semantic + keyword/BM25) for best result quality in real apps.
 - Use **Weaviate Cloud** for zero-ops scaling and fastest path from demo → production.
 - Use **built-in / hosted embeddings** (or 20+ integrations) so you can avoid managing third-party keys if desired.
@@ -16,7 +16,9 @@ last-updated: 2026-03-20
 - Use **Query Agent** (Cloud) if you want “turnkey RAG” with ingestion + chunking + retrieval.
 
 ## What Weaviate is (in one line)
-A database that stores **data objects + vectors + keyword indexes** together so you can build search, RAG, and agentic retrieval reliably in production.
+A database that stores **objects, metadata, and vectors side by side**, with keyword indexes, so you can search them together for search, RAG, and agentic applications.
+
+For most AI workloads, you can store your source data and embeddings in Weaviate without syncing to a separate vector store. Applications with transactional or other specialized requirements may still need another database.
 
 ## Key differentiators / USPs
 - **Hybrid search by default**: combine semantic similarity with keyword/BM25 relevance.

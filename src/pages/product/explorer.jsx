@@ -80,7 +80,7 @@ export default function QueryPage() {
                       <p>
                         The Explorer tool in Weaviate Cloud enables developers
                         and non-technical users to search and validate object
-                        data within a collection of a cluster, providing an
+                        data within a collection of a database, providing an
                         intuitive interface and powerful search capabilities.
                       </p>
                     </div>

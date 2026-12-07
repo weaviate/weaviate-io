@@ -1,23 +1,5 @@
 [
   {
-    "id": "4",
-    "name": "Query",
-    "category": "Cloud Console Tools",
-    "description": "Work interactively with Weaviate Cloud clusters using GraphQL.",
-    "image": "apps-query-icon.svg",
-    "overviewImage1": "query-screenshot-01.png",
-    "overviewImage2": "query-screenshot-01.png",
-    "longDescription": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\n\nDuis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-    "rating": 4.5,
-    "price": "Free",
-    "version": "7.3.0",
-    "updated": "January 28, 2023",
-    "size": "2.09MB",
-    "languages": ["English", "Spanish", "French", "German"],
-    "url": "/product/query",
-    "released": "yes"
-  },
-  {
     "id": "5",
     "name": "Collections",
     "category": "Cloud Console Tools",
@@ -57,7 +39,7 @@
     "id": "2",
     "name": "Model Providers",
     "category": "Embeddings and Integrations",
-    "description": "Seamlessly connect your data with models from a range of providers.",
+    "description": "Use models from a range of providers to vectorize and generate from the data you store in Weaviate.",
     "image": "apps-recommender-icon.svg",
     "overviewImage1": "recommender-screenshot-01.png",
     "overviewImage2": "recommender-screenshot-02.png",
@@ -123,25 +105,6 @@
     "url": "/product/query-agent",
     "released": "yes",
     "ppLink": "https://docs.weaviate.io/query-agent/guides/ask_mode"
-  },
-  {
-    "id": "8",
-    "name": "Engram",
-    "category": "Weaviate Agents",
-    "description": "A fully managed memory and context service purpose-built to help agents remember.",
-    "image": "engram-cta-logo.svg",
-    "overviewImage1": "engram-arch-diagram.png",
-    "longDescription": "Weaviate’s Engram allows users within your organization to use a natural language prompt to query your database.",
-    "rating": 4.5,
-    "price": "Free",
-    "version": "7.3.0",
-    "updated": "Febuary 25, 2025",
-    "size": "2.09MB",
-    "languages": ["English", "Spanish", "French", "German"],
-    "url": "/product/engram",
-    "released": "yes",
-    "privatePreview": "yes",
-    "ppLink": "https://docs.weaviate.io/engram"
   },
 
   {

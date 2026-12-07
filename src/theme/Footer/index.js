@@ -1,5 +1,7 @@
 import React, { useEffect } from 'react';
 import Link from '@docusaurus/Link';
+import { useLocation } from '@docusaurus/router';
+import ConsentIframe from '@site/src/components/ConsentIframe';
 
 const footerGroups = {
   Product: [
@@ -7,12 +9,12 @@ const footerGroups = {
     { label: 'Embeddings', to: '/product/embeddings' },
     { label: 'Query Agent', to: '/product/query-agent' },
     { label: 'Integrations', to: '/product/integrations' },
-    { label: 'Engram', to: '/product/engram' },
     { label: 'Product Previews', to: '/product-previews' },
     { label: 'Shared Cloud', to: '/deployment/shared' },
     { label: 'Dedicated Cloud', to: '/deployment/dedicated' },
-    { label: 'Weaviate Assurance', to: '/product/assurance' },
+    { label: 'Enterprise', to: '/enterprise' },
     { label: 'DigitalOcean', to: '/product/digitalocean-managed-weaviate' },
+    { label: 'Request Enterprise Edition', to: '/enterprise-edition' },
     { label: 'Pricing', to: '/pricing' },
   ],
   Solutions: [
@@ -32,6 +34,8 @@ const footerGroups = {
     { label: 'GitHub', to: 'https://github.com/weaviate/weaviate' },
     { label: 'Learning Center', to: '/learn' },
     { label: 'Blog', to: '/blog' },
+    { label: 'What is a Vector Database?', to: '/blog/what-is-a-vector-database' },
+    { label: 'What is RAG in AI?', to: '/blog/introduction-to-rag' },
     { label: 'Academy', to: 'https://academy.weaviate.io/' },
     { label: 'Knowledge Cards', to: '/learn/knowledgecards' },
     { label: 'Paper Reviews', to: '/papers' },
@@ -52,6 +56,7 @@ const footerGroups = {
     { label: 'Google Cloud', to: '/partners/gcp' },
     { label: 'Snowflake', to: '/partners/snowflake' },
     { label: 'Databricks', to: '/partners/databricks' },
+    { label: 'Migrate from Chroma Cloud', to: '/migrate-from-chroma' },
     { label: 'Security', to: '/security' },
     { label: 'Terms & Policies', to: '/service' },
     { label: 'Report a Vulnerability', to: '/security-report' },
@@ -160,6 +165,7 @@ function LinkGroup({ title, items }) {
 }
 
 export default function Footer() {
+  const { pathname } = useLocation();
   useEffect(() => {
     const cookieBtn = document.getElementById('cookie-settings');
 
@@ -211,8 +217,14 @@ export default function Footer() {
             Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.
           </p>
 
+          {pathname.replace(/\/$/, '') === '/learn' && (
+            <p className="tw-mt-4 tw-max-w-[360px] tw-text-[14px] tw-leading-6 tw-text-[#B9C8DE]">
+              Looking for enterprise guidance? See <Link to="/enterprise">Weaviate for enterprise</Link> or <Link to="/contact">talk to our team</Link>.
+            </p>
+          )}
+
           <div className="tw-mt-6 tw-max-w-[400px] tw-overflow-hidden tw-rounded-xl tw-border tw-border-[#2a2f3f] tw-bg-[#05070b]">
-            <iframe
+            <ConsentIframe
               src={BEEHIIV_EMBED_URL}
               title="Newsletter signup"
               data-test-id="beehiiv-embed"
@@ -220,7 +232,8 @@ export default function Footer() {
               scrolling="no"
               className="tw-h-[53px] tw-w-full"
               style={{ margin: 0, backgroundColor: 'transparent' }}
-            ></iframe>
+              placeholder="Allow preference cookies to show the newsletter signup form"
+            />
           </div>
 
           <p

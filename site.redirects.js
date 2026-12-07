@@ -1,6 +1,10 @@
 const siteRedirects = {
     redirects: [
         {
+            to: '/enterprise',
+            from: '/product/enterprise',
+        },
+        {
             to: '/company/about-us',
             from: '/company',
         },
@@ -210,6 +214,10 @@ const siteRedirects = {
             to: '/product/personalization-agent',
             from: '/product/recommender',
         },
+        {
+            to: '/product',
+            from: '/product/assurance',
+        },
 
         // Workbench > Product Changes
         // The /workbench/* pages were stale duplicates of /product/*; they were
@@ -229,15 +237,11 @@ const siteRedirects = {
         },
         {
             to: '/product/explorer',
-            from: '/workbench/explorer',
+            from: ['/workbench/explorer', '/workbench/query', '/product/query'],
         },
         {
             to: '/product/personalization-agent',
             from: '/workbench/personalization-agent',
-        },
-        {
-            to: '/product/query',
-            from: '/workbench/query',
         },
         {
             to: '/product/query-agent',
@@ -337,6 +341,13 @@ const siteRedirects = {
         {
             to: 'https://playground.weaviate.io/',
             from: '/community/demos',
+        },
+
+
+        // Service weaviate-non-enterprise-agreement to cloud
+        {
+            to: '/service/weaviate-cloud-agreement',
+            from: '/service/weaviate-non-enterprise-agreement',
         },
 
     ],

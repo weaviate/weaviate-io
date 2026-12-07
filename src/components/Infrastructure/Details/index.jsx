@@ -14,15 +14,18 @@ export default function Details() {
             AI use cases have diverse needs for usage patterns, data privacy,
             and performance. Weaviate’s AI infrastructure solutions create a
             flexible database architecture that adapts to various use cases,
-            supporting more development teams across the AI journey.
+            supporting more development teams across the AI journey. Keeping
+            your data and vectors in one database means fewer systems to run and
+            no sync pipelines to maintain.
           </p>
         </div>
         <div className={styles.topBoxContainer}>
           <div className={styles.topBoxes}>
             <h3>Real-time data access</h3>
             <p>
-              Serve the fastest results for low-latency applications. Store and
-              retrieve billions of objects with millisecond response times.{' '}
+              Serve fast results for low-latency applications. Store and
+              retrieve billions of objects and their vectors with millisecond
+              response times.{' '}
             </p>
           </div>
           <div className={styles.topBoxes}>
@@ -42,8 +45,9 @@ export default function Details() {
             </div>
             <div className={styles.typeText}>
               <p>
-                Leverage HNSW or flat indexing techniques based on speed and
-                scale needs.
+                Choose HNSW, flat, or HFresh indexing based on your speed,
+                scale, and resource needs. HFresh reduces memory usage with
+                disk-based vector storage.
               </p>
             </div>
           </div>

@@ -17,6 +17,11 @@ ara:
   title: People Operations Manager
   url: https://linkedin.com/in/aranzazugonzalez
   image_url: /img/people/icon/ara.jpg
+augustas:
+  name: Augustas Skaburskas
+  title: Senior Full Stack Engineer
+  url: https://www.linkedin.com/in/augustas-skaburskas/
+  image_url: /img/people/icon/augustas.jpg
 ben:
   name: Ben Sabrin
   title: VP of Sales
@@ -89,7 +94,7 @@ jessie:
   image_url: /img/people/icon/jessie.jpg
 jp:
   name: Joon-Pil (JP) Hwang
-  title: Educator
+  title: Lead Developer & Agent Experience Engineer
   url: https://github.com/databyjp
   image_url: /img/people/icon/jp.jpg
 jola:
@@ -129,7 +134,7 @@ pete:
   image_url: /img/people/icon/pete.jpg
 prajjwal:
   name: Prajjwal Yadav
-  title: Developer Advocate Intern
+  title: Developer Advocate
   url: https://www.linkedin.com/in/prajjwalyd
   image_url: /img/people/icon/prajjwal.jpg
 roberto:
@@ -165,7 +170,7 @@ zain:
 john:
   name: John Trengrove
   title: Head of Applied Research
-  url: https://github.com/trengrj
+  url: https://www.linkedin.com/in/trengrj/
   image_url: /img/people/icon/john.jpg
 shukri:
   name: Mohd Shukri Hasan
@@ -228,7 +233,7 @@ adam:
   image_url: /img/people/icon/adam.jpg
 asdine:
   name: Asdine El Hrychy
-  title: Software Engineer
+  title: Staff Research Engineer
   url: https://github.com/asdine
   image_url: /img/people/icon/asdine.jpg
 ajit:
@@ -385,3 +390,13 @@ shan:
   title: Web Developer - Growth
   url: https://www.linkedin.com/in/shan-blackwood/
   image_url: /img/people/team/shan.jpg
+harneet:
+  name: Harneet Singh
+  title: Security & IT Operations Lead
+  url: https://www.linkedin.com/in/harneet-singh/
+  image_url: /img/people/team/harneet.jpg
+paul:
+  name: Paul de Grijp
+  title: VP of Engineering
+  url: https://www.linkedin.com/in/pauldegrijp/
+  image_url: /img/people/team/paul-de-grijp.jpg
