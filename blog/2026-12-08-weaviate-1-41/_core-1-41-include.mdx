@@ -1,0 +1,329 @@
+Weaviate `v1.41` is now available open-source and on [Weaviate Cloud](https://console.weaviate.cloud).
+
+This release is about running one cluster for many people. **Namespaces**, which give each team or customer an isolated environment on a shared cluster, gain home node lists and a suspend that frees memory. **API key expiration** lets you hand out database keys that stop working on a date you choose. On the search side, **decision models** rerank results by whether a condition holds, not by how relevant they are to the query, and **bounded rescoring** makes quantized vector search cheaper at large limits.
+
+Here are the release highlights!
+
+![Weaviate 1.41 is released](./img/hero.png)
+
+- [Namespaces: isolated environments on one cluster](#namespaces-isolated-environments-on-one-cluster)
+- [Reranking with decision models](#reranking-with-decision-models)
+- [API key expiration for database users](#api-key-expiration-for-database-users)
+- [Bounded rescoring and centered 1-bit RQ](#bounded-rescoring-and-centered-1-bit-rq)
+- [Also in this release](#also-in-this-release)
+- [Summary](#summary)
+
+## Namespaces: isolated environments on one cluster
+
+Say you run Weaviate for twenty internal teams, or for your own customers. Each of them wants a `Documents` collection, their own users and their own roles. None of them may see anyone else's data. Without namespaces, you have two options. Run a cluster per team, and multiply your cost and your upgrades by twenty. Or share one cluster, prefix every collection name by hand, and trust that no role pattern ever matches too much.
+
+Namespaces are the third option. They first shipped in `v1.40`, and `v1.41` adds what you need to run them in production.
+
+### What is a namespace?
+
+A **namespace** is a container at the cluster level. It owns collections, aliases, database users and [RBAC](https://docs.weaviate.io/weaviate/configuration/rbac) roles. A user who belongs to a namespace works only inside it.
+
+Take a user in the namespace `customer1` who creates a collection called `Movies`. The cluster stores it as `customer1:Movies`, but the user only ever sees `Movies`. A user in `customer2` can create their own `Movies` without a collision, and neither can list, query or reference the other's.
+
+```mermaid
+flowchart TB
+  A["User in customer1 sends: Movies"] --> NS1
+  B["User in customer2 sends: Movies"] --> NS2
+  subgraph Cluster["One Weaviate cluster"]
+    subgraph NS1["Namespace customer1"]
+      C1["customer1:Movies"]
+      U1["DB users, roles, aliases"]
+    end
+    subgraph NS2["Namespace customer2"]
+      C2["customer2:Movies"]
+      U2["DB users, roles, aliases"]
+    end
+  end
+  style A fill:#ffffff,stroke:#130C49,color:#130C49
+  style B fill:#ffffff,stroke:#130C49,color:#130C49
+  style Cluster fill:#ffffff,stroke:#130C49,color:#130C49
+  style NS1 fill:#ffffff,stroke:#B9C8DF,color:#130C49
+  style NS2 fill:#ffffff,stroke:#B9C8DF,color:#130C49
+  style C1 fill:#ffffff,stroke:#B9C8DF,color:#130C49
+  style U1 fill:#ffffff,stroke:#B9C8DF,color:#130C49
+  style C2 fill:#ffffff,stroke:#B9C8DF,color:#130C49
+  style U2 fill:#ffffff,stroke:#B9C8DF,color:#130C49
+```
+
+That gives you two kinds of isolation. **Control-plane isolation**: each namespace has its own schema, users and roles, and listings never show another namespace. **Data isolation**: every shard of a namespace lives on that namespace's home nodes, and a cross-reference can't point into another namespace.
+
+A Weaviate namespace has nothing to do with a Kubernetes namespace. It groups database objects inside one Weaviate cluster.
+
+### Namespaces vs multi-tenancy
+
+[Multi-tenancy](https://docs.weaviate.io/weaviate/manage-collections/multi-tenancy) splits the objects of one collection into tenants. Namespaces split the whole cluster. You can use both at once, and a multi-tenant collection inside a namespace works as it does anywhere else.
+
+|                       | Namespaces                                     | Multi-tenancy                        |
+| :-------------------- | :--------------------------------------------- | :----------------------------------- |
+| **Scope**             | The whole cluster                              | A single collection                  |
+| **What it separates** | Collections, aliases, database users and roles | Object data within one collection    |
+| **Enabled by**        | `NAMESPACES_ENABLED` on the cluster            | `multiTenancyConfig` on a collection |
+
+Namespaces are part of the Platform Edition.
+
+:::info Related resources
+
+- [Weaviate Enterprise Editions](https://docs.weaviate.io/deploy/enterprise)
+
+:::
+
+## Reranking with decision models
+
+A support team searches its tickets for "refund not received" and gets a hundred matches. All of them are about refunds. What the team wants to know is which of those customers are about to leave. No keyword and no embedding captures "about to churn", and a relevance reranker can only tell you which ticket mentions refunds the most.
+
+`v1.41` adds two reranker modules for **decision models**: `reranker-typesafeai` for TypeSafe AI and `reranker-openai` for OpenAI.
+
+### What is a decision model?
+
+A [reranker](https://docs.weaviate.io/weaviate/concepts/reranking) is a second stage that reorders search results. Most rerankers are **relevance rerankers**: they score how well each result answers a query. A **decision model** scores something else. You give it a condition, a statement about the object, such as "The customer is about to churn". For each result, it returns the probability, from 0 to 1, that the condition holds.
+
+The search query and the condition do different jobs. The search query picks the candidates. The condition judges them.
+
+```mermaid
+flowchart LR
+  Q["Search: refund not received"] --> S["Hybrid search picks 10 tickets"]
+  S --> D["Decision model checks: The customer is about to churn"]
+  D --> P["A probability from 0 to 1 per ticket"]
+  P --> O["Tickets sorted by probability"]
+  style Q fill:#ffffff,stroke:#130C49,color:#130C49
+  style S fill:#ffffff,stroke:#B9C8DF,color:#130C49
+  style D fill:#ffffff,stroke:#B9C8DF,color:#130C49
+  style P fill:#ffffff,stroke:#B9C8DF,color:#130C49
+  style O fill:#ffffff,stroke:#130C49,color:#130C49
+```
+
+Write the condition as a statement, not as search terms. "The review complains about the breakfast" works. "breakfast complaint" does not.
+
+Decision models can also judge images in a `blob` property. A condition like "The product has visible damage, such as a crack, chip or dent" ranks product photos. No other Weaviate reranker ranks images. Both new modules accept images, but TypeSafe AI's [image documentation](https://docs.typesafe.ai/images) says image input is not yet production-ready on their side. For images today, use the OpenAI module.
+### How do you rerank with a condition?
+
+Set the reranker on the collection. With Python client `4.25.0` or newer:
+
+```python
+from weaviate.classes.config import Configure
+
+client.collections.create(
+    "Tickets",
+    reranker_config=Configure.Reranker.typesafeai(),  # or Configure.Reranker.openai()
+    # Additional parameters not shown
+)
+```
+
+Then pass the condition as the rerank query, and the property it should read:
+
+```python
+from weaviate.classes.query import Rerank
+
+tickets = client.collections.use("Tickets")
+
+response = tickets.query.hybrid(
+    query="refund not received",  # The search query picks the candidates
+    limit=10,
+    rerank=Rerank(
+        prop="text",                              # A text or blob property
+        query="The customer is about to churn"    # The condition the model judges
+    )
+)
+
+for obj in response.objects:
+    print(obj.metadata.rerank_score, obj.properties["text"])
+```
+
+The reranker doesn't drop results. Every object stays on the page, sorted by score. To keep only the likely matches, filter on `rerank_score` yourself, for example above `0.5`.
+
+A few things to know:
+
+- **Default models:** `jev-latest` for TypeSafe AI and `gpt-6-luna` for OpenAI. Weaviate doesn't validate the model name.
+- **API keys:** pass `X-Typesafeai-Api-Key` or `X-Openai-Api-Key` as a header, or set the key on the server.
+- **Cost:** each reranked page sends billed requests to the provider. With OpenAI, every object on the page is one request, so a limit of 100 sends 100 requests.
+- **Images at TypeSafe AI:** send a base64-encoded PNG or JPEG of 280 to 1,568 pixels per side.
+
+:::note Stricter rerank requests for every reranker
+From `v1.41`, a rerank request over gRPC needs a non-empty query, and the rerank property must be a `text` or `blob` property. Weaviate checks this before it runs the search. Before, a missing query reached the provider as an empty string. This applies to all reranker modules, not only the new ones.
+:::
+
+## API key expiration for database users
+
+You give a contractor a database API key for a three-week project. The project ends, and the key keeps working until someone remembers to delete the user. With many users and many projects, someone forgets.
+
+In `v1.41`, a [database user](https://docs.weaviate.io/weaviate/configuration/rbac/manage-users)'s API key can have an expiration time. After that time, every request with the key fails with `401` and the message `user expired`. The user still exists, its `active` status doesn't change, and you can extend or clear the expiration later.
+
+Set it when you create the user, or change it afterwards. With Python client `4.25.0` or newer:
+
+```python
+from datetime import datetime, timedelta, timezone
+
+client.users.db.update_user_expiration(
+    user_id="custom-user",
+    user_expires_at=datetime.now(timezone.utc) + timedelta(days=30),
+)
+```
+
+Over REST, send either a future `expiresAt` or `neverExpires`:
+
+```bash
+curl -X PUT http://localhost:8080/v1/users/db/custom-user/expiration \
+  -H "Authorization: Bearer $WEAVIATE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"expiresAt": "2030-01-01T00:00:00Z"}'
+```
+
+`expiresAt` also works on the create request. To read it, list the users or get one user.
+
+A few rules:
+
+- **Not for every user:** you can't set an expiration on your own user, on a root user, or on a user defined in `AUTHENTICATION_APIKEY_USERS`.
+- **Rotation keeps the date:** [rotating a key](https://docs.weaviate.io/weaviate/configuration/rbac/manage-users#rotate-user-api-key) gives the user a new key with the same expiration.
+- **License key:** expiration is part of the Enterprise Edition and needs a valid license key. Without one, requests that set or clear an expiration return `403`, and keys that have already expired keep failing.
+
+:::info Related resources
+
+- [How-to: Set database user API key expiration](https://docs.weaviate.io/weaviate/configuration/rbac/manage-users#api-key-expiration)
+- [Weaviate Enterprise Editions](https://docs.weaviate.io/deploy/enterprise)
+
+:::
+
+## Bounded rescoring and centered 1-bit RQ
+
+[Vector quantization](https://docs.weaviate.io/weaviate/concepts/vector-quantization) stores a compressed copy of each vector so the index needs less memory. Distances on compressed vectors are approximate, so Weaviate **rescores**: it takes the best candidates, reads their original vectors from disk, and recomputes the distances. Every rescored candidate is one disk read.
+
+Before `v1.41`, the number of reads could jump. With PQ (product quantization) and BQ (binary quantization) on an HNSW index, Weaviate rescored every candidate the graph search returned, up to `ef`. With SQ and RQ, it did the same as soon as your `limit` went past `rescoreLimit`. With default settings, raising `limit` from 20 to 21 took a query from 20 reads to 168.
+
+### How does bounded rescoring work?
+
+`v1.41` applies one rule to every quantizer, and adds a second setting, `rescoreFactor`, so rescoring grows with the limit:
+
+```mermaid
+flowchart LR
+  Q["Query with limit k"] --> G["HNSW search on compressed vectors returns up to ef candidates"]
+  G --> N["Keep the best N, where N = min(ef, max(k, rescoreLimit, ceil(k x rescoreFactor)))"]
+  N --> R["Read N original vectors and recompute distances"]
+  R --> K["Top k"]
+  style Q fill:#ffffff,stroke:#130C49,color:#130C49
+  style G fill:#ffffff,stroke:#B9C8DF,color:#130C49
+  style N fill:#ffffff,stroke:#B9C8DF,color:#130C49
+  style R fill:#ffffff,stroke:#B9C8DF,color:#130C49
+  style K fill:#ffffff,stroke:#130C49,color:#130C49
+```
+
+`rescoreLimit` is the floor, the fewest candidates to rescore. `rescoreFactor` is the headroom per result. A query with a limit of 10, a `rescoreLimit` of 200 and a `rescoreFactor` of 2 rescores 200 candidates. With a limit of 150, it rescores 300.
+
+Both settings default to `-1`, which means Weaviate picks the value per quantizer:
+
+| Quantizer on HNSW   | Automatic `rescoreLimit` | Automatic `rescoreFactor` |
+| :------------------ | :----------------------- | :------------------------ |
+| PQ                  | `256`                    | `2`                       |
+| BQ                  | `512`                    | `4`                       |
+| SQ                  | `20`                     | `2`                       |
+| RQ, 8-bit and 4-bit | `20`                     | `2`                       |
+| RQ, 1-bit           | `512`                    | `4`                       |
+
+You can change both settings at any time. `rescoreLimit` is new on HNSW for PQ and BQ, and `rescoreFactor` is new everywhere. With Python client `4.25.0` or newer:
+
+```python
+from weaviate.classes.config import Reconfigure
+
+docs = client.collections.use("Doc")
+docs.config.update(
+    vector_config=Reconfigure.Vectors.update(
+        name="default",
+        vector_index_config=Reconfigure.VectorIndex.hnsw(
+            quantizer=Reconfigure.VectorIndex.Quantizer.rq(rescore_factor=3),
+        ),
+    )
+)
+```
+
+On HNSW, a `rescoreLimit` of `0` turns rescoring off.
+
+### Who is affected?
+
+You don't need to change anything to upgrade, but some existing collections now behave differently:
+
+- **PQ and BQ on HNSW:** these never had a `rescoreLimit` on HNSW, so they now use the automatic values and stop rescoring the whole `ef`. To get the old behavior back, set `rescoreLimit` to at least the largest `ef` your queries use.
+- **SQ and RQ:** existing collections keep their stored `rescoreLimit` and pick up the automatic `rescoreFactor`. Queries with a `limit` above `rescoreLimit` read fewer vectors than before.
+- **New collections** read back `rescoreLimit: -1` instead of a number.
+
+### Centered 1-bit RQ
+
+[Rotational quantization (RQ)](/blog/4-bit-rotational-quantization) comes in 8-bit, 4-bit and 1-bit widths. 1-bit RQ uses the least memory, but it loses the most precision, which is why it rescores 512 candidates by default.
+
+Many embedding models produce vectors that all lean the same way, around a shared mean that is not zero. **Centering** subtracts that mean before compression, so the bits encode what tells vectors apart instead of the direction they all share. It has been available for 4-bit RQ since `v1.39.3`. In `v1.41` it works for 1-bit RQ too.
+
+The point is fewer disk reads for the same recall. On DBpedia 1M, centered 1-bit RQ with `rescoreLimit: 50` matched the recall of plain 1-bit RQ at `rescoreLimit: 350`, a 7x cut in rescore reads. On 100k 1536-dimension DBpedia vectors with `rescoreLimit: 50`, recall@10 at `ef` 64, 128 and 256 went from 0.944, 0.960 and 0.965 to 0.972, 0.985 and 0.991.
+
+Turn it on when you enable RQ on an HNSW index:
+
+```python
+from weaviate.classes.config import Configure
+
+client.collections.create(
+    "Doc",
+    vector_config=Configure.Vectors.self_provided(
+        name="default",
+        vector_index_config=Configure.VectorIndex.hnsw(
+            quantizer=Configure.VectorIndex.Quantizer.rq(bits=1, centering=True),
+        ),
+    ),
+)
+```
+
+Weaviate measures the mean from a sample of up to `trainingLimit` vectors, so compression starts once a shard holds more than `trainingLimit` vectors. Centering can't be changed after RQ is enabled.
+
+:::caution Centered 1-bit RQ is one-way
+A `v1.40` server can't open a shard that uses centered 1-bit RQ. The shard fails at startup, without data loss, and opens again on `v1.41`. Don't enable it on a cluster you may need to downgrade.
+:::
+
+RQ now also refuses the `hamming` and `manhattan` distance metrics when you create a collection or enable RQ. It only ever supported `cosine`, `dot` and `l2-squared`.
+
+:::info Related resources
+
+- [How-to: Compression - RQ parameters](https://docs.weaviate.io/weaviate/configuration/compression/rq-compression#rq-parameters)
+- [Blog: 4-bit Rotational Quantization](/blog/4-bit-rotational-quantization)
+
+:::
+
+## Also in this release
+
+- **Hard links required for backups and replica movement:** Weaviate removed the fallback for filesystems without hard-link support. On such a filesystem, a backup is refused up front, and a replica movement request returns `501`. The `TRANSFER_INACTIVITY_TIMEOUT` setting is gone with it. This is a behavior change. See [Backups](https://docs.weaviate.io/deploy/configuration/backups) and [Replica movement](https://docs.weaviate.io/deploy/configuration/replica-movement).
+- **Faster backups of inactive tenants:** each shard is now staged in one flat directory. Backing up 5,000 unloaded tenants took 38% less time and wrote 69% less to the data volume.
+- **HFresh for small tenants:** set `EXPERIMENTAL_HFRESH_SINGLE_POSTING_MAX_SIZE` (for example `10MiB`) and an [HFresh](/blog/hfresh) index keeps all vectors in one posting list until it outgrows that size. In a test with 100 tenants of 100k vectors each, HFresh's heap use per tenant went from about 8.1 MB to under 1 MB. It is experimental, and you can't downgrade while it is set.
+- **ref2vec-centroid and named vectors:** the [`ref2vec-centroid`](https://docs.weaviate.io/weaviate/modules/ref2vec-centroid) module now reads each referenced object's named vector called `default` first, and falls back to the legacy unnamed vector.
+- **RBAC without `policy.csv`:** Weaviate no longer writes a `policy.csv` file. On every start, it rebuilds roles and assignments from the log of cluster changes that all nodes share. An upgraded node still loads its existing `policy.csv` at startup, so it keeps its roles until the cluster saves them in its own records.
+- **Server-side batching acknowledges references by UUID:** if you import cross-references with [server-side batching](https://docs.weaviate.io/weaviate/manage-objects/import#server-side-batching), the server now acknowledges each reference by its UUID instead of by a beacon string such as `weaviate://localhost/Article/<uuid>/hasAuthor`. Object imports are not affected. Client library support is coming.
+
+:::info Related resources
+
+- [Weaviate 1.41: GitHub Release Notes](https://github.com/weaviate/weaviate/releases/tag/v1.41.0)
+
+:::
+
+## Summary
+
+Weaviate `v1.41` is built for teams that run one cluster for many users, and for anyone paying for disk reads on quantized search.
+
+**Key highlights:**
+
+- **Namespaces**: isolated collections, users and roles per team or customer on one shared cluster, with home node lists and a suspend that frees memory
+- **Reranking with decision models**: TypeSafe AI and OpenAI models rank results, text or images, by the probability that a condition holds
+- **API key expiration**: database keys that stop working on a date you set
+- **Bounded rescoring**: a new `rescoreFactor` and one rule for every quantizer, so large limits read far fewer vectors
+- **Centered 1-bit RQ**: the same recall as plain 1-bit RQ with a much smaller rescore budget
+- **Behavior changes**: bounded rescoring for PQ and BQ, and hard links for backups and replica movement
+
+**Ready to get started?**
+
+The release is available open-source on [GitHub](https://github.com/weaviate/weaviate/releases/tag/v1.41.0) and on [Weaviate Cloud](https://console.weaviate.cloud/), where you can spin up a cluster on the free tier.
+
+:::note
+Not all features may be available on Weaviate Cloud. Preview and experimental features, and anything that needs specific environment configuration or a license key, may not be enabled on managed clusters, or may arrive there on a different schedule.
+:::
+
+If you are upgrading a self-hosted cluster, check the [migration guide](https://docs.weaviate.io/deploy/migration#general-upgrade-instructions) for version-specific notes.
+
+Thanks for reading, and happy vector searching!
