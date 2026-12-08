@@ -1,7 +1,7 @@
 ---
 title: "Introducing @weaviate/web: query Weaviate from the browser"
 slug: weaviate-web-client
-authors: [tommy, ivan]
+authors: [tommy, ian, ivan]
 date: 2026-12-15
 tags: ['engineering', 'release', 'JavaScript', 'clients']
 image: ./img/hero.jpeg
@@ -45,9 +45,9 @@ The TypeScript client now ships as three packages. `@weaviate/node` is for Node.
 
 ## Why a web client
 
-In June 2024 the v3 TypeScript client moved its reads and writes to [gRPC](https://grpc.io/), a binary protocol that runs over HTTP/2. That made the client faster. It also made the client server-only, because browser JavaScript cannot open a native gRPC connection. The [v3 GA post](/blog/typescript-client-stable-release) was open about that trade-off: "we found it fitting to keep supporting the v2 client until we have a web version out." It also named the plan: "Our plan is to launch a web version of the client and gracefully sunset the v2 client."
+In June 2024 the v3 TypeScript client moved its reads and writes to [gRPC](https://grpc.io/), a binary protocol that runs over HTTP/2. That made the client faster. It also made the client server-only, because browser JavaScript cannot open a native gRPC connection.
 
-That web version is here.
+`@weaviate/web` brings the v3 client to the browser.
 
 If you stayed on the deprecated v2 client because your app runs in the browser, you can now use the v3 API in the browser. Move to `@weaviate/web`, and use the [v2 to v3 migration guide](https://archive.docs.weaviate.io/weaviate/client-libraries/typescript/v2_v3_migration) for the API changes.
 
@@ -59,11 +59,9 @@ Edge runtimes such as Cloudflare Workers and Vercel Edge Functions had the same 
 
 Weaviate 1.38.3 and later serve [gRPC-Web](https://docs.weaviate.io/weaviate/api/grpc#grpc-web) on the REST port, under the `/v1/grpc-web/` path. gRPC-Web is a variant of gRPC that travels in ordinary HTTP requests, so the browser's `fetch` can carry it. The REST port is 8080 on a local instance by default and 443 on Weaviate Cloud.
 
-gRPC-Web is on by default. Operators can turn it off with the `grpc_web_enabled` setting in [runtime configuration](https://docs.weaviate.io/deploy/configuration/env-vars/runtime-config). There is no environment variable for it.
+gRPC-Web is on by default. Operators can turn it off with the `grpc_web_enabled` setting in [runtime configuration](https://docs.weaviate.io/deploy/configuration/env-vars/runtime-config).
 
 The client keeps the API and swaps the transport. Methods have the same names and arguments as in the Node client, so code moves between Node and the browser unchanged. Both REST calls and gRPC-Web calls go through `fetch`, so no Node networking code lands in your bundle.
-
-Connection helpers such as `connectToWeaviateCloud` take one HTTP(S) endpoint. `grpcHost`, `grpcPort` and `grpcSecure` are not options, because there is no second endpoint to point at.
 
 The Node client uses two ports. The web client uses one, and it needs Weaviate 1.38.3 or later.
 
