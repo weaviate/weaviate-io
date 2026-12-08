@@ -189,7 +189,7 @@ tomaz:
   image_url: /img/people/icon/tomaz-neo4j.jpg
 tommy:
   name: Tommy Smith
-  title: Polyglot Engineer
+  title: Team Lead; Cluster
   url: https://github.com/tsmith023
   image_url: /img/people/icon/tommy.jpg
 tuana:
@@ -346,6 +346,11 @@ ian:
   title: Full Stack Engineer
   url: https://github.com/iangregson
   image_url: /img/people/icon/ian.jpeg
+wera:
+  name: Weronika Krajcarz
+  title: Full Stack Engineer
+  url: https://www.linkedin.com/in/wera-kr/
+  image_url: /img/people/icon/wera.jpeg
 yaru:
   name: Yaru Lin
   title: Director of Product

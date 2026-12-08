@@ -1,7 +1,7 @@
 ---
 title: "Introducing @weaviate/web: query Weaviate from the browser"
 slug: weaviate-web-client
-authors: [tommy, ian, ivan]
+authors: [tommy, ian, wera, ivan]
 date: 2026-12-15
 tags: ['engineering', 'release', 'JavaScript', 'clients']
 image: ./img/hero.jpeg
@@ -190,6 +190,8 @@ Anyone who loads your page can read whatever the bundle holds, and that includes
 :::
 
 Build a search box, an edge endpoint or a small demo, and tell us how it goes on the [Weaviate forum](https://forum.weaviate.io). If something breaks in your runtime, open an [issue on the client repo](https://github.com/weaviate/typescript-client/issues) with the runtime and the error.
+
+P.S. Want a client for a runtime we do not target yet, such as Bun or Deno? You can build one on `@weaviate/core`, which holds the collections, the queries and the connect helpers. A platform package is thin: it hands core a small context with a gRPC transport for its runtime, gRPC-Web over `fetch` in `@weaviate/web` and native gRPC in `@weaviate/node`. The [client repo](https://github.com/weaviate/typescript-client) shows how the two packages do it.
 
 ## Resources
 
