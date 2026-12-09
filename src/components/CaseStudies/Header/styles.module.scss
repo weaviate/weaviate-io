@@ -15,7 +15,7 @@
   background-position: center;
   background-repeat: no-repeat;
 
-  padding: clamp(72px, 9vw, 120px) 0 0;
+  padding: clamp(40px, 5vw, 72px) 0 0;
 }
 
 .box {
@@ -24,7 +24,7 @@
   gap: clamp(48px, 7vw, 100px);
   align-items: center;
 
-  margin-bottom: clamp(56px, 7vw, 88px);
+  margin-bottom: clamp(32px, 4vw, 48px);
 
   @media screen and (max-width: 970px) {
     grid-template-columns: 1fr;
@@ -43,9 +43,10 @@
   h1 {
     color: #ddebf2 !important;
     font-family: "Plus Jakarta Sans", sans-serif !important;
+    font-size: 2rem;
     font-weight: 600 !important;
-    line-height: 108% !important;
-    letter-spacing: -0.055em;
+
+    letter-spacing: -0.053em;
 
     max-width: 780px;
     margin: 0;
@@ -67,7 +68,7 @@
 .left {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 20px;
 }
 
 .right {
@@ -76,12 +77,14 @@
   }
 
   .image {
-    width: 100%;
-    min-height: 420px;
+    position: relative;
+    width: min(100%, 437px);
+    aspect-ratio: 437 / 320;
+    margin: 0 auto;
 
     border-radius: 2rem;
 
-    background: url("/img/site/metabuddy-header.svg");
+    background: url("/img/site/2026/booking-header.svg");
 
     background-size: contain;
     background-repeat: no-repeat;
@@ -96,6 +99,14 @@
       border-color: rgba(67, 226, 197, 0.24);
     }
   }
+}
+
+.bookingLogo {
+  position: absolute;
+  top: 8%;
+  left: 6.5%;
+  width: 35%;
+  filter: brightness(0) invert(1);
 }
 
 .buttons {
@@ -163,7 +174,7 @@
 }
 
 .bottomBar {
-  background: #0b0f14;
+  background: var(--case-page);
   width: 100%;
   height: 5rem;
 
@@ -175,6 +186,11 @@
   position: relative;
 
   border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.carouselLogo {
+  filter: brightness(0) invert(1);
+  opacity: 0.9;
 }
 
 .logoWrapper {
@@ -236,7 +252,7 @@
 
     pointer-events: none;
 
-    background: linear-gradient(to right, #0b0f14, transparent);
+    background: linear-gradient(to right, var(--case-page), transparent);
   }
 
   .bottomBar::after {
