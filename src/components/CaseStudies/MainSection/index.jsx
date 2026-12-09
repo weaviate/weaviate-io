@@ -348,9 +348,7 @@ export default function MainSection() {
                   <div className={styles.bentoText}>
                     <div className={styles.innerText}>
                       <div className={styles.bentoLogo}></div>
-                      <h3>
-                        Successful management of 42M vectors in production
-                      </h3>
+                      <h3>Production management of 42M vectors</h3>
                     </div>
                     <div className={styles.buttons}>
                       <Link
