@@ -1,14 +1,13 @@
 ---
 title: 'Announcing the Weaviate Go Client v6'
 slug: weaviate-go-client-v6
-authors: [dyma, ivan]
+authors: [dyma, tommy, ivan]
 date: 2026-12-08
 tags: ['release', 'go']
 image: ./img/hero.jpg
 description: 'The Weaviate Go client v6 is GA. It brings a collections-first API over gRPC, with context-aware calls, generics, typed errors and streaming imports.'
 ---
 
-{/* TODO(design): hero.jpg is a placeholder copied from the Java client v6 post. Replace it with a Go client v6 hero before publishing. */}
 ![Weaviate Go Client v6](./img/hero.jpg)
 
 The **Weaviate Go client v6** is now generally available. It is a ground-up redesign of the Weaviate Go client, built around a collections-first API, so every read, write and search starts from the collection you work with. This post covers why we rebuilt it, how to get started, the highlights of the new API, and how to migrate from v5.
@@ -31,21 +30,7 @@ v6 takes a different route:
 - **The same model as the other Weaviate clients.** v6 follows the collection-centric design of the Python, TypeScript, Java and C# clients. If you know one of them, the Go API will look familiar.
 - **No dependency on Weaviate core.** v5 pulled in the Weaviate server module itself. v6 does not. In our quickstart program, the v6 binary links 13 dependency modules where the v5 version linked 49.
 
-```mermaid
-flowchart LR
-  subgraph v5["v5"]
-    A1["Builder chain"] --> A2["GraphQL over HTTP"] --> A3["map[string]any"]
-  end
-  subgraph v6["v6"]
-    B1["Collection handle"] --> B2["gRPC"] --> B3["Go result structs"]
-  end
-  style A1 fill:#ffffff,stroke:#B9C8DF,color:#130C49
-  style A2 fill:#ffffff,stroke:#B9C8DF,color:#130C49
-  style A3 fill:#ffffff,stroke:#B9C8DF,color:#130C49
-  style B1 fill:#ffffff,stroke:#130C49,color:#130C49
-  style B2 fill:#ffffff,stroke:#130C49,color:#130C49
-  style B3 fill:#ffffff,stroke:#130C49,color:#130C49
-```
+![The v5 request path goes from a builder chain through GraphQL over HTTP to an untyped map. The v6 path goes from a collection handle through gRPC to Go result structs.](./img/v5-vs-v6-request-path.png)
 
 ## Getting started with the Weaviate Go client
 
