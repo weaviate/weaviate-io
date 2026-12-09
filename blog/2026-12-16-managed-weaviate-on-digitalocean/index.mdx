@@ -1,0 +1,189 @@
+---
+title: "Managed Weaviate on DigitalOcean: open-source Weaviate, without the ops work"
+slug: managed-weaviate-on-digitalocean
+authors: [shan, svitlana]
+date: 2026-12-16
+tags: ["integrations", "how-to"]
+image: ./img/hero.png
+description: "Managed Weaviate is in public preview on DigitalOcean. Get the unmodified open-source engine with backups, patching, upgrades, and high availability handled for you, from $20/month with flat pricing."
+---
+
+<!--
+REVIEWER NOTES (delete before publishing)
+- Sources: DigitalOcean announcement (Jul 9, 2026), weaviate.io/product/digitalocean-managed-weaviate, DigitalOcean docs (pricing, availability, limits, features pages, last verified Jul 1, 2026), docs.weaviate.io DigitalOcean deploy + model provider pages. Re-check plans, regions, and preview status on publish day.
+- Authors and date are placeholders. Confirm both.
+- Engineering: confirm text2vec-digitalocean and generative-digitalocean are enabled on Managed Weaviate clusters, and that the model IDs used in the code (qwen3-embedding-0.6b, llama-4-maverick) are current. List them with GET /v1/models on https://inference.do-ai.run.
+- Code checked against weaviate-client 4.25.1 (connect_to_custom, Configure.Vectors.text2vec_digitalocean, Configure.Generative.digitalocean, generate.hybrid). Not run against a live cluster.
+- Product marketing: confirm the "Which option fits" section with the Weaviate Cloud team.
+- Plan prices: only the $20/month starting price is public in what I found. Prices for Medium and Large are left to DigitalOcean's pricing page on purpose.
+- Partnership: check with DigitalOcean whether they want to review or co-promote before publishing.
+-->
+
+![Managed Weaviate on DigitalOcean](./img/hero.png)
+
+If you build on DigitalOcean, you can now run Weaviate without running Weaviate. Managed Weaviate is in public preview on DigitalOcean: you create a cluster from the control panel, the API, or `doctl`, and DigitalOcean takes care of backups, patching, upgrades, and high availability.
+
+It's the same open-source Weaviate engine you'd run anywhere else, with the same APIs and the same SDKs. Pricing is flat, starting at $20/month, with no per-query read unit fees and no per-dimension charges.
+
+<!-- truncate -->
+
+## What DigitalOcean runs for you
+
+Self-hosting Weaviate is very doable, but it comes with a list of chores: backups, version upgrades, security patches, high availability, and growing storage as your data grows. On Managed Weaviate, DigitalOcean handles all of that:
+
+- **Backups:** daily, kept for seven days, with restore from the control panel.
+- **Patching and upgrades:** DigitalOcean manages the upgrade cadence, and new clusters start on the latest supported Weaviate version.
+- **High availability:** every plan is highly available.
+- **Storage:** autoscaling, so you don't need a migration project when your corpus grows.
+- **Security:** TLS by default for both HTTP and gRPC, on port 443, plus admin API key rotation from the control panel.
+- **Visibility:** insights and logs for each cluster in the control panel.
+
+There are a couple of extras that are handy in day-to-day work. **Fork clusters** let you create a new cluster from an existing one at a point in time, which is useful for testing a schema change or a new embedding model against real data. **Tags** help you organize clusters for billing and reporting.
+
+## Pricing you can plan around
+
+Managed Weaviate uses fixed plans with compute and storage included in the monthly price:
+
+| Plan | vCPU | Usable memory | Disk | Typical use |
+| --- | --- | --- | --- | --- |
+| Small | 1 | 2 GB | 3 GiB | Development, testing, under 100k vectors |
+| Medium | 2 | 4 GB | 11 GiB | Production RAG, moderate data volumes |
+| Large | 8 | 32 GB | 230 GiB | Large corpora, latency-sensitive workloads |
+
+Plans start at $20/month. You won't pay per query or per vector dimension, so a traffic spike or a switch to a larger embedding model doesn't change your bill. See [DigitalOcean's pricing docs](https://docs.digitalocean.com/products/vector-databases/weaviate/details/pricing/) for current prices.
+
+Every cluster also has **RQ8 (8-bit rotational quantization)** turned on by default. It cuts the memory each vector needs by roughly 4x compared with uncompressed vectors while preserving recall, so your data goes further on each plan without any tuning.
+
+A good way to start is on Small: validate your workload there, then resize when you have real numbers on data volume and query load.
+
+## The same Weaviate, wherever you run it
+
+Managed Weaviate runs the **unmodified open-source engine** with full GraphQL, REST, and gRPC compatibility. There's no DigitalOcean-specific SDK and no proprietary layer in between, so:
+
+- Your existing Weaviate code works as is with the Python, JavaScript/TypeScript, Go, and Java clients.
+- Everything in the [Weaviate docs](https://docs.weaviate.io/weaviate) applies, including hybrid search, filters, multi-tenancy, and named vectors.
+- You can move between self-hosted Weaviate, Weaviate Cloud, and DigitalOcean without rewriting your application.
+
+## Your retrieval stack on one platform
+
+![Managed Weaviate runs inside DigitalOcean next to your app and Serverless Inference. Weaviate calls DigitalOcean embedding models to vectorize data and chat models to generate answers.](./img/architecture.png)
+
+Managed Weaviate sits alongside DigitalOcean's Managed Databases, Knowledge Bases, and Inference Engine, on one invoice and with **no egress fees between DigitalOcean services**.
+
+Weaviate also has a native [DigitalOcean model provider integration](https://docs.weaviate.io/weaviate/model-providers/digitalocean). It connects to Serverless Inference's OpenAI-compatible endpoints:
+
+- `text2vec-digitalocean` creates embeddings on import and at query time, using DigitalOcean-hosted embedding models.
+- `generative-digitalocean` runs RAG over your search results with DigitalOcean-hosted chat models.
+
+One DigitalOcean API key covers both. Your app, your vector database, and your models all run in the same place, with nothing to stitch together across vendors.
+
+## Get started in three steps
+
+### 1. Create a cluster
+
+In the DigitalOcean control panel, go to **Vector Databases** and create a Weaviate cluster. You can also use the API or `doctl`. Pick the region closest to your application. During public preview, clusters are available in Amsterdam (`ams3`), Atlanta (`atl1`), Richmond (`ric1`), and Toronto (`tor1`).
+
+When the cluster is ready, DigitalOcean gives you an HTTP host, a gRPC host, and an API key.
+
+### 2. Connect
+
+Use the standard custom-connection helper. Both HTTP and gRPC run over TLS on port 443. Pass your DigitalOcean API key as a header so Weaviate can call Serverless Inference for you:
+
+```python
+import os
+import weaviate
+from weaviate.classes.init import Auth
+
+client = weaviate.connect_to_custom(
+    http_host=os.environ["WEAVIATE_HTTP_HOST"],
+    http_port=443,
+    http_secure=True,
+    grpc_host=os.environ["WEAVIATE_GRPC_HOST"],
+    grpc_port=443,
+    grpc_secure=True,
+    auth_credentials=Auth.api_key(os.environ["WEAVIATE_API_KEY"]),
+    headers={"X-Digitalocean-Api-Key": os.environ["DIGITALOCEAN_APIKEY"]},
+)
+
+print(client.is_ready())
+```
+
+### 3. Build
+
+Create a collection that uses DigitalOcean models for embeddings and generation:
+
+```python
+from weaviate.classes.config import Configure, Property, DataType
+
+client.collections.create(
+    "Article",
+    vector_config=Configure.Vectors.text2vec_digitalocean(
+        model="qwen3-embedding-0.6b",
+        source_properties=["title", "body"],
+    ),
+    generative_config=Configure.Generative.digitalocean(
+        model="llama-4-maverick",
+    ),
+    properties=[
+        Property(name="title", data_type=DataType.TEXT),
+        Property(name="body", data_type=DataType.TEXT),
+    ],
+)
+```
+
+The embedding model has no default, so always set `model`. To see which models your account can use, call `GET /v1/models` on `https://inference.do-ai.run`.
+
+Then import some data and run a hybrid search with RAG in a single query:
+
+```python
+articles = client.collections.use("Article")
+
+with articles.batch.fixed_size(batch_size=200) as batch:
+    for doc in my_documents:  # your data
+        batch.add_object(properties={"title": doc["title"], "body": doc["body"]})
+
+response = articles.generate.hybrid(
+    query="how do I rotate my API key",
+    limit=5,
+    grouped_task="Answer the question using only these articles.",
+)
+
+print(response.generative.text)
+
+client.close()
+```
+
+Weaviate vectorizes the data on import, runs a hybrid (vector + BM25) search, and sends the top results to the chat model. All of that happens in one call, and the data never leaves DigitalOcean.
+
+## Which Weaviate option fits?
+
+Managed Weaviate on DigitalOcean is one of several ways to run Weaviate, and they all use the same engine:
+
+- **Managed Weaviate on DigitalOcean** suits teams that already build on DigitalOcean and want their vector database, inference, and app on one platform and one invoice.
+- **[Weaviate Cloud](https://console.weaviate.cloud/)** is operated by the Weaviate team, with Weaviate's own embedding service, agents, and support plans.
+- **Self-hosted Weaviate** gives you full control over infrastructure, for example in your own Kubernetes cluster.
+
+Since your code is the same on all three, you can start on one and move later without a rewrite.
+
+## FAQ
+
+**Is Managed Weaviate on DigitalOcean ready for production?**
+It's in public preview. Plans, regions, APIs, and control panel features may change before general availability, and DigitalOcean notes that preview releases may not suit every production workload. Review the preview terms in the create flow before you move production traffic.
+
+**Do I need a different SDK?**
+No. Use the official Weaviate clients you already know. Connect with `connect_to_custom` and the hosts and API key DigitalOcean gives you.
+
+**Can I use my own embeddings or another model provider?**
+Yes. Bring your own vectors on import, or use DigitalOcean's models through the `text2vec-digitalocean` and `generative-digitalocean` integrations.
+
+**How do I choose a plan?**
+Start on Small to validate your workload. Then resize to Medium or Large when your data volume or latency needs call for it. RQ8 compression is on by default, so each plan holds more vectors than its raw memory suggests.
+
+**Where can I get help?**
+For cluster provisioning, billing, and backups, see [DigitalOcean's Managed Weaviate docs](https://docs.digitalocean.com/products/vector-databases/weaviate/) or contact DigitalOcean support. For schema design, search, and RAG, see the [Weaviate docs](https://docs.weaviate.io/weaviate) and the [Weaviate community forum](https://forum.weaviate.io/).
+
+## Summary
+
+Managed Weaviate brings open-source Weaviate to DigitalOcean as a managed service. DigitalOcean handles backups, patching, upgrades, and high availability, and pricing starts at $20/month with no per-query or per-dimension fees. Your code stays portable, and your retrieval stack can live in one place next to DigitalOcean's inference models.
+
+Ready to try it? [Create a cluster in the DigitalOcean control panel](https://cloud.digitalocean.com/), or read the [setup guide in the Weaviate docs](https://docs.weaviate.io/deploy/installation-guides/digitalocean).
