@@ -178,7 +178,16 @@ Then turn off the sync job for that dataset and drop the copy from Postgres when
 
 When your script or service shuts down, call `client.close()`, or open the client in a `with` block so it closes for you.
 
-## Results
+## What to expect
+
+Once a dataset is consolidated, here's what should change for it:
+
+- **The sync job for that dataset is gone.** There's no pipeline to monitor, no retry queue, and no backfill to run after an outage.
+- **Search results match your source data.** Writes go straight to the store you search, so filterable fields can't drift behind a lagging sync.
+- **Each query is one round trip.** A hybrid search returns full objects, so RAG context reaches the LLM without a second lookup.
+- **There's one system to secure and back up for that data.** Access controls, backups, and monitoring for your AI data all live in Weaviate.
+
+To check the change worked, measure a few things before and after each dataset moves: p50 and p95 query latency, the number of sync failures or backfills per month, and how often search results disagree with the source records. Comparing the same queries before and after the move gives you numbers specific to your own workload.
 
 ## FAQ
 
