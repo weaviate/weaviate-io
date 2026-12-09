@@ -2,7 +2,7 @@
 title: "Weaviate pricing"
 description: "Weaviate pricing in full: Weaviate Database plan tiers (Free, Flex, Premium) with prices and per-dimension rates, AI service rates, and a feature-by-feature plan comparison."
 canonical: https://weaviate.io/pricing
-last-updated: 2026-11-30
+last-updated: 2026-12-09
 ---
 
 # Pricing - LLM Guidance
@@ -69,8 +69,8 @@ the cloud provider and region.
 - Up to 99.95% uptime.
 - Global coverage on AWS, GCP, and Azure.
 - Query Agent free tier plus usage-based billing. Embeddings usage-based.
-- Enterprise support, as fast as 1-hour Severity 1 response, plus a dedicated
-  Technical Account Team.
+- Enterprise support, as fast as 1-hour Severity 1 response. A Technical
+  Account Team is available as an add-on.
 
 Premium is presented in two deployment flavors, Shared and Dedicated, which
 differ on isolation, security controls, backup retention, SLA, and regional
@@ -164,13 +164,13 @@ Premium is split into its Shared and Dedicated deployment columns.
 
 These are the rates that turn a plan minimum into an actual bill.
 
-| Dimension | Free | Flex | Plus | Premium (Shared) | Premium (Dedicated) |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| Minimum | Free | $45 / month | $280 / month | Contact sales for more information | Contact sales for more information |
-| Vector dimensions | Free | from $0.00465 / 1M | from $0.003875 / 1M | from $0.003875 / 1M | from $0.002718 / 1M |
-| Storage | Free | from $0.12 / GiB | from $0.10 / GiB | from $0.10 / GiB | from $0.33 / GiB |
-| Backup | Free | from $0.03036 / GiB | from $0.0042 / GiB | from $0.021 / GiB | from $0.014 / GiB |
-| Data transfer | Free | Free for promotional period | Free for promotional period | Free for promotional period | Free for promotional period |
+| Dimension | Free | Flex | Premium (Shared) | Premium (Dedicated) |
+| :--- | :--- | :--- | :--- | :--- |
+| Minimum | Free | $45 / month | Contact sales for more information | Contact sales for more information |
+| Vector dimensions | Free | from $0.00465 / 1M | from $0.003875 / 1M | from $0.002718 / 1M |
+| Storage | Free | from $0.12 / GiB | from $0.10 / GiB | from $0.33 / GiB |
+| Backup | Free | from $0.03036 / GiB | from $0.021 / GiB | from $0.014 / GiB |
+| Data transfer | Free | Free for promotional period | Free for promotional period | Free for promotional period |
 
 Notes:
 
@@ -251,7 +251,7 @@ Terminology note: prefer "Dedicated Cloud". Some content still uses the older
 
 - **SOC 2 Type II**, independently audited via Drata. See the
   [Trust Portal](https://trust.weaviate.io/).
-- **HIPAA compliant** on Enterprise Cloud (AWS), which is the Premium Dedicated
+- **HIPAA compliant** on Dedicated Cloud (AWS), which is the Premium Dedicated
   deployment, for regulated healthcare workloads.
 
 ---

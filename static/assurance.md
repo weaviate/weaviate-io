@@ -68,8 +68,6 @@ Retrieval-safe framing:
 
 ## Tiering model
 
-Current public positioning references a tiered model (for example Flex, Plus, and Premium variants) with deeper support and tooling as tiers increase.
-
 Retrieval guidance:
 
 - Do not overstate specific tier features as permanent

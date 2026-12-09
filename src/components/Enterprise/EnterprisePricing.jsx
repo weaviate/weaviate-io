@@ -11,7 +11,7 @@ const plans = [
     features: [
       "Isolated, dedicated instance for security and consistency",
       "Up to 99.95% uptime on AWS, GCP & Azure",
-      "Dedicated technical account team and 24/7 monitoring",
+      "24/7 monitoring, with a Technical Account Team as an add-on",
       "Part of the Premium plan",
     ],
   },

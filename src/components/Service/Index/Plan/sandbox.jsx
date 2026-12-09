@@ -14,7 +14,7 @@ export default function PricingSandBox() {
       </div>
       <div className={styles.features}>
         <li>
-          <span>Dedicated Technical Success Manager</span>
+          <span>Technical Account Team available as an add-on</span>
         </li>
         <li>
           <span>Architecture design workshop</span>
@@ -26,7 +26,7 @@ export default function PricingSandBox() {
           <span>24/7 support via email and phone escalation hotline</span>
         </li>
         <li>
-          <span>Professional or Business Critical SLAs</span>
+          <span>Premium plan SLAs</span>
         </li>
       </div>
       <div className={styles.features}>

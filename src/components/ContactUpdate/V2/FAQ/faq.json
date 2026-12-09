@@ -13,7 +13,7 @@
   },
   {
     "question": "How is Weaviate priced?",
-    "answer": "Weaviate is open source and can be used free of charge. When you are ready to move to production and want to use a managed service, we offer the ability to have us manage everything for you in the Weaviate Cloud or to have us manage Weaviate for you in your VPC. We also offer support contracts for open source users."
+    "answer": "Open-source Weaviate is free to self-host. Weaviate Cloud has a Free plan, a pay-as-you-go Flex plan from $45 per month, and a prepaid Premium plan on Shared Cloud or Dedicated Cloud. See the pricing page at weaviate.io/pricing for details."
   },
   {
     "question": "Is the open source Weaviate the same as that used on Weaviate Cloud?",

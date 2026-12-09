@@ -5,7 +5,7 @@
   },
   {
     "question": "What is the minimum monthly amount?",
-    "answer": "The minimum covers the baseline database cost and includes charges for Vector Dimensions and Storage: $45/month on Flex and from $400/month on Premium. Backups are charged on top, based on data volume and retention."
+    "answer": "The minimum covers the baseline database cost and includes charges for Vector Dimensions and Storage: $45/month on Flex. Contact sales for Premium pricing. Backups are charged on top, based on data volume and retention."
   },
   {
     "question": "Does compression change the cost?",
@@ -21,7 +21,7 @@
   },
   {
     "question": "Is Weaviate Cloud SOC 2 / HIPAA compliant?",
-    "answer": "Yes. Weaviate Cloud is SOC 2 audited, and Enterprise Cloud on AWS is HIPAA compliant. See the <a href=\"https://app.drata.com/trust/6e7c8db4-d0a7-4ed1-90ae-f4710a557ea5\">Trust Portal</a> for details."
+    "answer": "Yes. Weaviate Cloud is SOC 2 audited, and Dedicated Cloud on AWS is HIPAA compliant. See the <a href=\"https://app.drata.com/trust/6e7c8db4-d0a7-4ed1-90ae-f4710a557ea5\">Trust Portal</a> for details."
   },
   {
     "question": "Do I need a separate database alongside Weaviate?",

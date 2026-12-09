@@ -10,7 +10,7 @@ description: "Learn about the Query Agent, our new agentic search service that r
 ![Introducing the Weaviate Query Agent](./img/hero.png)
 
 
-We’re incredibly excited to announce that we’ve released a brand new service for our [Serverless Weaviate Cloud](https://weaviate.io/deployment/serverless) users (including free Sandbox users) to preview, currently in Alpha: the _**Weaviate Query Agent!**_ Ready to use now, this new feature provides a simple interface for users to ask complex multi-stage questions about your data in Weaviate, using powerful foundation LLMs. In this blog, learn more about what the Weaviate Query Agent is, and discover how you can build your own!
+We’re incredibly excited to announce that we’ve released a brand new service for our [Weaviate Shared Cloud](https://weaviate.io/deployment/shared) users (including free database users) to preview, currently in Alpha: the _**Weaviate Query Agent!**_ Ready to use now, this new feature provides a simple interface for users to ask complex multi-stage questions about your data in Weaviate, using powerful foundation LLMs. In this blog, learn more about what the Weaviate Query Agent is, and discover how you can build your own!
 
 Let’s get started.
 
@@ -68,12 +68,16 @@ pip install weaviate-client[agents]
 
 To initialize a new `QueryAgent`, we have to take a few simple steps:
 
--   We give it access to our serverless cluster via `client`.
+-   We give it access to our Shared Cloud database via `client`.
 -   We provide it with a list of `collections` which we grant it access to perform searches on.
 -   Optionally, we may also provide our own custom `system_prompt` to provide it instructions on how to generate responses.
 
+:::caution Outdated limits
+Published 2025-03-05. The Query Agent availability and rate limit in the note below have changed since then. See the [Weaviate pricing page](https://weaviate.io/pricing) for current plans and limits.
+:::
+
 :::note 
-For the time being, the `QueryAgent` is freely available to all Weaviate Cloud Serverless and Sandbox users, however there is a rate limit of 100 queries per day on an organization basis. 
+For the time being, the `QueryAgent` is freely available to all Weaviate Shared Cloud and free database users, however there is a rate limit of 100 queries per day on an organization basis. 
 :::
 
 ### Giving Access to Collections
