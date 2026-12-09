@@ -1,6 +1,7 @@
 ---
 title: "Decision models as rerankers in Weaviate"
 slug: decision-models-as-rerankers-in-weaviate
+description: "Weaviate's first decision model integration is live! Build a Pokédex in Weaviate that searches text, then reranks Pokémon with a Jev or OpenAI decision model."
 date: 2026-12-10
 authors: [jose]
 tags: ["agents", "engineering"]
@@ -95,10 +96,10 @@ To be fair to everybody: this is not the whole story. On plain “find me the mo
 
 ### Decision models in Weaviate
 
-As of Weaviate 1.41, there are two new reranker modules:
+As of Weaviate 1.41, you can use two decision models for [reranking search results](https://docs.weaviate.io/weaviate/search/rerank):
 
-- [`reranker-typesafeai`](https://docs.weaviate.io/weaviate/model-providers/typesafeai/reranker), which uses Jev.
-- [`reranker-openai`](https://docs.weaviate.io/weaviate/model-providers/openai/reranker), which uses OpenAI’s Decisions API.
+- `reranker-typesafeai` uses Jev.
+- `reranker-openai` uses OpenAI’s Decisions API.
 
 If you have ever used a reranker in Weaviate, there is nothing new to learn. You set the reranker in the collection and pass a `Rerank` in the query. The only difference is what you write in it: the rerank query is the statement you want the module to judge, and the `rerank_score` you get back is the probability that the statement is true.
 
@@ -126,7 +127,7 @@ Let’s build a small Pokédex and ask it questions about how the Pokémon *look
 - A Weaviate instance. The easiest is one of our [Free Tier instances](https://weaviate.io/pricing), which comes with our Weaviate Embeddings service, so you don’t need a separate key from an embedding provider.
 - An API key from one of the two decision model providers: [TypeSafe AI](https://typesafe.ai/) or [OpenAI](https://platform.openai.com/login/). Pick your favorite; the demo is the same for both.
 
-1. Create your cluster and grab the credentials
+### 1. Create your cluster and grab the credentials
 
 Log in to the Weaviate Cloud console and create a Free Tier cluster. When it is ready, open the cluster details and copy two things: the REST endpoint (this is your cluster URL) and an API key. If it is your first time accessing your instance, create an admin key.
 
@@ -141,7 +142,7 @@ export TYPESAFEAI_APIKEY="your-typesafe-ai-key"
 export OPENAI_APIKEY="your-openai-key"
 ```
 
-2. Install the Python client:
+### 2. Install the Python client
 
 ```bash
 python -m venv .venv
@@ -149,7 +150,7 @@ source .venv/bin/activate
 pip install -U "weaviate-client>=4.25.0"
 ```
 
-3. Get the data
+### 3. Get the data
 
 We don’t host the dataset, so this script downloads it from [PokéAPI](https://pokeapi.co/): the Pokédex entry and the artwork of the first 151 Pokémon (yes, the good ones). The entries end up in `pokemon/pokemon.json` and the artwork in `pokemon/images/`. Save it as `1_fetch.py` and run it. Downloading all 151 entries and images takes a minute or two.
 
@@ -181,7 +182,7 @@ for dex in range(1, 152):
 (OUT / "pokemon.json").write_text(json.dumps(records, indent=2, ensure_ascii=False))
 ```
 
-4. Connect to your cluster
+### 4. Connect to your cluster
 
 Save this one as `pokedex.py`. It is the only file where you choose the provider: set `PROVIDER` to the one you have a key for. It also connects to your cluster. Your provider key travels in a header with every request, and Weaviate uses it to call the decision model. It is not stored in your cluster.
 
@@ -221,7 +222,7 @@ def connect() -> weaviate.WeaviateClient:
     )
 ```
 
-5. Create the collection and import
+### 5. Create the collection and import the Pokémon
 
 Nothing fancy here. The Pokédex entry is a text property, and Weaviate Embeddings turns it into a vector. The artwork goes in a `blob` property. And the reranker of the collection is the decision model you picked in `pokedex.py`. Save it as `2_load.py` and run it.
 
@@ -265,7 +266,7 @@ with connect() as client:
     print(f"imported {len(pokemon)} Pokémon")
 ```
 
-6. Ask about the pictures
+### 6. Ask about the pictures
 
 Now the fun part, and this script is the same for both providers. Each query does two things. First, a hybrid search over the Pokédex text. Then, the decision model looks at the artwork of every result and tells us how likely it is that our statement is true.
 
@@ -277,6 +278,9 @@ Save this script as `3_query.py` and execute it.
 from weaviate.classes.query import Rerank
 
 from pokedex import connect
+
+# Show the top five matches even though the model reranks up to 20.
+DISPLAY_POKEMONS = 5
 
 # (what the search looks for in the Pokédex entry, what the model checks in the picture)
 QUERIES = [
@@ -298,15 +302,60 @@ with connect() as client:
             return_properties=["name"],
         )
         print(f'\nsearch: "{search}"  ->  condition: "{condition}"')
-        for o in result.objects[:5]:
+        for o in result.objects[:DISPLAY_POKEMONS]:
             print(f"  {o.metadata.rerank_score:.2f}  {o.properties['name']}")
 ```
 
-This is what I got with Jev:
+To see more matches for each query, increase `DISPLAY_POKEMONS` up to the query limit of 20. This changes what the script prints, not what the model reranks.
+
+<details>
+<summary>Example output with Jev</summary>
 
 ```text
-TO FILL IN
+search: "water"  ->  condition: "The Pokémon is blue"
+  0.97  Poliwhirl
+  0.97  Lapras
+  0.97  Horsea
+  0.96  Vaporeon
+  0.95  Gloom
+
+search: "has a tail"  ->  condition: "The Pokémon stands on two legs"
+  0.96  Machoke
+  0.94  Poliwhirl
+  0.86  Charmeleon
+  0.69  Nidoking
+  0.67  Charmander
+
+search: "poison"  ->  condition: "The Pokémon has wings"
+  0.99  Venomoth
+  0.99  Charizard
+  0.98  Aerodactyl
+  0.94  Farfetchd
+  0.85  Dragonair
+
+search: "strong and tough"  ->  condition: "The Pokémon has a horn on its head"
+  0.95  Rhyhorn
+  0.93  Nidorino
+  0.75  Nidoking
+  0.73  Omastar
+  0.69  Shellder
+
+search: "strange"  ->  condition: "The Pokémon has a single eye"
+  0.97  Porygon
+  0.89  Dragonair
+  0.82  Nidorino
+  0.67  Pidgey
+  0.66  Staryu
+
+search: "lives under water"  ->  condition: "The Pokémon has a shell"
+  0.99  Blastoise
+  0.99  Kabuto
+  0.98  Wartortle
+  0.97  Lapras
+  0.81  Sandshrew
 ```
+
+</details>
 
 Nobody told the model that Lapras is blue or that Blastoise carries a shell. It looked at the pictures. Your numbers will be slightly different from mine, by the way: the scores move a little between runs, usually by a few hundredths. A 0.97 today can be a 0.95 tomorrow, but the order of the results barely changes.
 
@@ -320,7 +369,56 @@ with connect() as client:
     pokemon.config.update(reranker_config=RECONFIGURE())
 ```
 
-Then run `3_query.py` to run the same queries with the other provider and compare the rankings.
+Run `3_query.py` again to compare the rankings.
+
+<details>
+<summary>Example output with OpenAI</summary>
+
+```text
+search: "water"  ->  condition: "The Pokémon is blue"
+  1.00  Poliwhirl
+  1.00  Lapras
+  1.00  Blastoise
+  1.00  Horsea
+  1.00  Wartortle
+
+search: "has a tail"  ->  condition: "The Pokémon stands on two legs"
+  1.00  Raichu
+  1.00  Charmander
+  1.00  Charmeleon
+  1.00  Machoke
+  1.00  Poliwhirl
+
+search: "poison"  ->  condition: "The Pokémon has wings"
+  1.00  Nidorino
+  1.00  Venomoth
+  1.00  Aerodactyl
+  1.00  Charizard
+  1.00  Dragonair
+
+search: "strong and tough"  ->  condition: "The Pokémon has a horn on its head"
+  1.00  Rhyhorn
+  1.00  Seel
+  1.00  Nidoking
+  1.00  Nidorino
+  1.00  Omastar
+
+search: "strange"  ->  condition: "The Pokémon has a single eye"
+  1.00  Staryu
+  0.97  Porygon
+  0.00  Bulbasaur
+  0.00  Gyarados
+  0.00  Aerodactyl
+
+search: "lives under water"  ->  condition: "The Pokémon has a shell"
+  1.00  Wartortle
+  1.00  Lapras
+  1.00  Blastoise
+  0.99  Kabuto
+  0.95  Rhydon
+```
+
+</details>
 
 ## Jev was caught! Now what?
 
