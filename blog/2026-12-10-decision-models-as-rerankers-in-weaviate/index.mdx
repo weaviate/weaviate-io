@@ -116,11 +116,15 @@ result = tickets.query.hybrid(
 )
 ```
 
-And here comes my favorite part: `prop` can also be an image. Both models can look at a picture, so you can ask a question about a `blob` property. As far as I know, no other reranker in Weaviate can do that. You don’t need to embed your images or re-index your collection to do this. Even if you already use multimodal embeddings, they struggle with specific visual conditions or negations, while a decision model can judge any new yes/no statement directly on the retrieved images at query time.
+And here comes my favorite part: `prop` can also be an image. Both models can look at a picture, so you can ask a question about a `blob` property. You don’t need to embed your images or re-index your collection to do this. Even if you already use multimodal embeddings, they struggle with specific visual conditions or negations, while a decision model can judge any new yes/no statement directly on the retrieved images at query time.
 
 Which brings us back to where we started.
 
 ## Gotta rerank ’em all
+
+:::info Just want to try it out?
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/weaviate/recipes/blob/main/weaviate-features/reranking/decision-models/pokedex-decision-reranker.ipynb)
+:::
 
 Let’s build a small Pokédex and ask it questions about how the Pokémon *look*. You will need two things:
 
@@ -444,6 +448,10 @@ And three things I learned while playing with it:
 - **Keep the limit small.** The model reads every result the search returns, and you pay for every one of them.
 
 This is only the first step. Today Weaviate reranks using the predicate. The other two primitives, choice and score, are not there yet. If you have a use case for them, tell us in the [forum](https://forum.weaviate.io/).
+
+:::info Try it out on Google Colab
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/weaviate/recipes/blob/main/weaviate-features/reranking/decision-models/pokedex-decision-reranker.ipynb)
+:::
 
 ---
 
