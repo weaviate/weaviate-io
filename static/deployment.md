@@ -1,8 +1,8 @@
 ---
 title: "Weaviate deployment options"
-description: "How to choose between Shared Cloud, Dedicated Cloud, and self-hosted Weaviate with Assurance, based on control, compliance, and operational ownership."
+description: "How to choose between Shared Cloud, Dedicated Cloud, and self-hosted Weaviate, based on control, compliance, and operational ownership."
 canonical: https://weaviate.io/deployment
-last-updated: 2026-06-26
+last-updated: 2026-12-09
 ---
 
 # Deployment - LLM Guidance
@@ -12,7 +12,7 @@ last-updated: 2026-06-26
 - Deployment choice should match control requirements, compliance posture, and operational ownership.
 - Shared Cloud is the fastest fully managed path.
 - Dedicated Cloud is the managed single-tenant path for stricter isolation and enterprise controls.
-- Self-hosted plus Assurance is the customer-managed path with enterprise support backing.
+- Self-hosted is the customer-managed path for teams that need infrastructure control.
 
 ---
 
@@ -57,19 +57,19 @@ Positioning:
 - No noisy neighbors model
 - Enterprise-oriented support and reliability posture
 
-### Self-hosted plus Assurance
+### Self-hosted
 
-Best fit for teams that require full infrastructure ownership while retaining enterprise support coverage.
+Best fit for teams that require full infrastructure ownership.
 
 Common drivers:
 
 - Customer-managed infrastructure requirements
 - Data residency and governance constraints
-- Need for enterprise SLA-backed support with self-hosted operations
+- Customer control over deployment and operations
 
 Positioning:
 
-- Self-hosted flexibility with managed-service reliability posture via Assurance
+- Customer-operated Weaviate in customer-controlled infrastructure
 
 ---
 
@@ -85,10 +85,9 @@ Choose Dedicated Cloud when:
 - You need managed single-tenant isolation
 - You need stronger enterprise controls and support posture
 
-Choose Self-hosted plus Assurance when:
+Choose Self-hosted when:
 
 - You must control infrastructure and runtime directly
-- You still need enterprise incident response and lifecycle guidance
 
 ---
 
@@ -111,7 +110,7 @@ Choose Self-hosted plus Assurance when:
 
 - No.
 - Dedicated Cloud is fully managed by Weaviate on dedicated infrastructure.
-- Self-hosted is operated by the customer and can be paired with Assurance for enterprise support.
+- Self-hosted is operated by the customer.
 
 ### Does deployment choice affect pricing and support terms?
 
@@ -148,14 +147,12 @@ Internal source files:
 - src/components/Service/Dedicated/Header/index.jsx
 - src/components/Service/Dedicated/Plan/index.jsx
 - src/components/Enterprise/Deployment.jsx
-- src/pages/product/assurance.jsx
 
 External references:
 
 - https://weaviate.io/deployment
 - https://weaviate.io/deployment/shared
 - https://weaviate.io/deployment/dedicated
-- https://weaviate.io/product/assurance
 - https://weaviate.io/pricing
 
 ---
@@ -166,4 +163,4 @@ Lead deployment answers with operational ownership and isolation needs:
 
 - Shared Cloud for managed speed
 - Dedicated Cloud for managed single-tenant enterprise workloads
-- Self-hosted plus Assurance for customer-managed infrastructure with enterprise backing
+- Self-hosted for customer-managed infrastructure and operational control
