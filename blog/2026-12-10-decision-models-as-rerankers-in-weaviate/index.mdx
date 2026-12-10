@@ -1,0 +1,458 @@
+---
+title: "Decision models as rerankers in Weaviate"
+slug: decision-models-as-rerankers-in-weaviate
+description: "Weaviate's first decision model integration is live! Build a Pokédex in Weaviate that searches text, then reranks Pokémon with a Jev or OpenAI decision model."
+date: 2026-12-10
+authors: [jose]
+tags: ["agents", "engineering"]
+image: ./img/hero.png
+---
+
+If you follow AI news, you have probably heard of Jev. The day it was released, it became a phenomenon in the AI ecosystem. However, when I first read about it, I wondered: what is this? "Jev" sounds like a Pokémon.
+
+[![Retro pixel-art battle screen showing a trainer facing a green lizard creature named JEV with a circled number 1 on its forehead](./img/jev-pokemon-illustration.jpg)](./img/jev-pokemon-illustration.jpg)
+
+I am probably biased, as I’ve always been a huge Pokémon fan, but this is how I imagined it. Of course, Jev isn’t a Pokémon (even though it would make a cool one); it’s the name of the first decision model released by TypeSafe AI. This release was followed by a wave of similar decision models being released by other companies like OpenAI, LiquidAI, Perplexity, Google and Microsoft. The Pokémon motto got a new version: “Gotta **build** ’em all”.
+
+But why is Jev so important? And why does every company want its own Jev? I'll answer that in a minute. But first, let me show you the trick that got me hooked.
+
+Imagine a Pokédex. You search for "water" and you get 20 Pokémon back. Nothing special, any search can do that. Now ask for something else: which of them are blue? The Pokédex almost never tells you the color of a Pokémon. To find out, you have to look at the picture.
+
+Enter Jev. Weaviate runs the initial search, Jev looks at the artwork of every result, and the blue ones go to the top, with very little additional latency added to the search:
+
+[![Four-column comparison of a Pokédex search for water reranked on the condition The Pokémon is blue: hybrid search, Voyage rerank-3, and text-only Jev each return 7 of 10 blue Pokémon, while image-based Jev returns all 10](./img/pokedex-rerank-comparison.png)](./img/pokedex-rerank-comparison.png)
+
+Look at the four columns. With hybrid search, a classic text reranker (Voyage) or even Jev reading only the text, only 7 of the top 10 results are blue, because the Pokédex entries rarely mention color. When Jev looks at the artwork instead (rightmost column), all 10 blue Pokémon rise to the top, with a sharp drop from 0.80 for the last blue match to 0.28 for Dewgong (white).
+
+We will build this Pokédex together at the end of the post, and you will be able to run it yourself. But first, let me introduce Jev properly.
+
+## Jev & decision models: a brief background
+
+Jev was the first System One model (now you understand why Jev has a number one on its forehead, right?). The idea of System 1 comes from the concept Daniel Kahneman popularized in his book *Thinking, Fast and Slow*. He describes two modes of thinking, System 1 and System 2. System 1 thinking is fast, pattern-based and intuitive. For example, it triggers when you are driving on an empty highway, or when adding 2 + 2. System 2 is slower and more deliberate. You use it when you follow a recipe or park your car. Following that analogy, TypeSafe AI released a new type of AI model that answers one fixed question about one input. TypeSafe AI calls it a "System One model" (widely known in the ecosystem as a decision model). It returns a probability, a choice or a position on a scale. And it does it fast and at a low price.
+
+Following the concepts from *Thinking, Fast and Slow*, a generative model like ChatGPT would be a System 2 model. Slower and more deliberate.
+
+Decision models are not charged for their outputs as generative models are. They are only charged for their input tokens and generate no text, and they tend to be smaller than generative models.
+
+That's what makes them so cheap and fast. But they are still extremely useful. Much of production AI work is classification, filtering, routing or scoring, where teams have had to use slow, expensive generative LLMs just to get a yes, a label or a number. Decision models are purpose-built for that job. That is why so many AI companies rushed to build their own.
+
+### Decision model outputs
+
+Most decision models support three primitives: predicate (or noul), choice and score. Our Weaviate integration uses the predicate today; choice and score round out what these models can do.
+
+#### Predicate
+
+A predicate (Jev calls it noul) is a yes/no question. You give the model some text and a statement, and it tells you how likely it is that the statement is true. Take the following support ticket: *"I have spent four hours on hold this week. Your company clearly does not care about paying customers."* Now the statement: *"The customer is about to churn."* The model answers 0.94. No explanation, no paragraph of text, just a probability between 0 and 1.
+
+[![Predicate example: a frustrated support ticket paired with the statement The customer is about to churn returns a probability of 0.94](./img/slide-05-predicate.png)](./img/slide-05-predicate.png)
+
+#### Choice
+
+A choice is a multiple-choice question. You give the model the options and it picks one. For the ticket *“Charged 45 dollars twice this month. I expect the money back, thanks.”* and the question *“Which team should handle the ticket?”*, the answer is **billing**. You also get a probability for every option, so you can see that accounts and support were far behind, and a confidence value for the pick.
+
+[![Choice example: a double-charge support ticket paired with the question Which team should handle this ticket? selects billing at 0.86 probability with 0.91 confidence](./img/slide-06-choice.png)](./img/slide-06-choice.png)
+
+#### Score
+
+A score places the input on a scale that you define. Imagine the levels “no sign”, “some risk”, “high risk” and “already leaving”, and the question “How likely is this customer to stop using the product?” For a customer who writes “We only log in once a month now. Is there a cheaper plan, or should we close the account?”, the model answers 2.4 out of 3. That falls between “high risk” and “already leaving”. As with a choice, you get a probability for each level.
+
+[![Score example: a low-usage support ticket scored on a 0 to 3 churn scale returns 2.4 of 3, between high risk and already leaving](./img/slide-07-score.png)](./img/slide-07-score.png)
+
+All three have something in common: the answer is structured and numeric, not free-form text. You can sort by it, filter by it or use it to route a ticket, and you never have to parse what the model wrote. And the input is not limited to text. Most of the released decision models can answer the same kinds of questions about an image, whether picking a label like below or evaluating a yes/no predicate:
+
+[![Image input example: a photo of a crushed cardboard box classified across intact, used, damaged, and destroyed returns damaged at 0.79 probability](./img/slide-08-images.png)](./img/slide-08-images.png)
+
+Look again at what a predicate gives you: **one number per document**. For the statement “The customer is about to churn”, the model returns 0.94 for one ticket or 0.12 for another one.
+
+## Jev in Weaviate
+
+Jev is a fantastic model. It produces outputs in a predictable, structured format, is very fast, and is extremely cost-efficient. So we sat down to decide where it fit in Weaviate's suite of model integrations.
+
+It then hit us. The answer was almost embarrassing: we already had the perfect place. A predicate inherently produces an ordered set of results - which is what a reranker does. The only thing that changes is the question. A classic reranker asks, “How relevant is this document to the query?” A decision model asks, “Is this statement true for this document?”
+
+And that small change opens a lot of doors. A search finds what is close to your query. A decision model tells you the likelihood that something is *true*, which in turn can inform the ranking. *“Tickets about refunds”* is a search. *“The customer is about to churn”* is not something you can search for, because the ticket never says it. But you can search for the refund tickets first, and then ask the model about each one of them. In other words, we can now cleverly and efficiently decouple the search (Weaviate) from our judgment (decision model).
+
+It also keeps the bill under control. The model only judges the results the search returns. If you ask for 20 results, it reads 20 documents. Not your whole collection.
+
+### So how good is it at reranking?
+
+Fair question, and I didn’t want to answer it on a hunch. Instead, we ran a benchmark: Jev and OpenAI’s Decisions API (gpt-6-luna) against two of the best classic rerankers out there (Voyage rerank-3 and Cohere Rerank 5 Pro), all of them through Weaviate.
+
+There will be a separate blog post with all the details, so here is just a small appetizer. This is **NevIR**, a dataset built to be *nasty*: every question comes in two versions, one of which has a negation, and each version has a different right document. To score a point, the reranker has to get both right.
+
+[![Bar chart of NevIR pairwise accuracy across 1,383 negation question pairs: vector search 18%, Cohere Rerank 5 Pro 62%, OpenAI gpt-6-luna 65%, Voyage rerank-3 71%, and TypeSafe AI Jev 80%](./img/benchmark-nevir.png)](./img/benchmark-nevir.png)
+
+Vector search alone gets it right 18% of the time, which is not a surprise: for an embedding, “has” and “doesn’t have” look almost the same. The classic rerankers do much better, reaching 62% (Cohere) and 71% (Voyage). Between the two, results split: OpenAI’s gpt-6-luna lands at 65% (behind Voyage), while Jev gets all the way to 80%!
+
+A decision model judges a statement, and the questions in these datasets are search queries, not statements. So in the benchmark, we didn’t send the query as is. We wrapped it in a statement that asks for relevance, which is exactly what a classic reranker measures:
+
+```text
+The document answers or directly addresses this query: {query}
+```
+
+The classic rerankers received the plain query. The wrapper lives in the benchmark, not in Weaviate: Weaviate doesn’t add any relevance wording to what you write in the rerank query. We tried four wordings on a separate set of validation questions and this one was the best on average for both models. We also tested sending the bare query. For Jev it did slightly better on the negation questions, but clearly worse on plain relevance. The takeaway for you: if all you want is “sort these by relevance”, wrap your query like we did. If you have a real condition, like “The customer is about to churn”, just write the condition.
+
+To be fair to everybody: this is not the whole story. On plain “find me the most relevant document” datasets, Voyage rerank-3 was still ahead of Jev (0.559 against 0.523 nDCG@10 on FIQA), and on NevIR OpenAI’s model trailed Voyage as well. So I wouldn’t say a decision model is automatically a better reranker. It is a reranker that answers a different kind of question, and when you pair a strong one like Jev with a condition, a negation or an instruction, that’s where it shines. On speed and price, both models played in the same league as the classic rerankers in our runs (we will share the full latency and cost numbers in the upcoming benchmark post).
+
+### Decision models in Weaviate
+
+As of Weaviate 1.41, you can use two decision models for [reranking search results](https://docs.weaviate.io/weaviate/search/rerank):
+
+- `reranker-typesafeai` uses Jev.
+- `reranker-openai` uses OpenAI’s Decisions API.
+
+If you have ever used a reranker in Weaviate, there is nothing new to learn. You set the reranker in the collection and pass a `Rerank` in the query. The only difference is what you write in it: the rerank query is the statement you want the module to judge, and the `rerank_score` you get back is the probability that the statement is true.
+
+```python
+tickets = client.collections.create(
+    "Tickets",
+    reranker_config=Configure.Reranker.typesafeai(),  # or Configure.Reranker.openai()
+)
+
+result = tickets.query.hybrid(
+    "refund not received",
+    limit=10,
+    rerank=Rerank(prop="text", query="The customer is about to churn"),
+)
+```
+
+And here comes my favorite part: `prop` can also be an image. Both models can look at a picture, so you can ask a question about a `blob` property. You don’t need to embed your images or re-index your collection to do this. Even if you already use multimodal embeddings, they struggle with specific visual conditions or negations, while a decision model can judge any new yes/no statement directly on the retrieved images at query time.
+
+Which brings us back to where we started.
+
+## Gotta rerank ’em all
+
+:::info Just want to try it out?
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/weaviate/recipes/blob/main/weaviate-features/reranking/decision-models/pokedex-decision-reranker.ipynb)
+:::
+
+Let’s build a small Pokédex and ask it questions about how the Pokémon *look*. You will need two things:
+
+- A Weaviate instance. The easiest is one of our [Free Tier instances](https://weaviate.io/pricing), which comes with our Weaviate Embeddings service, so you don’t need a separate key from an embedding provider.
+- An API key from one of the two decision model providers: [TypeSafe AI](https://typesafe.ai/) or [OpenAI](https://platform.openai.com/login/). Pick your favorite; the demo is the same for both.
+
+### 1. Create your cluster and grab the credentials
+
+Log in to the Weaviate Cloud console and create a Free Tier cluster. When it is ready, open the cluster details and copy two things: the REST endpoint (this is your cluster URL) and an API key. If it is your first time accessing your instance, create an admin key.
+
+Now export them in your terminal, together with the key for the provider you picked:
+
+```bash
+export WEAVIATE_URL="https://your-cluster.weaviate.cloud"
+export WEAVIATE_API_KEY="your-weaviate-api-key"
+
+# Only the one you are going to use
+export TYPESAFEAI_APIKEY="your-typesafe-ai-key"
+export OPENAI_APIKEY="your-openai-key"
+```
+
+### 2. Install the Python client
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -U "weaviate-client>=4.25.0"
+```
+
+### 3. Get the data
+
+We don’t host the dataset, so this script downloads it from [PokéAPI](https://pokeapi.co/): the Pokédex entry and the artwork of the first 151 Pokémon (yes, the good ones). The entries end up in `pokemon/pokemon.json` and the artwork in `pokemon/images/`. Save it as `1_fetch.py` and run it. Downloading all 151 entries and images takes a minute or two.
+
+```python
+import json
+import urllib.request
+from pathlib import Path
+
+API = "https://pokeapi.co/api/v2"
+ARTWORK = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/{dex}.png"
+OUT = Path("pokemon")
+
+
+def get(url: str) -> bytes:
+    request = urllib.request.Request(url, headers={"User-Agent": "weaviate-blog-demo"})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return response.read()
+
+
+(OUT / "images").mkdir(parents=True, exist_ok=True)
+records = []
+for dex in range(1, 152):
+    species = json.loads(get(f"{API}/pokemon-species/{dex}/"))
+    entry = next(e["flavor_text"] for e in species["flavor_text_entries"] if e["language"]["name"] == "en")
+    records.append({"dex": dex, "name": species["name"].capitalize(), "entry": " ".join(entry.split())})
+    (OUT / "images" / f"{dex}.png").write_bytes(get(ARTWORK.format(dex=dex)))
+    print(dex, records[-1]["name"])
+
+(OUT / "pokemon.json").write_text(json.dumps(records, indent=2, ensure_ascii=False))
+```
+
+### 4. Connect to your cluster
+
+Save this one as `pokedex.py`. It is the only file where you choose the provider: set `PROVIDER` to the one you have a key for. It also connects to your cluster. Your provider key travels in a header with every request, and Weaviate uses it to call the decision model. It is not stored in your cluster.
+
+```python
+import os
+
+import weaviate
+from weaviate.classes.config import Configure, Reconfigure
+from weaviate.classes.init import Auth
+
+# Pick your decision model: "typesafeai" (Jev) or "openai".
+PROVIDER = "typesafeai"
+
+PROVIDERS = {
+    "typesafeai": (
+        "X-Typesafeai-Api-Key",
+        "TYPESAFEAI_APIKEY",
+        Configure.Reranker.typesafeai,
+        Reconfigure.Reranker.typesafeai,
+    ),
+    "openai": (
+        "X-Openai-Api-Key",
+        "OPENAI_APIKEY",
+        Configure.Reranker.openai,
+        Reconfigure.Reranker.openai,
+    ),
+}
+HEADER, KEY_VARIABLE, RERANKER, RECONFIGURE = PROVIDERS[PROVIDER]
+
+
+def connect() -> weaviate.WeaviateClient:
+    return weaviate.connect_to_weaviate_cloud(
+        cluster_url=os.environ["WEAVIATE_URL"],
+        auth_credentials=Auth.api_key(os.environ["WEAVIATE_API_KEY"]),
+        # Weaviate passes your provider key to the decision model on each query.
+        headers={HEADER: os.environ[KEY_VARIABLE]},
+    )
+```
+
+### 5. Create the collection and import the Pokémon
+
+Nothing fancy here. The Pokédex entry is a text property, and Weaviate Embeddings turns it into a vector. The artwork goes in a `blob` property. And the reranker of the collection is the decision model you picked in `pokedex.py`. Save it as `2_load.py` and run it.
+
+```python
+import base64
+import json
+from pathlib import Path
+
+from weaviate.classes.config import Configure, DataType, Property
+
+from pokedex import RERANKER, connect
+
+records = json.loads(Path("pokemon/pokemon.json").read_text())
+
+with connect() as client:
+    # client.collections.delete("Pokemon")  # You may delete the collection if you prefer to restart. This deletes your objects too.
+    pokemon = client.collections.create(
+        "Pokemon",
+        properties=[
+            Property(name="name", data_type=DataType.TEXT),
+            Property(name="entry", data_type=DataType.TEXT),
+            Property(name="dex", data_type=DataType.INT),
+            Property(name="image", data_type=DataType.BLOB),
+        ],
+        # Weaviate Embeddings turns the Pokédex entry into a vector. No extra key needed.
+        vector_config=Configure.Vectors.text2vec_weaviate(
+            source_properties=["entry"],
+            vectorize_collection_name=False,
+        ),
+        # The decision model is the reranker of the collection.
+        reranker_config=RERANKER(),
+    )
+
+    with pokemon.batch.stream() as batch:
+        for r in records:
+            image = Path(f"pokemon/images/{r['dex']}.png").read_bytes()
+            batch.add_object({**r, "image": base64.b64encode(image).decode()})
+
+    if pokemon.batch.failed_objects:
+        print(f"{len(pokemon.batch.failed_objects)} objects failed:", pokemon.batch.failed_objects[0].message)
+    print(f"imported {len(pokemon)} Pokémon")
+```
+
+### 6. Ask about the pictures
+
+Now the fun part, and this script is the same for both providers. Each query does two things. First, a hybrid search over the Pokédex text. Then, the decision model looks at the artwork of every result and tells us how likely it is that our statement is true.
+
+The trick is that the Pokédex text almost never says how a Pokémon looks. Only 3 of the 151 entries mention a color. So “the Pokémon is blue” is a question that only the picture can answer.
+
+Save this script as `3_query.py` and execute it.
+
+```python
+from weaviate.classes.query import Rerank
+
+from pokedex import connect
+
+# Show the top five matches even though the model reranks up to 20.
+DISPLAY_POKEMONS = 5
+
+# (what the search looks for in the Pokédex entry, what the model checks in the picture)
+QUERIES = [
+    ("water", "The Pokémon is blue"),
+    ("has a tail", "The Pokémon stands on two legs"),
+    ("poison", "The Pokémon has wings"),
+    ("strong and tough", "The Pokémon has a horn on its head"),
+    ("strange", "The Pokémon has a single eye"),
+    ("lives under water", "The Pokémon has a shell"),
+]
+
+with connect() as client:
+    pokemon = client.collections.use("Pokemon")
+    for search, condition in QUERIES:
+        result = pokemon.query.hybrid(
+            query=search,
+            limit=20,
+            rerank=Rerank(prop="image", query=condition),
+            return_properties=["name"],
+        )
+        print(f'\nsearch: "{search}"  ->  condition: "{condition}"')
+        for o in result.objects[:DISPLAY_POKEMONS]:
+            print(f"  {o.metadata.rerank_score:.2f}  {o.properties['name']}")
+```
+
+To see more matches for each query, increase `DISPLAY_POKEMONS` up to the query limit of 20. This changes what the script prints, not what the model reranks.
+
+<details>
+<summary>Example output with Jev</summary>
+
+```text
+search: "water"  ->  condition: "The Pokémon is blue"
+  0.97  Poliwhirl
+  0.97  Lapras
+  0.97  Horsea
+  0.96  Vaporeon
+  0.95  Gloom
+
+search: "has a tail"  ->  condition: "The Pokémon stands on two legs"
+  0.96  Machoke
+  0.94  Poliwhirl
+  0.86  Charmeleon
+  0.69  Nidoking
+  0.67  Charmander
+
+search: "poison"  ->  condition: "The Pokémon has wings"
+  0.99  Venomoth
+  0.99  Charizard
+  0.98  Aerodactyl
+  0.94  Farfetchd
+  0.85  Dragonair
+
+search: "strong and tough"  ->  condition: "The Pokémon has a horn on its head"
+  0.95  Rhyhorn
+  0.93  Nidorino
+  0.75  Nidoking
+  0.73  Omastar
+  0.69  Shellder
+
+search: "strange"  ->  condition: "The Pokémon has a single eye"
+  0.97  Porygon
+  0.89  Dragonair
+  0.82  Nidorino
+  0.67  Pidgey
+  0.66  Staryu
+
+search: "lives under water"  ->  condition: "The Pokémon has a shell"
+  0.99  Blastoise
+  0.99  Kabuto
+  0.98  Wartortle
+  0.97  Lapras
+  0.81  Sandshrew
+```
+
+</details>
+
+Nobody told the model that Lapras is blue or that Blastoise carries a shell. It looked at the pictures. Your numbers will be slightly different from mine, by the way: the scores move a little between runs, usually by a few hundredths. A 0.97 today can be a 0.95 tomorrow, but the order of the results barely changes.
+
+Do you have keys for both providers and want to compare them? Save the following code in `4_update.py` and change `PROVIDER` in `pokedex.py` to switch the reranker of the collection. No need to import anything again; just execute `4_update.py`.
+
+```python
+from pokedex import RECONFIGURE, connect
+
+with connect() as client:
+    pokemon = client.collections.use("Pokemon")
+    pokemon.config.update(reranker_config=RECONFIGURE())
+```
+
+Run `3_query.py` again to compare the rankings.
+
+<details>
+<summary>Example output with OpenAI</summary>
+
+```text
+search: "water"  ->  condition: "The Pokémon is blue"
+  1.00  Poliwhirl
+  1.00  Lapras
+  1.00  Blastoise
+  1.00  Horsea
+  1.00  Wartortle
+
+search: "has a tail"  ->  condition: "The Pokémon stands on two legs"
+  1.00  Raichu
+  1.00  Charmander
+  1.00  Charmeleon
+  1.00  Machoke
+  1.00  Poliwhirl
+
+search: "poison"  ->  condition: "The Pokémon has wings"
+  1.00  Nidorino
+  1.00  Venomoth
+  1.00  Aerodactyl
+  1.00  Charizard
+  1.00  Dragonair
+
+search: "strong and tough"  ->  condition: "The Pokémon has a horn on its head"
+  1.00  Rhyhorn
+  1.00  Seel
+  1.00  Nidoking
+  1.00  Nidorino
+  1.00  Omastar
+
+search: "strange"  ->  condition: "The Pokémon has a single eye"
+  1.00  Staryu
+  0.97  Porygon
+  0.00  Bulbasaur
+  0.00  Gyarados
+  0.00  Aerodactyl
+
+search: "lives under water"  ->  condition: "The Pokémon has a shell"
+  1.00  Wartortle
+  1.00  Lapras
+  1.00  Blastoise
+  0.99  Kabuto
+  0.95  Rhydon
+```
+
+</details>
+
+## Jev was caught! Now what?
+
+A Pokédex is a toy, but the pattern is the one you would use with real data: search first, then ask a question about each result.
+
+And you need very little to try it on your own data. If you already have a collection in Weaviate, you don’t have to import anything again. Switch the reranker of the collection, like in the last snippet, and write a statement where you used to write a query.
+
+Some ideas to get you started:
+
+| Your data | You search for | You ask the decision model |
+| --- | --- | --- |
+| Support tickets | "refund not received" | "The customer is about to churn" |
+| A product catalog with photos | "running shoes" | "The product is shown on a white background" |
+| Contracts | "software license" | "The contract renews automatically" |
+| Recipes | "chocolate dessert" | "The recipe does not contain nuts" |
+
+Remember the chart: negations are where vector search gets lost. A search for "dessert without nuts" will happily return the walnut brownie.
+
+And three things I learned while playing with it:
+
+- **Write statements, not keywords.** “The Pokémon is blue” works better than “blue pokemon”. The model judges whether something is true, so give it something that can be true or false.
+- **The score is a probability, so you can do more than sort.** For example, in your code you can keep only the results above 0.8 and drop the rest.
+- **Keep the limit small.** The model reads every result the search returns, and you pay for every one of them.
+
+This is only the first step. Today Weaviate reranks using the predicate. The other two primitives, choice and score, are not there yet. If you have a use case for them, tell us in the [forum](https://forum.weaviate.io/).
+
+:::info Try it out on Google Colab
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/weaviate/recipes/blob/main/weaviate-features/reranking/decision-models/pokedex-decision-reranker.ipynb)
+:::
+
+---
+
+*Pokémon and Pokémon character names are trademarks of Nintendo, Creatures Inc., and GAME FREAK inc.; this post is not affiliated with or endorsed by them or The Pokémon Company. Weaviate does not host or distribute any Pokémon data or artwork; the demo downloads it directly to your machine from [PokéAPI](https://pokeapi.co/), subject to their terms.*
