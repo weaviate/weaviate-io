@@ -113,7 +113,7 @@ export default function WhatYouCanDo() {
         <div className={styles.priceBox}>
           <div className={`${styles.title} ${styles.supportTitle}`}>
             <div className={styles.titleBox}>
-              <h3>Get the full pricing list for Enterprise Cloud</h3>
+              <h3>Get the full pricing list for Dedicated Cloud</h3>
             </div>
             <p>
               Questions about pricing? Download the full Pricing list or{' '}

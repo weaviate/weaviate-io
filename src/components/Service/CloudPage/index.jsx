@@ -53,7 +53,7 @@ const pages = {
         icon: "dedicated-step4.svg",
         description: "A team behind you, from onboarding to production.",
         points: [
-          "Dedicated Success Manager to guide your team and optimize your project's success",
+          "Technical Account Team available as an add-on to guide your team and optimize your project's success",
           "Professional support 24/7 by email and phone",
           "Onboarding and education: training courses and resources for teams at any skill level",
         ],
@@ -71,7 +71,7 @@ const pages = {
         icon: "shared-step1.svg",
         description: "Close to your users, with AI services built in.",
         points: [
-          "Available across five cloud regions",
+          "Available across seven cloud regions",
           "Built-in access to cloud-native AI services, including the Embedding Service and Query Agent",
           "Available on cloud marketplaces",
         ],

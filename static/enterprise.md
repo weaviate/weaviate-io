@@ -104,7 +104,7 @@ Choose self-hosted when:
 
 Current enterprise-oriented pricing signals:
 
-- Weaviate Database Premium: starts at $400/month (enterprise sales motion)
+- Weaviate Database Premium: contact sales for pricing (prepaid commitment, enterprise sales motion)
 
 Commercial notes:
 

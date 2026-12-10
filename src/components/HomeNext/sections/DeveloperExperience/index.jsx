@@ -238,7 +238,7 @@ function DeploymentPanel() {
     "Automatic scalability based on vector memory",
     "Simple one-click database management",
     "Consumption-based pricing (vector dimensions, storage, backups)",
-    "Available across five cloud regions",
+    "Available across seven cloud regions",
     "99.5% - 99.9% uptime SLA",
   ];
 
@@ -246,8 +246,8 @@ function DeploymentPanel() {
     "Dedicated instance with isolated infrastructure",
     "Enhanced security and compliance (SOC II, HIPAA)",
     "Predictable performance with dedicated resources",
-    "99.9% - 99.95% uptime SLA",
-    "Dedicated Success Manager included",
+    "99.95% uptime SLA",
+    "Technical Account Team available as an add-on",
     "24/7 professional support",
   ];
 

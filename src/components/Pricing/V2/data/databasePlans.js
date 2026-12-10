@@ -83,7 +83,7 @@ const databasePlans = [
       'Trusted reliability — up to 99.95% uptime.',
       'Global coverage on AWS, GCP & Azure.',
       'Query Agent free tier + usage-based; Embeddings usage-based.',
-      'Enterprise support — as fast as 1-hour Sev 1 + dedicated Technical Account Team',
+      'Enterprise support — as fast as 1-hour Sev 1 + Technical Account Team as an add-on',
     ],
   },
 ];

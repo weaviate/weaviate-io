@@ -10,7 +10,7 @@ const cards = [
     points: [
       "Isolated, dedicated instance for security and consistency",
       "Up to 99.95% uptime on AWS, GCP & Azure",
-      "Dedicated Success Manager and 24/7 monitoring",
+      "24/7 monitoring, with a Technical Account Team as an add-on",
     ],
     link: "/deployment/dedicated",
     cta: "Explore Dedicated Cloud",
@@ -24,7 +24,7 @@ const cards = [
     points: [
       "Zero infrastructure to operate",
       "Scales from prototype to production",
-      "Available on Flex, Plus, and Premium plans",
+      "Available on Flex and Premium plans",
     ],
     link: "/deployment/shared",
     cta: "Explore Shared Cloud",
