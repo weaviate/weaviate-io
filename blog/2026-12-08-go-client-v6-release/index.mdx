@@ -5,7 +5,7 @@ authors: [dyma, tommy, ivan]
 date: 2026-12-08
 tags: ['release', 'go']
 image: ./img/hero.jpg
-description: 'The Weaviate Go client v6 is GA. It brings a collections-first API over gRPC, with context-aware calls, generics, typed errors and streaming imports.'
+description: 'The Weaviate Go client v6 is GA. It brings a collections-first API over gRPC, with context-aware calls, generics and streaming imports.'
 ---
 
 ![Weaviate Go Client v6](./img/hero.jpg)
@@ -34,7 +34,7 @@ v6 takes a different route:
 
 - **gRPC for data and queries.** Searches, inserts and batch imports go over gRPC. v6 does not use GraphQL at all, which matters now that the GraphQL API is on its way out. See [Deprecating the GraphQL API](/blog/graphql-api-deprecation) for the timeline.
 - **The same model as the other Weaviate clients.** v6 follows the collection-centric design of the Python, TypeScript, Java and C# clients. If you know one of them, the Go API will look familiar.
-- **No dependency on Weaviate core.** v5 pulled in the Weaviate server module itself. v6 does not. In our quickstart program, the v6 binary links 13 dependency modules where the v5 version linked 49.
+- **No dependency on Weaviate core.** v5 pulled in the Weaviate server module itself. v6 does not, so it is much leaner and has far fewer dependencies.
 
 ![The v5 request path goes from a builder chain through GraphQL over HTTP to an untyped map. The v6 path goes from a collection handle through gRPC to Go result structs.](./img/v5-vs-v6-request-path.png)
 
@@ -154,41 +154,40 @@ if err != nil {
 fmt.Println("objects:", *stats.TotalCount)
 ```
 
-Client-wide features live in their own groups on the client: `Backup`, `Alias`, `Roles`, `Users`, `Cluster` and more.
+[Client-wide features](https://docs.weaviate.io/weaviate/client-libraries/go) live in their own groups on the client: `Backup`, `Alias`, `Roles`, `Users`, `Cluster` and more.
 
 #### 2. Connection helpers
 
 Three constructors cover the common setups. `NewLocal` connects to `localhost` on ports 8080 and 50051. `NewWeaviateCloud` takes your Weaviate Cloud hostname and API key. `NewClient` lets you set every option yourself. Provider API keys, such as your OpenAI key, go in as headers.
 
 ```go
-func ConnectLocal(ctx context.Context) (*weaviate.Client, error) {
-	return weaviate.NewLocal(ctx)
-}
-
-func ConnectCloud(ctx context.Context) (*weaviate.Client, error) {
-	return weaviate.NewWeaviateCloud(ctx,
-		os.Getenv("WEAVIATE_HOST"), // e.g. "abc123.c0.europe-west3.gcp.weaviate.cloud"
-		os.Getenv("WEAVIATE_API_KEY"),
-		weaviate.WithHeader(http.Header{
-			"X-OpenAI-Api-Key": {os.Getenv("OPENAI_API_KEY")},
-		}),
-	)
-}
-
-func ConnectCustom(ctx context.Context, httpPort, grpcPort, apiKey string) (*weaviate.Client, error) {
-	return weaviate.NewClient(ctx,
-		weaviate.WithScheme("http"),
-		weaviate.WithHTTPHost("localhost"),
-		weaviate.WithHTTPPort(httpPort),
-		weaviate.WithGRPCHost("localhost"),
-		weaviate.WithGRPCPort(grpcPort),
-		weaviate.WithAPIKey(apiKey),
-		weaviate.WithTimeout(2*time.Minute),
-	)
-}
+// Local Weaviate
+client, err := weaviate.NewLocal(ctx)
 ```
 
-For `NewWeaviateCloud`, pass the REST Endpoint value from the Weaviate Cloud console, without `https://`. The constructors check the REST connection right away, so a wrong REST address, a bad API key or a stopped server fails at startup and not on your first query. The client implements `io.Closer`, so `defer client.Close()` cleans it up.
+```go
+// Weaviate Cloud
+client, err := weaviate.NewWeaviateCloud(ctx,
+	os.Getenv("WEAVIATE_HOST"), // REST Endpoint without https://, e.g. "abc123.c0.europe-west3.gcp.weaviate.cloud"
+	os.Getenv("WEAVIATE_API_KEY"),
+	weaviate.WithHeader(http.Header{
+		"X-OpenAI-Api-Key": {os.Getenv("OPENAI_API_KEY")},
+	}),
+)
+```
+
+```go
+// Custom connection
+client, err := weaviate.NewClient(ctx,
+	weaviate.WithScheme("http"),
+	weaviate.WithHTTPHost("localhost"),
+	weaviate.WithHTTPPort(httpPort),
+	weaviate.WithGRPCHost("localhost"),
+	weaviate.WithGRPCPort(grpcPort),
+	weaviate.WithAPIKey(apiKey),
+	weaviate.WithTimeout(2*time.Minute),
+)
+```
 
 #### 3. Idiomatic Go
 
@@ -196,8 +195,7 @@ v6 is written to feel like the Go libraries you already use:
 
 - **`context.Context` first.** Every network call takes a context, so deadlines and cancellation work the way you expect. The client also applies default timeouts per request kind (30 seconds for reads and 90 seconds for writes).
 - **Functional options** configure the client, as in `weaviate.WithAPIKey(...)` above. Requests are plain structs such as `query.NearText{...}`, where a zero value means the server default.
-- **Generics** map results into your own types. `query.Decode` fills a slice of `query.Object[T]` with your struct as the properties, and `data.MustEncode` goes the other way.
-- **Typed errors.** REST errors come back as `*weaviate.HTTPError` with the status code and body, so `errors.As` works. Inserts report per-object failures in a `data.InsertError`.
+- **Generics** allow you to use custom Go types to work with collection properties. `query.Decode` fills a slice of `query.Object[T]` with your struct as the properties, and `data.MustEncode` goes the other way.
 
 ```go
 type Article struct {
@@ -229,25 +227,11 @@ func TypedResults(ctx context.Context, articles *collections.Handle) error {
 	}
 	return nil
 }
-
-func HTTPErrors(ctx context.Context, client *weaviate.Client) error {
-	_, err := client.Collections.GetConfig(ctx, "DoesNotExist")
-
-	var httpErr *weaviate.HTTPError
-	if errors.As(err, &httpErr) && httpErr.Code == http.StatusNotFound {
-		fmt.Println("no such collection")
-		return nil
-	}
-	if err == nil {
-		return errors.New("expected a 404")
-	}
-	return err
-}
 ```
 
 #### 4. Collection configuration
 
-A collection is a `collections.Collection` struct. Each named vector gets its own vectorizer, vector index and optional quantizer. The index types are HNSW, flat, dynamic and HFresh, and the quantizers are RQ, BQ, PQ and SQ. When you set a quantizer, set the index too, as in this example.
+Each named vector in a collection gets its own vectorizer, vector index and optional quantizer.
 
 ```go
 embed := func(props ...string) ollama.Text2Vec {
@@ -412,7 +396,7 @@ func StreamImport(ctx context.Context, articles *collections.Handle, rows []Arti
 	for i := range rows {
 		t, err := b.Object(ctx, &data.Object{Properties: data.MustEncode(&rows[i])})
 		if err != nil {
-			return err
+			return errors.Join(err, b.Close())
 		}
 		tasks = append(tasks, t)
 	}
@@ -460,43 +444,6 @@ fmt.Println("alice sees", len(res.Objects), "objects")
 
 return notes.Tenants.Deactivate(ctx, "bob") // Activate, Deactivate and Offload take tenant names
 ```
-
-#### 10. Backups, aliases and access control
-
-[Backups](https://docs.weaviate.io/deploy/configuration/backups) and collection aliases have their own groups on the client. `backup.AwaitCompletion` polls until the backup finishes. An alias is a stable name that points to a collection, so you can build a new version of a collection and switch your application over with one `Update` call.
-
-```go
-func Backup(ctx context.Context, client *weaviate.Client, collection string) error {
-	bak, err := client.Backup.Create(ctx, backup.CreateOptions{
-		Backend:            "filesystem",
-		ID:                 fmt.Sprintf("nightly-%d", time.Now().Unix()),
-		IncludeCollections: []string{collection},
-	})
-	if err != nil {
-		return err
-	}
-	bak, err = backup.AwaitCompletion(ctx, bak, backup.WithPollingInterval(500*time.Millisecond))
-	if err != nil {
-		return err
-	}
-	fmt.Println("backup", bak.ID, bak.Status)
-	return nil
-}
-
-func Alias(ctx context.Context, client *weaviate.Client, v1, v2 string) error {
-	if err := client.Alias.Create(ctx, collections.Alias{Alias: "ArticlesLive", Collection: v1}); err != nil {
-		return err
-	}
-	if err := client.Alias.Update(ctx, collections.Alias{Alias: "ArticlesLive", Collection: v2}); err != nil {
-		return err
-	}
-	n, err := client.Collections.Use("ArticlesLive").Count(ctx)
-	fmt.Println("ArticlesLive now has", n, "objects")
-	return err
-}
-```
-
-The client also covers access control. `client.Roles` creates roles with collection and data permissions, and `client.Users.DB` creates database users and assigns roles to them.
 
 ## Migrating from Go client v5 to v6
 
@@ -579,7 +526,7 @@ We built v6 for Go developers, and we want to hear how it works for you. Tell us
 
 ## Conclusion
 
-The Weaviate Go client v6 gives Go developers a collections-first API over gRPC, with contexts, functional options, generics and typed errors where you expect them. It covers search, RAG, streaming imports, multi-tenancy and day-to-day operations, and it follows the same model as the other Weaviate clients.
+The Weaviate Go client v6 gives Go developers a collections-first API over gRPC, with contexts, functional options and generics where you expect them. It covers search, RAG, streaming imports, multi-tenancy and day-to-day operations, and it follows the same model as the other Weaviate clients.
 
 Install it with `go get`, run the quickstart, and let us know what you think.
 
