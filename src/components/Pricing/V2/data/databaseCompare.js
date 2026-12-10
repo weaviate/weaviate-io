@@ -400,7 +400,7 @@ const databaseCompare = {
         {
           label: 'Backup',
           values: {
-            free: 'Free',
+            free: 'No backups',
             flex: 'from $0.03036/ GiB',
             plus: 'from $0.0042 / GiB',
             premiumShared: 'from $0.021 / GiB',

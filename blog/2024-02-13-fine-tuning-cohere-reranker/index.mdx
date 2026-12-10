@@ -58,8 +58,12 @@ You can clone the repository [here](https://github.com/weaviate/recipes/blob/mai
 I’m using the Cohere, DSPy, and Weaviate tech stack for this demo. Please do the following:
 
 1. Make sure you have Weaviate, Cohere, and DSPy installed — `pip install weaviate-client dspy-ai cohere`
-2. Have a [Weaviate cluster](https://console.weaviate.cloud/) — you can create a free database or run Embedded Weaviate ([other installation options](https://docs.weaviate.io/weaviate/installation#installation-methods))
+2. Have a [Weaviate cluster](https://console.weaviate.cloud/) — you can create a database or run Embedded Weaviate ([other installation options](https://docs.weaviate.io/weaviate/installation#installation-methods))
 3. Generate a [Cohere API key](https://dashboard.cohere.com/api-keys)
+
+:::note
+This walkthrough uses two collections, `Blogs` and `BlogsFineTuned`. The Weaviate Cloud Free plan allows one collection, so use a paid plan or a self-hosted instance. See the [Weaviate pricing page](https://weaviate.io/pricing).
+:::
 
 :::caution
 The total cost for this demo was $0.03 — this includes the vectorization and a few rerank inference.

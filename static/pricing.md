@@ -169,7 +169,7 @@ These are the rates that turn a plan minimum into an actual bill.
 | Minimum | Free | $45 / month | Contact sales for more information | Contact sales for more information |
 | Vector dimensions | Free | from $0.00465 / 1M | from $0.003875 / 1M | from $0.002718 / 1M |
 | Storage | Free | from $0.12 / GiB | from $0.10 / GiB | from $0.33 / GiB |
-| Backup | Free | from $0.03036 / GiB | from $0.021 / GiB | from $0.014 / GiB |
+| Backup | No backups | from $0.03036 / GiB | from $0.021 / GiB | from $0.014 / GiB |
 | Data transfer | Free | Free for promotional period | Free for promotional period | Free for promotional period |
 
 Notes:
