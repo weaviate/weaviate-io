@@ -10,6 +10,13 @@ to = "/product/explorer"
 status = 301
 force = true
 
+# Retired Weaviate Assurance package
+[[redirects]]
+from = "/downloads/Weaviate-Assurance-Package-1-1.pdf"
+to = "/pricing"
+status = 301
+force = true
+
 # Engram marketing retirement: preserve inbound links and direct users to sunset details.
 [[redirects]]
 from = "/product/engram"

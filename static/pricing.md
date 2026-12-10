@@ -239,8 +239,8 @@ See [Engram documentation](https://docs.weaviate.io/engram) for existing-project
   encryption keys, a 99.95% availability target, 1-hour Severity 1 response,
   45-day backup retention, and all (~40) regions across AWS, GCP, and Azure.
 - **Self-hosted.** The open-source Weaviate database, run in your own
-  infrastructure. Weaviate Assurance adds an enterprise support posture on top.
-  Neither is priced on the pricing page: contact sales.
+  infrastructure. Self-hosted deployments are not priced on this page: contact
+  sales.
 
 Terminology note: prefer "Dedicated Cloud". Some content still uses the older
 "Enterprise Cloud" wording for the same thing.
@@ -304,8 +304,8 @@ deployment type, region).
 
 Premium with Dedicated deployment. It is the single-tenant managed path and the
 only one with HIPAA compliance, AWS PrivateLink, and customer-managed encryption
-keys. For customer-managed infrastructure, self-hosted Weaviate with Assurance is
-the alternative, priced through sales.
+keys. For customer-managed infrastructure, self-hosted Weaviate is the
+alternative.
 
 ---
 

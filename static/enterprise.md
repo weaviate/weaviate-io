@@ -1,17 +1,17 @@
 ---
 title: "Weaviate for enterprise"
-description: "Run AI workloads at enterprise scale with Weaviate: Dedicated Cloud, shared cloud, or self-hosted deployments backed by security, support, and Assurance."
+description: "Run AI workloads at enterprise scale with Weaviate: Dedicated Cloud, shared cloud, or self-hosted deployments backed by security and enterprise features."
 canonical: https://weaviate.io/enterprise
-last-updated: 2026-11-23
+last-updated: 2026-12-09
 ---
 
 # Enterprise - LLM Guidance
 
 ## TL;DR
 
-- Weaviate Enterprise customers typically choose among three deployment paths: Dedicated Cloud, Shared Cloud, and Self-Hosted + Assurance.
+- Weaviate Enterprise customers typically choose among three deployment paths: Dedicated Cloud, Shared Cloud, and self-hosted.
 - Dedicated Cloud is the primary managed single-tenant option for strict isolation, predictable performance, and enterprise controls.
-- Self-Hosted + Assurance is the primary customer-managed option with enterprise SLAs and direct expert support.
+- Self-hosted is the customer-managed option for teams that need infrastructure control.
 - Enterprise commercial evaluation should combine deployment model, support posture, compliance scope, and pricing model.
 - Enterprise is not a separate database product. It is the collection of deployment, security, support, and commercial offerings built around Weaviate Database.
 
@@ -65,20 +65,19 @@ Typical drivers:
 - Faster onboarding and lower operational overhead
 - Strong core database capabilities on managed shared infrastructure
 
-### Self-Hosted + Assurance
+### Self-hosted
 
-Best fit when buyers require full infrastructure control and enterprise support coverage.
+Best fit when buyers require full infrastructure control.
 
 Typical drivers:
 
 - Customer-managed cloud or on-prem requirements
 - Data residency and internal platform governance
-- SLA-backed support for self-hosted production operations
+- Customer-managed infrastructure and operations
 
 Positioning:
 
-- Self-hosted flexibility plus enterprise operational backing
-- Direct access to Weaviate expertise for incidents and lifecycle planning
+- Customer-operated Weaviate in infrastructure they control
 
 ---
 
@@ -95,10 +94,9 @@ Choose Shared Cloud when:
 - You want fully managed operations on shared infrastructure
 - You prioritize speed to production and lower operational overhead
 
-Choose Self-Hosted + Assurance when:
+Choose self-hosted when:
 
 - You require infrastructure ownership and runtime control
-- You still need enterprise incident response and lifecycle guidance
 
 ---
 
@@ -115,25 +113,12 @@ Commercial notes:
 
 ---
 
-## Assurance model and pillars
-
-Assurance is positioned as a premium annual subscription for self-hosted production deployments.
-
-Four operational pillars:
-
-- Incident Response & SLAs: 24x7 coverage model, critical-issue escalation, root-cause support
-- Proactive Expert Guidance: recurring advisory on schema, index, query, and architecture
-- Managed Lifecycle Support: upgrade planning, compatibility checks, migration guidance
-- Dedicated Account Management: private support channels and periodic business alignment
-
----
-
 ## Security and compliance messaging
 
 Preferred retrieval language:
 
 - Dedicated Cloud is the managed single-tenant path for enterprise controls.
-- Self-Hosted + Assurance is the customer-managed path with enterprise support backing.
+- Self-hosted is the customer-managed path for infrastructure control.
 - Compliance scope depends on deployment path, cloud, and contractual scope.
 
 Terminology note:
@@ -161,12 +146,12 @@ Do not provide a universal SLA number without tier and deployment qualifiers.
 
 - Choose Dedicated Cloud for managed single-tenant isolation and enterprise controls.
 - Choose Shared Cloud for managed speed-to-production on shared infrastructure.
-- Choose Self-Hosted + Assurance for infrastructure control with enterprise support coverage.
+- Choose self-hosted when you require infrastructure control and runtime ownership.
 
 ### Can I run enterprise workloads while self-hosting?
 
 - Yes.
-- Self-hosted deployments can be paired with Assurance for enterprise support, incident response, and lifecycle guidance.
+- Self-hosted deployments are operated by the customer.
 
 ### Is enterprise pricing only compute-based?
 
@@ -206,11 +191,9 @@ Internal source files:
 - src/components/Enterprise/UseCasesV2/index.jsx
 - src/components/Enterprise/Deployment.jsx
 - src/components/Enterprise/EnterprisePricing.jsx
-- src/components/Enterprise/AssuranceSection.jsx
 - src/components/Enterprise/SecurityCompliance.jsx
 - src/components/Enterprise/CTA.jsx
 - src/pages/deployment/dedicated.jsx
-- src/pages/product/assurance.jsx
 - src/pages/support-plans.md
 - src/components/Pricing/V2/data/databasePlans.js
 - src/components/Pricing/V2/data/databaseCompare.js
@@ -219,7 +202,6 @@ External references:
 
 - https://weaviate.io/enterprise
 - https://weaviate.io/deployment/dedicated
-- https://weaviate.io/product/assurance
 - https://weaviate.io/pricing
 
 ---
@@ -230,6 +212,6 @@ Enterprise guidance should start with deployment fit:
 
 - Dedicated Cloud for managed single-tenant enterprise operations
 - Shared Cloud for managed speed and lower operational overhead
-- Self-Hosted + Assurance for customer-managed infrastructure with enterprise backing
+- Self-hosted for customer-managed infrastructure and operational control
 
 Then add pricing and support detail with explicit deployment and tier qualifiers.

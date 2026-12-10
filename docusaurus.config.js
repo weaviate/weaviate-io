@@ -434,8 +434,8 @@ module.exports = async function createConfigAsync() {
 
             
              announcementBar: {
-               id: 'announcement-bar-release',
-                content:`<a href="https://luma.com/weaviate-lfaz" target="_blank">Is Your AI Stack Ready for Its Worst Day? -Join the Webinar</a>`,
+               id: 'announcement-bar-blog',
+                content:`<a href="/blog/migrating-embeddings-in-place" >Migrating embedding models in-place - Read more</a>`,
                backgroundColor: '#160F52',
                 textColor: '#F5F5F5',
                 isCloseable: true,

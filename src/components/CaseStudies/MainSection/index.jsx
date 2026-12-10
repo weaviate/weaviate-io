@@ -48,7 +48,7 @@ const CASE_STUDIES = [
   },
   {
     id: "finster",
-    title: "Successful management of 42M vectors in production",
+    title: "Successful production management of 42M vectors",
     href: "/case-studies/finster",
     tags: ["enterprise", "vectors", "production"],
     styleClass: styles.BS04,
@@ -199,7 +199,7 @@ export default function MainSection() {
           ))}
         </div>
 
-        <div className={styles.filteredCta}>Read Case Study →</div>
+        <div className={styles.filteredCta}>Read Case Study</div>
       </div>
     );
 
@@ -207,7 +207,7 @@ export default function MainSection() {
       return (
         <a
           href={item.href}
-          className={styles.filteredCard}
+          className={`${styles.filteredCard} ${item.styleClass}`}
           target="_blank"
           rel="noreferrer"
         >
@@ -217,7 +217,10 @@ export default function MainSection() {
     }
 
     return (
-      <Link to={item.href} className={styles.filteredCard}>
+      <Link
+        to={item.href}
+        className={`${styles.filteredCard} ${item.styleClass}`}
+      >
         {content}
       </Link>
     );
@@ -298,7 +301,7 @@ export default function MainSection() {
                         className={styles.csLink}
                         to="/case-studies/instabase"
                       >
-                        Read Case Study {"->"}
+                        Read Case Study
                       </Link>
                     </div>
                   </div>
@@ -315,7 +318,7 @@ export default function MainSection() {
                     </div>
                     <div className={styles.buttons}>
                       <Link className={styles.csLink} to="/case-studies/kapa">
-                        Read Case Study {"->"}
+                        Read Case Study
                       </Link>
                     </div>
                   </div>
@@ -332,7 +335,7 @@ export default function MainSection() {
                     </div>
                     <div className={styles.buttons}>
                       <Link className={styles.csLink} to="/case-studies/neople">
-                        Read Case Study {"->"}
+                        Read Case Study
                       </Link>
                     </div>
                   </div>
@@ -345,16 +348,14 @@ export default function MainSection() {
                   <div className={styles.bentoText}>
                     <div className={styles.innerText}>
                       <div className={styles.bentoLogo}></div>
-                      <h3>
-                        Successful management of 42M vectors in production
-                      </h3>
+                      <h3>Production management of 42M vectors</h3>
                     </div>
                     <div className={styles.buttons}>
                       <Link
                         className={styles.csLink}
                         to="/case-studies/finster"
                       >
-                        Read Case Study {"->"}
+                        Read Case Study
                       </Link>
                     </div>
                   </div>
@@ -377,7 +378,7 @@ export default function MainSection() {
                     </div>
                     <div className={styles.buttons}>
                       <div className={`${styles.csLink} ${styles.csLight}`}>
-                        Read Case Study {"->"}
+                        Read Case Study
                       </div>
                     </div>
                   </div>
@@ -399,9 +400,7 @@ export default function MainSection() {
                       </h3>
                     </div>
                     <div className={styles.buttons}>
-                      <div className={`${styles.csLink}`}>
-                        Read Case Study {"->"}
-                      </div>
+                      <div className={`${styles.csLink}`}>Read Case Study</div>
                     </div>
                   </div>
                 </Link>
@@ -421,9 +420,7 @@ export default function MainSection() {
                       </h3>
                     </div>
                     <div className={styles.buttons}>
-                      <div className={styles.csLink}>
-                        Read Case Study {"->"}
-                      </div>
+                      <div className={styles.csLink}>Read Case Study</div>
                     </div>
                   </div>
                 </Link>
@@ -437,7 +434,9 @@ export default function MainSection() {
                 >
                   <div className={styles.bentoText}>
                     <div className={styles.innerText}>
-                      <div className={styles.bentoLogo}></div>
+                      <div
+                        className={`${styles.bentoLogo} ${styles.logoLight}`}
+                      ></div>
                       <h3>
                         How MarvelX is Scaling Insurance Processing at the Speed
                         of AI
@@ -448,7 +447,7 @@ export default function MainSection() {
                         className={`${styles.csLink} ${styles.csLight}`}
                         to="/case-studies/marvelx"
                       >
-                        Read Case Study {"->"}
+                        Read Case Study
                       </Link>
                     </div>
                   </div>
@@ -468,7 +467,7 @@ export default function MainSection() {
                     </div>
                     <div className={styles.buttons}>
                       <Link className={styles.csLink} to="/case-studies/loti">
-                        Read Case Study {"->"}
+                        Read Case Study
                       </Link>
                     </div>
                   </div>
@@ -491,7 +490,7 @@ export default function MainSection() {
                         className={styles.csLink}
                         to="/case-studies/morningstar"
                       >
-                        Read Case Study {"->"}
+                        Read Case Study
                       </Link>
                     </div>
                   </div>
@@ -517,7 +516,7 @@ export default function MainSection() {
                         className={styles.csLink}
                         to="/case-studies/stack-ai"
                       >
-                        Read Case Study {"->"}
+                        Read Case Study
                       </Link>
                     </div>
                   </div>
@@ -534,7 +533,7 @@ export default function MainSection() {
                     </div>
                     <div className={styles.buttons}>
                       <Link className={styles.csLink} to="/blog/moonsift-story">
-                        Read Case Study {"->"}
+                        Read Case Study
                       </Link>
                     </div>
                   </div>
@@ -556,7 +555,7 @@ export default function MainSection() {
                         className={styles.csLink}
                         to="/case-studies/finance"
                       >
-                        Read Case Study {"->"}
+                        Read Case Study
                       </Link>
                     </div>
                   </div>
@@ -579,7 +578,7 @@ export default function MainSection() {
                         className={styles.csLink}
                         to="https://www.astronomer.io/blog/ask-astro-open-source-llm-application-apache-airflow/"
                       >
-                        Read Case Study {"->"}
+                        Read Case Study
                       </Link>
                     </div>
                   </div>
@@ -599,7 +598,7 @@ export default function MainSection() {
                         className={styles.csLink}
                         to="https://innovativesol.com/success-stories/preverity/"
                       >
-                        Read Case Study {"->"}
+                        Read Case Study
                       </Link>
                     </div>
                   </div>
@@ -619,7 +618,7 @@ export default function MainSection() {
                         className={`${styles.csLink} ${styles.csLight}`}
                         to="/blog/unbody-weaviate"
                       >
-                        Read Case Study {"->"}
+                        Read Case Study
                       </Link>
                     </div>
                   </div>
@@ -642,7 +641,7 @@ export default function MainSection() {
                         className={`${styles.csLink} ${styles.csLight}`}
                         to="/case-studies/predori"
                       >
-                        Read Case Study {"->"}
+                        Read Case Study
                       </Link>
                     </div>
                   </div>
@@ -664,7 +663,7 @@ export default function MainSection() {
                         className={styles.csLink}
                         to="/case-studies/docsbot"
                       >
-                        Read Case Study {"->"}
+                        Read Case Study
                       </Link>
                     </div>
                   </div>

@@ -29,19 +29,6 @@ const cards = [
     link: "/deployment/shared",
     cta: "Explore Shared Cloud",
   },
-  {
-    eyebrow: "Maximum control",
-    title: "Self-Hosted + Assurance",
-    description:
-      "Run open-source Weaviate in your own environment and back it with Weaviate Assurance: enterprise SLAs and a direct line to our core engineering team.",
-    points: [
-      "Full control over infrastructure and data residency",
-      "24×7 incident response with 1-hour P1 SLA",
-      "Proactive upgrade and lifecycle guidance",
-    ],
-    link: "/product/assurance",
-    cta: "Explore Weaviate Assurance",
-  },
 ];
 
 export default function DeploymentOptions() {
@@ -63,7 +50,7 @@ export default function DeploymentOptions() {
           </p>
         </div>
 
-        <div className="tw-grid tw-gap-6 lg:tw-grid-cols-3">
+        <div className="tw-grid tw-gap-6 lg:tw-grid-cols-2">
           {cards.map((card) => (
             <article
               key={card.title}
