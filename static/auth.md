@@ -2,10 +2,10 @@
 title: "Weaviate authentication"
 description: "Machine-readable authentication, authorization, credential lifecycle, and SDK installation guidance for Weaviate."
 canonical: https://weaviate.io/auth.md
-last-updated: 2026-08-25
+last-updated: 2026-12-11
 ---
 
-# Weaviate authentication
+# Weaviate auth.md
 
 Use this guide with the [official authentication documentation](https://docs.weaviate.io/deploy/configuration/authentication). Do not put credentials in source code, prompts, logs, or committed files.
 
