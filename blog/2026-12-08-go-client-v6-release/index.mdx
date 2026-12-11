@@ -1,0 +1,537 @@
+---
+title: 'Announcing the Weaviate Go Client v6'
+slug: weaviate-go-client-v6
+authors: [dyma, tommy, ivan]
+date: 2026-12-08
+tags: ['release', 'go']
+image: ./img/hero.jpg
+description: 'The Weaviate Go client v6 is GA. It brings a collections-first API over gRPC, with context-aware calls, generics and streaming imports.'
+---
+
+![Weaviate Go Client v6](./img/hero.jpg)
+
+The [**Weaviate Go client v6**](https://github.com/weaviate/weaviate-go-client) is now generally available. It is a ground-up redesign of the Weaviate Go client, built around a collections-first API, so every read, write and search starts from the collection you work with. This post covers why we rebuilt it, how to get started, the highlights of the new API, and how to migrate from v5.
+
+:::info
+
+The client is open source at [github.com/weaviate/weaviate-go-client](https://github.com/weaviate/weaviate-go-client). Take a look at the code and show your support with a star.
+
+:::
+
+<!-- truncate -->
+
+## Why we built Go client v6
+
+If you have used the v5 Go client, you probably know this line:
+
+```go
+get := resp.Data["Get"].(map[string]any)
+```
+
+v5 ran searches through Weaviate's GraphQL API, with long builder chains. You described a query with `WithClassName`, `WithFields` and `WithNearText`, sent it as GraphQL, and then walked an untyped map to find your results. Each level of that map needed a type assertion, and an unchecked one panics at runtime.
+
+v6 takes a different route:
+
+- **gRPC for data and queries.** Searches, inserts and batch imports go over gRPC. v6 does not use GraphQL at all, which matters now that the GraphQL API is on its way out. See [Deprecating the GraphQL API](/blog/graphql-api-deprecation) for the timeline.
+- **The same model as the other Weaviate clients.** v6 follows the collection-centric design of the Python, TypeScript, Java and C# clients. If you know one of them, the Go API will look familiar.
+- **No dependency on Weaviate core.** v5 pulled in the Weaviate server module itself. v6 does not, so it is much leaner and has far fewer dependencies.
+
+![The v5 request path goes from a builder chain through GraphQL over HTTP to an untyped map. The v6 path goes from a collection handle through gRPC to Go result structs.](./img/v5-vs-v6-request-path.png)
+
+## Getting started with the Weaviate Go client
+
+### Installation
+
+Add the client to your module:
+
+```bash
+go get github.com/weaviate/weaviate-go-client/v6
+```
+
+You need:
+
+- Go 1.26.10 or higher.
+- Weaviate 1.38.8 or higher.
+- Network access to both the REST port and the gRPC port of your Weaviate instance (8080 and 50051 by default).
+
+### Quickstart example
+
+This program connects to a local Weaviate instance, creates a `Movie` collection, imports three movies and runs a semantic search. It expects Weaviate running in Docker with the `text2vec-ollama` module enabled, and [Ollama](https://ollama.com/) on the host with the `nomic-embed-text` model pulled.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"log"
+
+	"github.com/weaviate/weaviate-go-client/v6"
+	"github.com/weaviate/weaviate-go-client/v6/collections"
+	"github.com/weaviate/weaviate-go-client/v6/data"
+	"github.com/weaviate/weaviate-go-client/v6/modules/ollama"
+	"github.com/weaviate/weaviate-go-client/v6/query"
+)
+
+func main() {
+	ctx := context.Background()
+
+	client, err := weaviate.NewLocal(ctx)
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer client.Close()
+
+	movies, err := client.Collections.Create(ctx, collections.Collection{
+		Name: "Movie",
+		Properties: []collections.Property{
+			{Name: "title", DataType: collections.DataTypeText},
+			{Name: "description", DataType: collections.DataTypeText},
+		},
+		Vectors: map[string]collections.VectorConfig{
+			"default": {Vectorizer: ollama.Text2Vec{
+				APIEndpoint: "http://host.docker.internal:11434",
+				Model:       "nomic-embed-text",
+			}},
+		},
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	_, err = movies.Data.Insert(ctx,
+		&data.Object{Properties: map[string]any{"title": "Interstellar", "description": "Astronauts travel through a wormhole to save humanity."}},
+		&data.Object{Properties: map[string]any{"title": "The Matrix", "description": "A hacker learns reality is a simulation."}},
+		&data.Object{Properties: map[string]any{"title": "Finding Nemo", "description": "A clownfish crosses the ocean to find his son."}},
+	)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	res, err := movies.Query.NearText(ctx, query.NearText{
+		Concepts:       []string{"space exploration"},
+		Limit:          2,
+		ReturnMetadata: query.ReturnMetadata{Distance: true},
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	for _, m := range res.Objects {
+		fmt.Printf("%s (distance %.3f)\n", m.Properties["title"], *m.Metadata.Distance)
+	}
+}
+```
+
+Notice the explicit `Vectors` block. From Weaviate 1.40, a collection created without a vector configuration has no vector, so you name the vector and its vectorizer up front.
+
+## Highlights of the new API
+
+#### 1. Collection-centric API
+
+`client.Collections.Use(name)` returns a collection handle. It makes no network call, so it is cheap to create wherever you need one. The handle groups everything you do with that collection: `Data`, `Query`, `Generate`, `Aggregate` and `Tenants`, plus the `Batch` and `Count` methods.
+
+```go
+articles := client.Collections.Use("Article") // no network call
+
+if _, err := articles.Data.Insert(ctx, &data.Object{
+	Properties: map[string]any{"title": "Go client v6 is here", "year": 2026},
+}); err != nil {
+	return err
+}
+
+res, err := articles.Query.BM25(ctx, query.BM25{Query: "client", Limit: 3})
+if err != nil {
+	return err
+}
+for _, obj := range res.Objects {
+	fmt.Println(obj.UUID, obj.Properties["title"])
+}
+
+stats, err := articles.Aggregate.OverAll(ctx, aggregate.OverAll{TotalCount: true})
+if err != nil {
+	return err
+}
+fmt.Println("objects:", *stats.TotalCount)
+```
+
+[Client-wide features](https://docs.weaviate.io/weaviate/client-libraries/go) live in their own groups on the client: `Backup`, `Alias`, `Roles`, `Users`, `Cluster` and more.
+
+#### 2. Connection helpers
+
+Three constructors cover the common setups. `NewLocal` connects to `localhost` on ports 8080 and 50051. `NewWeaviateCloud` takes your Weaviate Cloud hostname and API key. `NewClient` lets you set every option yourself. Provider API keys, such as your OpenAI key, go in as headers.
+
+```go
+// Local Weaviate
+client, err := weaviate.NewLocal(ctx)
+```
+
+```go
+// Weaviate Cloud
+client, err := weaviate.NewWeaviateCloud(ctx,
+	os.Getenv("WEAVIATE_HOST"), // REST Endpoint without https://, e.g. "abc123.c0.europe-west3.gcp.weaviate.cloud"
+	os.Getenv("WEAVIATE_API_KEY"),
+	weaviate.WithHeader(http.Header{
+		"X-OpenAI-Api-Key": {os.Getenv("OPENAI_API_KEY")},
+	}),
+)
+```
+
+```go
+// Custom connection
+client, err := weaviate.NewClient(ctx,
+	weaviate.WithScheme("http"),
+	weaviate.WithHTTPHost("localhost"),
+	weaviate.WithHTTPPort(httpPort),
+	weaviate.WithGRPCHost("localhost"),
+	weaviate.WithGRPCPort(grpcPort),
+	weaviate.WithAPIKey(apiKey),
+	weaviate.WithTimeout(2*time.Minute),
+)
+```
+
+#### 3. Idiomatic Go
+
+v6 is written to feel like the Go libraries you already use:
+
+- **`context.Context` first.** Every network call takes a context, so deadlines and cancellation work the way you expect. The client also applies default timeouts per request kind (30 seconds for reads and 90 seconds for writes).
+- **Functional options** configure the client, as in `weaviate.WithAPIKey(...)` above. Requests are plain structs such as `query.NearText{...}`, where a zero value means the server default.
+- **Generics** allow you to use custom Go types to work with collection properties. `query.Decode` fills a slice of `query.Object[T]` with your struct as the properties, and `data.MustEncode` goes the other way.
+
+```go
+type Article struct {
+	Title string `json:"title"`
+	Body  string `json:"body"`
+	Year  int    `json:"year"`
+}
+
+func TypedResults(ctx context.Context, articles *collections.Handle) error {
+	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
+	defer cancel()
+
+	res, err := articles.Query.NearText(ctx, query.NearText{
+		Concepts:       []string{"programming languages"},
+		Target:         query.VectorName("title_vec"),
+		Limit:          3,
+		ReturnMetadata: query.ReturnMetadata{Distance: true},
+	})
+	if err != nil {
+		return err
+	}
+
+	var hits []query.Object[Article]
+	if err := query.Decode(res, &hits); err != nil {
+		return err
+	}
+	for _, h := range hits {
+		fmt.Printf("%s (%d) distance=%.3f\n", h.Properties.Title, h.Properties.Year, *h.Metadata.Distance)
+	}
+	return nil
+}
+```
+
+#### 4. Collection configuration
+
+Each named vector in a collection gets its own vectorizer, vector index and optional quantizer.
+
+```go
+embed := func(props ...string) ollama.Text2Vec {
+	return ollama.Text2Vec{
+		APIEndpoint: "http://host.docker.internal:11434",
+		Model:       "qwen3-embedding:0.6b",
+		Properties:  props,
+	}
+}
+return client.Collections.Create(ctx, collections.Collection{
+	Name: "Article",
+	Properties: []collections.Property{
+		{Name: "title", DataType: collections.DataTypeText},
+		{Name: "body", DataType: collections.DataTypeText},
+		{Name: "year", DataType: collections.DataTypeInt},
+	},
+	Vectors: map[string]collections.VectorConfig{
+		"title_vec": {
+			Vectorizer:  embed("title"),
+			Index:       vectorindex.HNSW{Distance: vectorindex.DistanceCosine, EfConstruction: 128},
+			Compression: compression.RQ{Bits: 8},
+		},
+		"body_vec": {
+			Vectorizer: embed("body"),
+			Index:      vectorindex.HNSW{},
+		},
+	},
+})
+```
+
+`Collections.Create` returns a handle, so you can start importing straight away.
+
+#### 5. Model provider integrations
+
+Every [model provider integration](https://docs.weaviate.io/weaviate/model-providers) the client supports is a typed struct in its own package under `modules/`, such as `openai.Text2Vec` or `anthropic.Generative`. Your editor's autocompletion shows the options each provider takes.
+
+| Kind | Providers |
+|---|---|
+| Text embeddings (16) | AWS, Cohere, Databricks, DigitalOcean, Google, Hugging Face, Jina AI, Mistral, Model2Vec, Morph, NVIDIA, Ollama, OpenAI (including Azure OpenAI), Transformers, Voyage AI, Weaviate Embeddings |
+| Multimodal embeddings (9) | AWS, CLIP, Cohere, Google, ImageBind, Jina AI, NVIDIA, Twelve Labs, Voyage AI |
+| Generative models (15) | Anthropic, AWS, Cohere, Contextual AI, Databricks, DeepSeek, DigitalOcean, FriendliAI, Google, Meta, Mistral, NVIDIA, Ollama, OpenAI (including Azure OpenAI), xAI |
+
+If you compute embeddings yourself, `selfprovided.Vectorizer` lets you bring your own vectors.
+
+```go
+_, err := client.Collections.Create(ctx, collections.Collection{
+	Name: "Product",
+	Properties: []collections.Property{
+		{Name: "name", DataType: collections.DataTypeText},
+		{Name: "photo", DataType: collections.DataTypeBlob},
+	},
+	Vectors: map[string]collections.VectorConfig{
+		"text": {Vectorizer: openai.Text2Vec{Model: "text-embedding-3-small", Dimensions: 512}},
+		"image": {Vectorizer: cohere.Multi2Vec{
+			ImageFields: []modules.WeightedField{{Name: "photo", Weight: 0.8}},
+			TextFields:  []modules.WeightedField{{Name: "name", Weight: 0.2}},
+		}},
+	},
+	Generative: anthropic.Generative{Model: "claude-sonnet-4-5"},
+})
+```
+
+#### 6. Vector, keyword and hybrid search
+
+Each query kind is a field on `Query`. The searches are `NearVector`, `NearText`, `NearObject`, `NearMedia`, `BM25` (keyword search) and `Hybrid` (vector and keyword search combined). `OverAll` fetches objects without a search, for example to filter, sort or page through a collection. They all take the same kinds of options, including `Filter`, `Limit` and `ReturnMetadata`. Filters are values you build once and reuse, and you combine them with `filter.And`, `filter.Or` and `filter.Not`.
+
+```go
+recent := filter.Cond{Target: "year", Operator: filter.GreaterThanEqual, Value: 2020}
+
+nearVector, err := articles.Query.NearVector(ctx, query.NearVector{
+	Target: types.Vector{Name: "title_vec", Single: embedding},
+	Limit:  3,
+})
+if err != nil {
+	return err
+}
+
+nearText, err := articles.Query.NearText(ctx, query.NearText{
+	Concepts: []string{"vector databases"},
+	Target:   query.VectorName("body_vec"),
+	Filter:   recent,
+	Limit:    3,
+})
+if err != nil {
+	return err
+}
+
+bm25, err := articles.Query.BM25(ctx, query.BM25{
+	Query:           "go client",
+	QueryProperties: []string{"title"},
+	Limit:           3,
+})
+if err != nil {
+	return err
+}
+
+hybrid, err := articles.Query.Hybrid(ctx, query.Hybrid{
+	Query: "vector search in Go",
+	Alpha: new(float32(0.75)), // 1 = pure vector, 0 = pure keyword
+	NearText: &query.NearText{ // picks the named vector to search
+		Concepts: []string{"vector search in Go"},
+		Target:   query.VectorName("title_vec"),
+	},
+	Filter: filter.Or{recent, filter.Cond{Target: "title", Operator: filter.Like, Value: "*Go*"}},
+	Limit:  3,
+})
+```
+
+In a hybrid search, `Alpha` sets the balance: 1 is pure vector search and 0 is pure keyword search. When a collection has several named vectors, the nested `NearText` tells the hybrid search which vector to use. It repeats the query text.
+
+To search several named vectors at once, pass a multi-target such as `ManualWeights`, `Sum`, `Min`, `Average` or `RelativeScore`:
+
+```go
+res, err := articles.Query.NearText(ctx, query.NearText{
+	Concepts: []string{"open source databases"},
+	Target: query.ManualWeights([]query.WeightedVector[query.VectorName]{
+		query.Weighted(query.VectorName("title_vec"), 0.7),
+		query.Weighted(query.VectorName("body_vec"), 0.3),
+	}),
+	Limit:          3,
+	ReturnMetadata: query.ReturnMetadata{Distance: true},
+})
+```
+
+#### 7. RAG with `Generate`
+
+[Retrieval augmented generation](/blog/introduction-to-rag) (RAG) runs a search and sends the results to a language model in one call. `Generate` mirrors `Query`, and adds a prompt per object (`SinglePrompt`), a prompt over the whole result set (`GroupedTask`), or both. Use `{property}` placeholders to insert object properties into the prompt. Any generative module struct can override the collection's model for a query.
+
+```go
+res, err := articles.Generate.NearText(ctx, generate.NearText{
+	Query: &query.NearText{
+		Concepts: []string{"vector search"},
+		Target:   query.VectorName("title_vec"),
+		Limit:    3,
+	},
+	Single: &generate.SinglePrompt{
+		Prompt: "Summarize {title} in one sentence.",
+	},
+	Grouped: &generate.GroupedTask{
+		Prompt:   "Which of these articles suits a beginner, and why?",
+		Provider: openai.Generative{Model: "gpt-4.1-mini"}, // applies to the whole query, single prompts included
+	},
+})
+if err != nil {
+	return err
+}
+for _, obj := range res.Objects {
+	fmt.Println(obj.Properties["title"], "->", obj.Generative.Text)
+}
+fmt.Println("overall:", res.Generative.Text)
+```
+
+#### 8. Batch imports with server-side batching
+
+For large imports, `articles.Batch` opens a gRPC stream to Weaviate and uses [server-side batching](https://docs.weaviate.io/weaviate/concepts/data-import#server-side-batching). The server tells the client when to back off. Each object you add returns a task you can wait on, and `Close` flushes the stream and waits for every task. The client retries failed objects if you ask it to, and reconnects the stream if it drops.
+
+```go
+func StreamImport(ctx context.Context, articles *collections.Handle, rows []Article) error {
+	b := articles.Batch(ctx, batch.WithRetryTimes(3))
+
+	tasks := make([]*batch.Task, 0, len(rows))
+	for i := range rows {
+		t, err := b.Object(ctx, &data.Object{Properties: data.MustEncode(&rows[i])})
+		if err != nil {
+			return errors.Join(err, b.Close())
+		}
+		tasks = append(tasks, t)
+	}
+
+	if err := b.Close(); err != nil { // flushes and waits for every task
+		return err
+	}
+	for _, t := range tasks {
+		if err := t.Wait(); err != nil {
+			fmt.Printf("object %s failed: %v\n", t.ID(), err)
+		}
+	}
+	return nil
+}
+```
+
+`data.MustEncode` turns the `Article` struct from highlight 3 into a property map, so your import code works with your own types.
+
+#### 9. Multi-tenancy
+
+[Multi-tenancy](https://docs.weaviate.io/weaviate/manage-collections/multi-tenancy) lets one collection hold separate data for many tenants. Enable it when you create the collection, then manage tenants through `notes.Tenants`. A tenant-scoped handle comes from `WithOptions`, and every call on it stays inside that tenant.
+
+```go
+notes, err := client.Collections.Create(ctx, collections.Collection{
+	Name:         name,
+	Properties:   []collections.Property{{Name: "text", DataType: collections.DataTypeText}},
+	MultiTenancy: &collections.MultiTenancyConfig{Enabled: true},
+})
+if err != nil {
+	return err
+}
+if err := notes.Tenants.Create(ctx, tenant.Tenant{Name: "alice"}, tenant.Tenant{Name: "bob"}); err != nil {
+	return err
+}
+
+alice := notes.WithOptions(collections.WithTenant("alice"))
+if _, err := alice.Data.Insert(ctx, &data.Object{Properties: map[string]any{"text": "Alice's note"}}); err != nil {
+	return err
+}
+res, err := alice.Query.BM25(ctx, query.BM25{Query: "note"})
+if err != nil {
+	return err
+}
+fmt.Println("alice sees", len(res.Objects), "objects")
+
+return notes.Tenants.Deactivate(ctx, "bob") // Activate, Deactivate and Offload take tenant names
+```
+
+## Migrating from Go client v5 to v6
+
+v5 is deprecated and will not receive new features. Everyone is advised to switch to v6.
+
+You do not have to migrate in one step. The two versions have separate module paths, `github.com/weaviate/weaviate-go-client/v5` and `github.com/weaviate/weaviate-go-client/v6`, so both can live in the same `go.mod`. Move one package at a time, and remove v5 when nothing imports it anymore.
+
+Here is the same query in both versions: a near-text search on a named vector, filtered to articles from 2020 or later.
+
+**Before (v5):**
+
+```go
+nearText := client.GraphQL().NearTextArgBuilder().
+	WithConcepts([]string{"vector databases"}).
+	WithTargetVectors("body_vec")
+where := filters.Where().
+	WithPath([]string{"year"}).
+	WithOperator(filters.GreaterThanEqual).
+	WithValueInt(2020)
+
+resp, err := client.GraphQL().Get().
+	WithClassName("Article").
+	WithFields(graphql.Field{Name: "title"}, graphql.Field{Name: "_additional", Fields: []graphql.Field{{Name: "distance"}}}).
+	WithNearText(nearText).
+	WithWhere(where).
+	WithLimit(3).
+	Do(ctx)
+if err != nil {
+	log.Fatal(err)
+}
+if len(resp.Errors) > 0 {
+	log.Fatal(resp.Errors[0].Message)
+}
+
+get := resp.Data["Get"].(map[string]any)
+for _, hit := range get["Article"].([]any) {
+	obj := hit.(map[string]any)
+	fmt.Println(obj["title"], obj["_additional"].(map[string]any)["distance"])
+}
+```
+
+**After (v6):**
+
+```go
+articles := client.Collections.Use("Article")
+
+res, err := articles.Query.NearText(ctx, query.NearText{
+	Concepts:         []string{"vector databases"},
+	Target:           query.VectorName("body_vec"),
+	Filter:           filter.Cond{Target: "year", Operator: filter.GreaterThanEqual, Value: 2020},
+	Limit:            3,
+	ReturnProperties: []string{"title"},
+	ReturnMetadata:   query.ReturnMetadata{Distance: true},
+})
+if err != nil {
+	return err
+}
+for _, obj := range res.Objects {
+	fmt.Println(obj.Properties["title"], *obj.Metadata.Distance)
+}
+```
+
+We ran both against the same collection. They returned the same three objects with identical distances. The v6 version has no GraphQL, no `_additional` block and no type assertions, and the distance is a typed field.
+
+The [Go client page](https://docs.weaviate.io/weaviate/client-libraries/go) in the docs covers setup, and the how-to guides include Go examples. Keep them open while you port your code.
+
+## Resources
+
+- **Documentation:** [docs.weaviate.io/weaviate/client-libraries/go](https://docs.weaviate.io/weaviate/client-libraries/go)
+- **API reference:** [pkg.go.dev/github.com/weaviate/weaviate-go-client/v6](https://pkg.go.dev/github.com/weaviate/weaviate-go-client/v6)
+- **Examples:** the [example directory](https://github.com/weaviate/weaviate-go-client/tree/main/example) has runnable programs for basic usage, batch imports and RBAC.
+- **Releases:** [github.com/weaviate/weaviate-go-client/releases](https://github.com/weaviate/weaviate-go-client/releases)
+
+## We want your feedback!
+
+We built v6 for Go developers, and we want to hear how it works for you. Tell us what you build, what feels awkward, and what is missing.
+
+- **GitHub Issues:** [Report bugs or request features](https://github.com/weaviate/weaviate-go-client/issues).
+- **Forum:** Share your projects on our [community forum](https://forum.weaviate.io).
+
+## Conclusion
+
+The Weaviate Go client v6 gives Go developers a collections-first API over gRPC, with contexts, functional options and generics where you expect them. It covers search, RAG, streaming imports, multi-tenancy and day-to-day operations, and it follows the same model as the other Weaviate clients.
+
+Install it with `go get`, run the quickstart, and let us know what you think.
+
+Happy coding! 🚀
+
+import WhatsNext from '/_includes/what-next.mdx';
+
+<WhatsNext />
