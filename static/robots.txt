@@ -1,7 +1,15 @@
 Sitemap: https://weaviate.io/sitemap-index.xml
 LLMS: https://weaviate.io/llms.txt
 
+# All crawlers, including named AI search bots
 User-agent: *
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Applebot-Extended
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
 Allow: /
 Allow: /llms.txt
 Disallow: /*?*
@@ -14,27 +22,3 @@ Disallow: /rss
 Disallow: /rss.xml
 Disallow: /atom
 Disallow: /atom.xml
-
-# AI Search Engine Bots
-User-agent: GPTBot
-Allow: /
-
-
-User-agent: ChatGPT-User
-Allow: /
-
-
-User-agent: PerplexityBot
-Allow: /
-
-
-User-agent: ClaudeBot
-Allow: /
-
-
-User-agent: anthropic-ai
-Allow: /
-
-
-User-agent: Applebot-Extended
-Allow: /

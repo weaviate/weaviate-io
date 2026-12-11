@@ -1,3 +1,8 @@
+[[headers]]
+for = "/"
+  [headers.values]
+  Link = '</agents.md>; rel="describedby", <https://docs.weaviate.io/weaviate>; rel="service-doc", </.well-known/ai-catalog.json>; rel="ai-catalog"'
+
 [[redirects]]
 from = "/product/query"
 to = "/product/explorer"
