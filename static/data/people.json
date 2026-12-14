@@ -241,6 +241,13 @@
     "team": "wcd"
   },
   {
+    "name": "Ian Hopkins",
+    "title": "Enterprise Account Executive",
+    "photo": "ian-hopkins.jpg",
+    "linkedin": "ian-hopkins-9b718515",
+    "team": "partnerships"
+  },
+  {
     "name": "Ivan Despot",
     "title": "Senior DX & Docs Lead",
     "photo": "Ivan.jpg",
@@ -262,14 +269,6 @@
     "title": "Technical Sales Specialist",
     "photo": "Jenson.jpg",
     "linkedin": "jenson-cheng-111343232l",
-    "team": "partnerships"
-  },
-  {
-    "name": "Jobi George",
-    "title": "VP of Sales & Business Development",
-    "photo": "jobi.jpg",
-    "linkedin": "jobigeorge",
-    "twitter": "jobig630",
     "team": "partnerships"
   },
   {
@@ -382,6 +381,12 @@
     "photo": "Rodrigo-Lopez.jpg",
     "linkedin": "rodrigo-antonio-lópez-manrique-a3778a93",
     "team": "applied-research"
+  },
+  {
+    "name": "Sarah Lessne",
+    "title": "Technical Sales Specialist",
+    "photo": "Sarah-Lessne.jpg",
+    "team": "partnerships"
   },
   {
     "name": "Shan Blackwood",

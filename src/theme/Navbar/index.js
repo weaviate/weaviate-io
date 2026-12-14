@@ -74,8 +74,6 @@ const navGroups = {
         { label: 'Learning Center', to: '/learn' },
         { label: 'Blog', to: '/blog' },
         { label: 'Academy', to: 'https://academy.weaviate.io/' },
-        { label: 'Knowledge Cards', to: '/learn/knowledgecards' },
-        { label: 'Paper Reviews', to: '/papers' },
         { label: 'Podcasts', to: '/podcast' },
       ],
     },

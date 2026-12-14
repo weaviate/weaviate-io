@@ -1,6 +1,10 @@
 .wrap {
   background: #111111;
-  padding: 4rem 0 6rem;
+  padding: 2rem 0 6rem;
+
+  > :global(.container) {
+    padding-top: 0;
+  }
 }
 
 .grid {
