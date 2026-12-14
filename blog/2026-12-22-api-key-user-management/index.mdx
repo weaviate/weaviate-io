@@ -1,0 +1,139 @@
+---
+title: "API Key & User Management in Weaviate"
+slug: api-key-user-management
+authors: [dirk, ivan]
+date: 2026-12-22
+tags: ["security", "authentication", "authorization"]
+image: ./img/hero.png
+description: "How Weaviate generates, stores, rotates, revokes and expires API keys, plus the user management and audit logging controls a security review asks about."
+---
+
+![API Key & User Management in Weaviate](./img/hero.png)
+
+## Why we are writing this
+
+When a company puts Weaviate into production, its security team asks the same questions about API keys. Who creates the key? Where is it stored? What happens when someone leaves, or a key ends up in a public repository? This post answers those questions in one place, so a security reviewer can find them quickly.
+
+Here is the short version for the API keys of database users:
+
+| Question | Answer |
+| --- | --- |
+| [How is a key generated?](#how-api-keys-are-generated-and-stored) | Weaviate generates it. The secret part is 32 bytes (256 bits) from the operating system's secure random source. You can't supply your own value. |
+| [When is the key shown?](#how-api-keys-are-generated-and-stored) | Once, in the response to the create or rotate request. Get and list requests never return it. |
+| [How is it stored?](#how-api-keys-are-generated-and-stored) | As an Argon2id hash with its own random 16-byte salt. Parameters: 64 MiB of memory, 3 iterations, parallelism 2 (the second recommended option in [RFC 9106](https://www.rfc-editor.org/rfc/rfc9106)). |
+| [How is it rotated?](#rotate-an-api-key) | A rotate request issues a new key. The old key stops working on each node as the change replicates. |
+| [How is it revoked?](#deactivate-a-user-and-revoke-the-key) | Deactivate the user and choose to revoke the key. To get a working key again, activate the user and rotate the key. |
+| [How does it expire?](#set-an-api-key-expiration) | Set an expiration time on the user (v1.41, Enterprise Edition license key). An expired key gets a `401`. |
+| [Is key management audited?](#audit-logging) | With RBAC enabled, each create, rotate, deactivate, activate and delete call is logged as an authorization decision, with the user, the action, the resource, whether it was allowed or denied, and the source IP. |
+
+The rest of the post explains each row and the controls around it.
+
+## Users in Weaviate
+
+Weaviate knows two kinds of users:
+
+- **Database users** are created and managed at runtime through the API. You turn them on with `AUTHENTICATION_DB_USERS_ENABLED=true`, and adding one needs no restart.
+- **OIDC users** come from your identity provider. Weaviate validates the token the provider issues.
+
+Both can be assigned the same [RBAC](https://docs.weaviate.io/deploy/configuration/configuring-rbac) roles. A database user and an OIDC user with the same name are separate identities, so roles you give one don't apply to the other.
+
+Root users are a special case. You name them in `AUTHORIZATION_RBAC_ROOT_USERS`, and they exist in configuration only. See the [environment variable reference](https://docs.weaviate.io/deploy/configuration/env-vars) for all of these settings.
+
+If you are setting up authentication for the first time, start with our [introductory guide to Weaviate security](https://weaviate.io/blog/weaviate-security-authn-authz). For OIDC groups and larger deployments, read [Securing Enterprise AI with Weaviate](https://weaviate.io/blog/weaviate-security-enterprise). The rest of this post is about database users and their keys.
+
+## How API keys are generated and stored
+
+You can't choose an API key for a database user. The create and rotate requests take no key value. Weaviate builds the secret part of each new or rotated key from 32 bytes of Go's `crypto/rand`, which reads from the operating system's secure random source. That gives 256 bits of randomness per key.
+
+**The key is shown only once.** The full key comes back in exactly two places: the response to the create request and the response to the rotate request. Get and list requests never return it. Store it in your secrets manager at that moment, because you can't read it from Weaviate later.
+
+Weaviate stores an [Argon2id](https://www.rfc-editor.org/rfc/rfc9106) hash of the secret, never the secret itself. Each key gets its own random salt.
+
+### What happens at login
+
+The first login with a key on a node runs the full Argon2id verification. After it succeeds, that node keeps a SHA-256 based value in memory and uses it to check later logins with the same key.
+
+That value is never written to disk and never sent to other nodes. It is gone after a restart, so the next login on that node runs the full Argon2id check again.
+
+![How Weaviate checks an API key on login](./img/api-key-login-path.png)
+
+## Least privilege
+
+A new database user has no roles. You grant access on purpose by assigning roles, which is the [principle of least privilege](https://weaviate.io/blog/weaviate-security-authn-authz) in practice. See the [RBAC docs](https://docs.weaviate.io/weaviate/configuration/rbac) for how to define and assign roles.
+
+Deleting a user removes the user and its role assignments. If you later create a new user with the same name, it starts with no roles, so a reused name never inherits old access.
+
+Weaviate blocks a few actions that would be easy to get wrong:
+
+- Root users can't be deleted, deactivated or activated through the API, and their keys can't be rotated through the API.
+- You can't delete or deactivate your own user.
+- To rotate another user's key, you need every permission that user has. A new key lets you act as that user, so this stops someone with fewer permissions from taking over a more privileged account.
+
+## API key rotation, revocation and expiration
+
+### Rotate an API key
+
+Rotating gives the user a new key, and the old key stops working. On a multi-node cluster, the change takes effect on each node as it replicates. Here is how you create a user and rotate its key with the Python client:
+
+```python
+# Create a database user. The response holds the new API key.
+user_api_key = client.users.db.create(user_id="custom-user")
+print(user_api_key)
+
+# Rotate the key. The response holds the replacement key.
+new_api_key = client.users.db.rotate_key(user_id="custom-user")
+print(new_api_key)
+```
+
+See [rotate a database user API key](https://docs.weaviate.io/weaviate/configuration/rbac/manage-users#rotate-user-api-key) in the docs.
+
+### Deactivate a user and revoke the key
+
+Deactivating a user is the switch you reach for when someone leaves or a service is retired. Weaviate rejects the key of a deactivated user with a `401` until you activate the user again. The user keeps its roles.
+
+When the key itself may be compromised, deactivate the user and choose to revoke the key as well. Activating the user is then not enough. You rotate the key to get a working one.
+
+### Set an API key expiration
+
+From v1.41, a database user's key can have an expiration time. After that time, requests with the key get a `401`. Setting or clearing an expiration needs an [Enterprise Edition license key](https://docs.weaviate.io/deploy/enterprise#activate-the-enterprise-edition).
+
+Here is how to set an expiration 30 days from now:
+
+```python
+from datetime import datetime, timedelta, timezone
+
+client.users.db.update_user_expiration(
+    user_id="custom-user",
+    user_expires_at=datetime.now(timezone.utc) + timedelta(days=30),
+)
+```
+
+Expiration doesn't change whether the user is active, and rotating the key keeps the expiration. That means a rotation can't quietly extend a key's lifetime. See [set a database user API key expiration](https://docs.weaviate.io/weaviate/configuration/rbac/manage-users#api-key-expiration) for setting it at creation and clearing it.
+
+### Find stale keys with the last-used time
+
+Weaviate tracks when each user last used its key and returns that time when you ask for it. A key that nobody uses is a good candidate for deactivation or deletion.
+
+## Audit logging
+
+With RBAC enabled, Weaviate logs every authorization decision. Each entry records the user, the action, the resource, whether the request was allowed or denied, and the source IP. You can switch the IP off if your policy requires it.
+
+User management calls (create, rotate, deactivate, activate and delete) go through the same authorization check, so each one shows up in that log as an authorization decision. See [authorization audit logging](https://docs.weaviate.io/deploy/configuration/logging#authorization-audit-logging) for the log format.
+
+## What is next
+
+We want to keep improving how Weaviate handles users and credentials, and the best input comes from the teams running it. If your security review raises a feature you would like to see, [open a feature request](https://github.com/weaviate/weaviate/issues) on GitHub and tell us about your use case. If you are an Enterprise or Weaviate Cloud customer, send it through the [support portal](https://support.weaviate.io/).
+
+## API key security checklist
+
+Use this list when you set up or review a Weaviate deployment:
+
+- **Use database users.** Create one for each application or person, so you can rotate, deactivate and expire each key on its own.
+- **Keep root for emergencies.** Use root users to set things up and recover, not for applications or daily work.
+- **Rotate regularly.** Rotate keys on a schedule, and right away if one might have leaked.
+- **Set expirations (Enterprise Edition, v1.41).** Give each key an end date, so a forgotten key stops working on its own.
+- **Review last-used times.** Look for keys nobody uses, and deactivate or delete them.
+
+import WhatsNext from "/_includes/what-next.mdx";
+
+<WhatsNext />
