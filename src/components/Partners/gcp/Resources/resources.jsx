@@ -1,42 +1,26 @@
-import React from 'react';
-import styles from './styles.module.scss';
-import * as Tabs from '@radix-ui/react-tabs';
-import { LinkButton } from '/src/theme/Buttons';
-import { ButtonContainer } from '../../../../theme/Buttons';
-import Image from 'react';
-import Link from '@docusaurus/Link';
+import React from "react";
+import PartnerResources from "/src/components/Partners/PartnerResources";
 
 export default function Resources() {
   return (
-    <div className={styles.resourceBg}>
-      <div className="container">
-        <div className={styles.header}>
-          <h2 className={styles.title}>More Resources</h2>
-          <p className={styles.subtitle}></p>
-        </div>
-        <div className={styles.latestModule}>
-          <Link to="https://www.prnewswire.com/news-releases/build-with-google-gemini-using-weaviates-native-integration-302014138.html">
-            <div className={styles.latestBox}>
-              <div className={`${styles.insideBox} ${styles.resource3}`}></div>
-              <div className={styles.textBox}>
-                <h3>Press Release</h3>
-                <p>
-                  Build with Google Gemini using Weaviate's native integration
-                </p>
-              </div>
-            </div>
-          </Link>
-          <Link to="https://weaviate.io/blog/announcing-palm-modules">
-            <div className={styles.latestBox}>
-              <div className={`${styles.insideBox} ${styles.resource1}`}></div>
-              <div className={styles.textBox}>
-                <h3>Blog post</h3>
-                <p>Try Google's newly announced PaLM API with Weaviate </p>
-              </div>
-            </div>
-          </Link>
-        </div>
-      </div>
-    </div>
+    <PartnerResources
+      title="More Resources"
+      subtitle=""
+      resources={[
+        {
+          to: "https://www.prnewswire.com/news-releases/build-with-google-gemini-using-weaviates-native-integration-302014138.html",
+          image: "/img/site/resources-gcp-3.png",
+          category: "Press Release",
+          description: "Build with Google Gemini using Weaviate's native integration",
+        },
+        {
+          to: "https://weaviate.io/blog/announcing-palm-modules",
+          image: "/img/site/resources-gcp-1.svg",
+          imageClassName: "tw-object-contain tw-p-8",
+          category: "Blog post",
+          description: "Try Google's newly announced PaLM API with Weaviate ",
+        },
+      ]}
+    />
   );
 }

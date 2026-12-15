@@ -1,30 +1,11 @@
-import React, { useState } from "react";
-import styles from "./styles.module.scss";
-import Link from "@docusaurus/Link";
+import React from "react";
+import PartnerFeaturesPricing from "/src/components/Partners/PartnerFeaturesPricing";
 
-export default function awsFoot() {
+export default function SnowflakeFooter() {
   return (
-    <div className={styles.partnerBG}>
-      <div className="container">
-        <div className={styles.intro}>
-          <h2>Features and Pricing</h2>
-          <p>
-            Contact support@weaviate.io to receive details about your
-            critical response SLA, the setup of support<br></br> channels
-            (Slack, email, and phone), and to receive optional complimentary
-            training from experts at Weaviate.
-          </p>
-
-          <div className={styles.buttons}>
-            <Link to="mailto:support@weaviate.io">
-              <div className={styles.buttonGradient}>Learn More</div>
-            </Link>
-            <Link to="/pricing">
-              <div className={styles.buttonOutline}>Pricing</div>
-            </Link>
-          </div>
-        </div>
-      </div>
-    </div>
+    <PartnerFeaturesPricing
+      contact="support@weaviate.io"
+      description="Contact support@weaviate.io to receive details about your critical response SLA, the setup of support channels (Slack, email, and phone), and to receive optional complimentary training from experts at Weaviate."
+    />
   );
 }
