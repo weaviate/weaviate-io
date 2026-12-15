@@ -25,30 +25,7 @@ A **namespace** is a container at the cluster level. It owns collections, aliase
 
 Take a user in the namespace `customer1` who creates a collection called `Movies`. The cluster stores it as `customer1:Movies`, but the user only ever sees `Movies`. A user in `customer2` can create their own `Movies` without a collision, and neither can list, query or reference the other's.
 
-```mermaid
-flowchart TB
-  A["User in customer1 sends: Movies"] --> NS1
-  B["User in customer2 sends: Movies"] --> NS2
-  subgraph Cluster["One Weaviate cluster"]
-    subgraph NS1["Namespace customer1"]
-      C1["customer1:Movies"]
-      U1["DB users, roles, aliases"]
-    end
-    subgraph NS2["Namespace customer2"]
-      C2["customer2:Movies"]
-      U2["DB users, roles, aliases"]
-    end
-  end
-  style A fill:#ffffff,stroke:#130C49,color:#130C49
-  style B fill:#ffffff,stroke:#130C49,color:#130C49
-  style Cluster fill:#ffffff,stroke:#130C49,color:#130C49
-  style NS1 fill:#ffffff,stroke:#B9C8DF,color:#130C49
-  style NS2 fill:#ffffff,stroke:#B9C8DF,color:#130C49
-  style C1 fill:#ffffff,stroke:#B9C8DF,color:#130C49
-  style U1 fill:#ffffff,stroke:#B9C8DF,color:#130C49
-  style C2 fill:#ffffff,stroke:#B9C8DF,color:#130C49
-  style U2 fill:#ffffff,stroke:#B9C8DF,color:#130C49
-```
+![Users in two customers, customer1 and customer2, each send a request for Movies to one Weaviate cluster. Each request lands in its own namespace, and each namespace has its own Movies collection, DB users, roles and aliases.](./img/namespaces.webp)
 
 That gives you two kinds of isolation. **Control-plane isolation**: each namespace has its own schema, users and roles, and listings never show another namespace. **Data isolation**: every shard of a namespace lives on that namespace's home nodes, and a cross-reference can't point into another namespace.
 
@@ -84,18 +61,7 @@ A [reranker](https://docs.weaviate.io/weaviate/concepts/reranking) is a second s
 
 The search query and the condition do different jobs. The search query picks the candidates. The condition judges them.
 
-```mermaid
-flowchart LR
-  Q["Search: refund not received"] --> S["Hybrid search picks 10 tickets"]
-  S --> D["Decision model checks: The customer is about to churn"]
-  D --> P["A probability from 0 to 1 per ticket"]
-  P --> O["Tickets sorted by probability"]
-  style Q fill:#ffffff,stroke:#130C49,color:#130C49
-  style S fill:#ffffff,stroke:#B9C8DF,color:#130C49
-  style D fill:#ffffff,stroke:#B9C8DF,color:#130C49
-  style P fill:#ffffff,stroke:#B9C8DF,color:#130C49
-  style O fill:#ffffff,stroke:#130C49,color:#130C49
-```
+![A search for refund not received runs a hybrid search that picks 10 tickets. A decision model checks each ticket against the condition that the customer is about to churn and returns a probability from 0 to 1. The tickets are then sorted by that probability.](./img/churn-pipeline.webp)
 
 Write the condition as a statement, not as search terms. "The review complains about the breakfast" works. "breakfast complaint" does not.
 
