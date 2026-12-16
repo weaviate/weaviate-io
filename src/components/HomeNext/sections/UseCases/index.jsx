@@ -158,7 +158,7 @@ export default function UseCases() {
             className="tw-mt-6 tw-max-w-4xl tw-text-[18px] tw-leading-8 tw-text-[#B9C8DE]"
             style={{ fontFamily: 'Inter, sans-serif' }}
           >
-            With over 20M open source downloads and thousands of customers,
+            With over 1B open source downloads and thousands of customers,
             Weaviate is a core piece of the stack for leading startups,
             scale-ups, and enterprises.
           </p>

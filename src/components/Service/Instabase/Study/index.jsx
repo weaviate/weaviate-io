@@ -87,7 +87,7 @@ export default function Study() {
               </li>
               <li>
                 <strong>Strong support:</strong> Weaviate has cultivated an
-                engaged, open source community with over 6M downloads and tens
+                engaged, open source community with over 1B downloads and tens
                 of thousands of organizations using the platform. Over 5K
                 developers have direct access to the experts and comprehensive
                 documentation they need to quickly problem solve as they build

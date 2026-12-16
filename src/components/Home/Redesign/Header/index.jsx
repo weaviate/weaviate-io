@@ -162,7 +162,7 @@ export default function HomepageHeader() {
         <div className="container">
           <div className={styles.bottomBar}>
             <h2 className={styles.text}>
-              With over 1M monthly downloads, our open source vector database is
+              With over 1B downloads, our open source vector database is
               a core piece of the AI-native stack for developers and enterprises
               alike.
             </h2>
