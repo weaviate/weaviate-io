@@ -1,6 +1,10 @@
 const siteRedirects = {
     redirects: [
         {
+            to: '/benchmarks/opensearch',
+            from: '/benchmarks/weaviate-vs-opensearch',
+        },
+        {
             to: '/enterprise',
             from: '/product/enterprise',
         },
