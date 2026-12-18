@@ -1,0 +1,10 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M36 0H12C5.37258 0 0 5.37258 0 12V36C0 42.6274 5.37258 48 12 48H36C42.6274 48 48 42.6274 48 36V12C48 5.37258 42.6274 0 36 0Z" fill="#111111"/>
+<mask id="stroke0_16032_9093" fill="white">
+<path d="M36 0H12C5.37258 0 0 5.37258 0 12V36C0 42.6274 5.37258 48 12 48H36C42.6274 48 48 42.6274 48 36V12C48 5.37258 42.6274 0 36 0Z"/>
+</mask>
+<path d="M12 0H36C42.6274 0 48 5.37258 48 12V36C48 42.6274 42.6274 48 36 48H12C5.37258 48 0 42.6274 0 36V12C0 5.37258 5.37258 0 12 0Z" stroke="#6E6B91" mask="url(#stroke0_16032_9093)"/>
+<path d="M32 17C32 18.6569 28.4183 20 24 20C19.5817 20 16 18.6569 16 17C16 15.3431 19.5817 14 24 14C28.4183 14 32 15.3431 32 17Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#DDEBF2"/>
+<path d="M16 17V31C16 32.7 19.6 34 24 34C28.4 34 32 32.7 32 31V17" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#DDEBF2"/>
+<path d="M16 24C16 25.7 19.6 27 24 27C28.4 27 32 25.7 32 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#DDEBF2"/>
+</svg>

@@ -17,12 +17,12 @@ const opensearch = {
     intro:
       "We replayed a large e-commerce platform's busiest production day against both engines: 100M objects, filtered vector search, and up to 6,738 updates per second. Same data, same traffic, minute for minute.",
     stats: [
-      { icon: "stat-refresh", value: "0.86 s", label: "p99 search while updating", title: "Your data changes all day", subtitle: "Prices, stock, reviews, user content" },
-      { icon: "stat-search", value: "31–43×", label: "faster p99 than OpenSearch", title: "Search stays fast during updates", subtitle: "Not just when the index is idle" },
-      { icon: "stat-gauge", value: "22×", label: "lower P99 latency at 100 threads", title: "Latency stays flat as queries pile up", subtitle: "Booking.com's own test, ~100M objects" },
-      { icon: "stat-timer", value: "0.021 s", label: "median, vs. 10.3 s", title: "Changes are searchable in milliseconds", subtitle: "New and updated items show up at once" },
-      { icon: "stat-database", value: "3.7 min", label: "to accept 100M objects", title: "Large loads and re-indexing are quick", subtitle: "Backfills, migrations, re-embedding" },
-      { icon: "stat-activity", value: "0 failed", label: "searches at 6,738 updates/s", title: "Spiky traffic doesn't break search", subtitle: "No write lockouts, 0 inserts rejected" },
+      { icon: "benchmark-icon-01", iconAvailable: true, value: "0.86 s", label: "p99 search while updating", title: "Your data changes all day", subtitle: "Prices, stock, reviews, user content" },
+      { icon: "benchmark-icon-02", iconAvailable: true, value: "31–43×", label: "faster p99 than OpenSearch", title: "Search stays fast during updates", subtitle: "Not just when the index is idle" },
+      { icon: "benchmark-icon-03", iconAvailable: true, value: "22×", label: "lower P99 latency at 100 threads", title: "Latency stays flat as queries pile up", subtitle: "Booking.com's own test, ~100M objects" },
+      { icon: "benchmark-icon-04", iconAvailable: true, value: "0.021 s", label: "median, vs. 10.3 s", title: "Changes are searchable in milliseconds", subtitle: "New and updated items show up at once" },
+      { icon: "benchmark-icon-05", iconAvailable: true, value: "3.7 min", label: "to accept 100M objects", title: "Large loads and re-indexing are quick", subtitle: "Backfills, migrations, re-embedding" },
+      { icon: "benchmark-icon-06", iconAvailable: true, value: "0 failed", label: "searches at 6,738 updates/s", title: "Spiky traffic doesn't break search", subtitle: "No write lockouts, 0 inserts rejected" },
     ],
     footnote:
       "Weaviate lab results, 26 Sep – 1 Oct 2026, vs. OpenSearch 3.7 configured like Amazon OpenSearch Service; concurrency result from Booking.com's published evaluation.",
@@ -85,7 +85,8 @@ const opensearch = {
             "The goal was not to identify the system with the best marketing numbers, but the one that behaves most reliably under our conditions.",
           name: "Başak Tuğçe Eskili",
           role: "Machine Learning Engineer | MLOps at Booking.com",
-          image: "testimonial-booking.jpg",
+          image: "booking-eng-benhmarks.png",
+          imageAvailable: true,
           linkLabel: 'Read the blog post: "How we selected the next vector database at Booking.com"',
           href: "",
         },

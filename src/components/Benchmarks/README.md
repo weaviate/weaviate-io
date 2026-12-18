@@ -19,4 +19,4 @@ Overview hero and principle copy marked with `introIsPlaceholder` or `copyIsPlac
 
 ## Assets
 
-Replace the named placeholders (`stat-*.svg` and `testimonial-booking.jpg`) with supplied assets in `/static/img/site/benchmarks/`. Set `iconAvailable` on an icon stat and `imageAvailable` on the testimonial to render each asset. The components resolve assets with `useBaseUrl`; decorative icons keep empty alt text and are hidden from assistive technology. Replace `BLOG_URL` and `CTA_URL` in the relevant data files with approved destinations.
+Hero stat icons use `benchmark-icon-01.svg` through `benchmark-icon-06.svg` in `/static/img/site/2026/`. The Booking.com testimonial uses `booking-eng-benhmarks.png` in the same directory. Set `iconAvailable` on icon stats and `imageAvailable` on the testimonial to render supplied assets. Components resolve assets with `useBaseUrl`; decorative icons keep empty alt text and are hidden from assistive technology. Replace any remaining placeholder URLs in the relevant data files with approved destinations.

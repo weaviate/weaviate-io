@@ -1,58 +1,92 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 
-export default function SectionNav({ items }) {
-  const [activeId, setActiveId] = useState(null);
+// Values read from the Figma frame.
+const ACTIVE_TEXT = "tw-text-[#F4F7FA]";
+const IDLE_TEXT = "tw-text-[#B9C8DE] hover:tw-text-[#F4F7FA]";
+const DIVIDER = "rgba(165,175,191,0.35)"; // 1px rule under the tabs, container width only
+const INDICATOR = "#5DE897"; // Weaviate green, 4px bar centred on the rule
 
-  useEffect(() => {
-    const targets = items.map(({ id }) => document.getElementById(id)).filter(Boolean);
-    if (!("IntersectionObserver" in window) || targets.length === 0) return undefined;
-    const intersecting = new Set();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) intersecting.add(entry.target);
-          else intersecting.delete(entry.target);
-        });
-        const visible = [...intersecting].sort(
-          (a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top,
-        );
-        setActiveId(visible[0]?.id ?? null);
-      },
-      { rootMargin: "-25% 0px -65% 0px", threshold: 0 },
-    );
-    targets.forEach((target) => observer.observe(target));
-    return () => observer.disconnect();
-  }, [items]);
+const KEY_STEP = {
+  ArrowRight: (i, n) => (i + 1) % n,
+  ArrowLeft: (i, n) => (i - 1 + n) % n,
+  Home: () => 0,
+  End: (_, n) => n - 1,
+};
 
-  function handleClick(event, id) {
-    const target = document.getElementById(id);
-    if (!target || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+export default function SectionNav({ items, activeId, onSelect }) {
+  function handleKeyDown(event, index) {
+    const step = KEY_STEP[event.key];
+    if (!step) return;
+
     event.preventDefault();
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
-    window.history.replaceState(null, "", `#${id}`);
+    const nextItem = items[step(index, items.length)];
+    event.currentTarget
+      .closest('[role="tablist"]')
+      ?.querySelector(`[data-tab-id="${nextItem.id}"]`)
+      ?.focus();
+    onSelect(nextItem.id);
   }
 
   return (
-    <nav
-      aria-label="Benchmark sections"
-      className="tw-sticky tw-z-10 tw-border-b tw-border-white/10 tw-bg-[#111111]"
-      style={{ top: "var(--ifm-navbar-height)" }}
-    >
-      <div className="container tw-overflow-x-auto">
-        <ul className="!tw-m-0 tw-flex tw-min-w-max tw-list-none tw-gap-7 !tw-p-0">
-          {items.map((item) => (
-            <li key={item.id}>
+    <nav aria-label="Benchmark sections" className="tw-bg-[#111111]">
+      {/* Bottom padding leaves room for the indicator, which hangs just below the rule. */}
+      <div className="container tw-overflow-x-auto tw-pb-[3px]">
+        <div
+          role="tablist"
+          aria-orientation="horizontal"
+          className="tw-flex tw-w-max tw-min-w-full tw-gap-12"
+          style={{ borderBottom: `1px solid ${DIVIDER}` }}
+        >
+          {items.map((item, index) => {
+            const selected = activeId === item.id;
+            return (
               <a
+                key={item.id}
+                id={`${item.id}-tab`}
                 href={`#${item.id}`}
-                onClick={(event) => handleClick(event, item.id)}
-                aria-current={activeId === item.id ? "location" : undefined}
-                className={`tw-inline-flex tw-min-h-14 tw-items-center tw-border-b-[3px] tw-py-3 tw-font-['Inter'] tw-text-sm tw-font-medium tw-no-underline tw-underline-offset-4 focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-2 ${activeId === item.id ? "tw-border-[#5DE897] tw-text-[#DDEBF2]" : "tw-border-transparent tw-text-[#B9C8DE] hover:tw-text-[#DDEBF2]"}`}
+                role="tab"
+                data-tab-id={item.id}
+                aria-selected={selected}
+                aria-controls={item.id}
+                tabIndex={selected ? 0 : -1}
+                onClick={(event) => {
+                  event.preventDefault();
+                  onSelect(item.id);
+                }}
+                onKeyDown={(event) => handleKeyDown(event, index)}
+                className={[
+                  "tw-relative tw-inline-flex tw-items-center tw-whitespace-nowrap tw-px-1 tw-pb-4 tw-pt-3",
+                  "tw-font-['Plus_Jakarta_Sans'] tw-text-lg tw-leading-none !tw-no-underline tw-transition-colors",
+                  "focus-visible:tw-rounded-sm focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-2 focus-visible:tw-outline-[#5DE897]",
+                  selected
+                    ? `tw-font-semibold ${ACTIVE_TEXT}`
+                    : `tw-font-normal ${IDLE_TEXT}`,
+                ].join(" ")}
               >
-                {item.navLabel}
+                {/* An invisible semibold copy reserves the bold width, so tabs don't shift when one becomes active. */}
+                <span className="tw-grid">
+                  <span className="tw-col-start-1 tw-row-start-1">
+                    {item.navLabel}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="tw-invisible tw-col-start-1 tw-row-start-1 tw-font-semibold"
+                  >
+                    {item.navLabel}
+                  </span>
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="tw-pointer-events-none tw-absolute tw-inset-x-0 tw-bottom-[-2.5px] tw-h-1 tw-transition-opacity"
+                  style={{
+                    backgroundColor: INDICATOR,
+                    opacity: selected ? 1 : 0,
+                  }}
+                />
               </a>
-            </li>
-          ))}
-        </ul>
+            );
+          })}
+        </div>
       </div>
     </nav>
   );

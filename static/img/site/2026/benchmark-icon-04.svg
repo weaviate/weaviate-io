@@ -1,0 +1,11 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M36 0H12C5.37258 0 0 5.37258 0 12V36C0 42.6274 5.37258 48 12 48H36C42.6274 48 48 42.6274 48 36V12C48 5.37258 42.6274 0 36 0Z" fill="#111111"/>
+<mask id="stroke0_16032_9086" fill="white">
+<path d="M36 0H12C5.37258 0 0 5.37258 0 12V36C0 42.6274 5.37258 48 12 48H36C42.6274 48 48 42.6274 48 36V12C48 5.37258 42.6274 0 36 0Z"/>
+</mask>
+<path d="M12 0H36C42.6274 0 48 5.37258 48 12V36C48 42.6274 42.6274 48 36 48H12C5.37258 48 0 42.6274 0 36V12C0 5.37258 5.37258 0 12 0Z" stroke="#6E6B91" mask="url(#stroke0_16032_9086)"/>
+<path d="M32 25.5C32 29.9183 28.4183 33.5 24 33.5C19.5817 33.5 16 29.9183 16 25.5C16 21.0817 19.5817 17.5 24 17.5C28.4183 17.5 32 21.0817 32 25.5Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#DDEBF2"/>
+<path d="M24 25.5V21.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#DDEBF2"/>
+<path d="M21.5 14.5H26.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#DDEBF2"/>
+<path d="M24 14.5V17.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#DDEBF2"/>
+</svg>
