@@ -1,14 +1,15 @@
 import React from "react";
+import useBaseUrl from "@docusaurus/useBaseUrl";
 
 const logos = [
-  "bunq-logo.svg",
-  "cisco.svg",
-  "stackoverflow-logo.svg",
-  "gsk.svg",
-  "redhat.svg",
-  "factset.svg",
-  "build-ltk-logo.svg",
-  "stack.svg",
+  { file: "bunq-logo.svg", name: "bunq" },
+  { file: "cisco.svg", name: "Cisco" },
+  { file: "stackoverflow-logo.svg", name: "Stack Overflow" },
+  { file: "gsk.svg", name: "GSK" },
+  { file: "redhat.svg", name: "Red Hat" },
+  { file: "factset.svg", name: "FactSet" },
+  { file: "build-ltk-logo.svg", name: "LTK" },
+  { file: "stack.svg", name: "StackAI" },
 ];
 
 const loopedLogos = [...logos, ...logos];
@@ -23,8 +24,8 @@ function LogoCard({ logo, mobile = false }) {
       }`}
     >
       <img
-        src={`/img/site/HP-logos/${logo}`}
-        alt={logo.replace(/[-_.]/g, " ").replace(/\bsvg\b|\bpng\b/gi, "")}
+        src={useBaseUrl(`/img/site/HP-logos/${logo.file}`)}
+        alt={logo.name}
         className={`tw-w-auto tw-max-w-full tw-object-contain tw-opacity-90 ${
           mobile ? "tw-max-h-6" : "tw-max-h-7"
         }`}
@@ -45,7 +46,11 @@ export default function TrustedBy() {
 
           <div className="trusted-logos-track-mobile tw-flex tw-w-max tw-gap-3">
             {loopedLogos.map((logo, index) => (
-              <LogoCard key={`mobile-${logo}-${index}`} logo={logo} mobile />
+              <LogoCard
+                key={`mobile-${logo.file}-${index}`}
+                logo={logo}
+                mobile
+              />
             ))}
           </div>
         </div>
@@ -57,7 +62,7 @@ export default function TrustedBy() {
 
           <div className="trusted-logos-track tw-flex tw-w-max tw-gap-4">
             {loopedLogos.map((logo, index) => (
-              <LogoCard key={`${logo}-${index}`} logo={logo} />
+              <LogoCard key={`${logo.file}-${index}`} logo={logo} />
             ))}
           </div>
         </div>
