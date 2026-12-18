@@ -1,5 +1,5 @@
 ---
-title: "Weaviate Podcast: 2026 Recap"
+title: "Weaviate Podcast 2026 Recap"
 slug: weaviate-podcast-2026-recap
 authors: [connor]
 date: 2026-12-17
@@ -225,3 +225,7 @@ The Search section described how late interaction lets an agent see which parts 
 The 2026 season came down to five themes: AI Databases, Agents, Search, AI Experiences, and Experiences for AI. In AI Databases, we argue that vectors are the primary data AI works with. We also saw databases specialized and even synthesized for a single workload, and agents that keep reorganizing a database between queries. In Agents, Recursive Language Models and Context Language Models handed task decomposition and context management to the model itself, and Scaling Discovery showed that forgetting keeps a long optimization run improving. In Search, late interaction shows tremendous promise for the future of vector search, four episodes followed reranking through its second and third stages, and search agents stepped outside the pipeline altogether. In AI Experiences, RAG reached industries such as commercial insurance and employee experience, the search experience continues to evolve, and user models such as Persimmon made new kinds of AI experiences possible. In Experiences for AI, agents emerged as the main users of databases and search engines, and both will need to be rethought for them.
 
 Thank you again to every guest and every listener. See you in 2027! 💚🎙️
+
+import WhatsNext from '/_includes/what-next.mdx'
+
+<WhatsNext />
