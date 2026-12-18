@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import Layout from "@theme/Layout";
 import useBaseUrl from "@docusaurus/useBaseUrl";
+import Link from "@docusaurus/Link";
 import { MetaSEO } from "/src/theme/MetaSEO";
 import Hero from "/src/components/ProductPageTemplate/Hero";
 
@@ -220,6 +221,17 @@ export default function ChromaMigrationPage() {
                   View on PyPI
                 </a>
               </div>
+              <p className="tw-mb-0 tw-mt-6 tw-text-[#B9C8DE]">
+                Migrating from another vector database, or planning a larger
+                move?{" "}
+                <Link
+                  to="/migrate"
+                  className="tw-text-[#43E2C5] tw-underline tw-underline-offset-4"
+                >
+                  See the Weaviate Migration Service
+                </Link>
+                .
+              </p>
             </div>
             <div className="tw-min-w-0 tw-rounded-2xl tw-border tw-border-white/10 tw-bg-[#1a1a1a] tw-p-6 md:tw-p-8">
               <h3 className="!tw-mb-4 tw-text-[#DDEBF2]">
