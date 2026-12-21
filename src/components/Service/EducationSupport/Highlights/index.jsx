@@ -56,7 +56,7 @@ export default function SafetyTypes() {
             <div className={styles.contentDiv}>
               <div className={`${styles.cardIcon} ${styles.icon06}`}></div>
               <p className={styles.textCardContent}>
-                Technical Success<br></br> Manager
+                Technical Account<br></br> Team (add-on)
               </p>
             </div>
           </div>
@@ -72,7 +72,7 @@ export default function SafetyTypes() {
             <div className={styles.contentDiv}>
               <div className={`${styles.cardIcon} ${styles.icon08}`}></div>
               <p className={styles.textCardContent}>
-                Professional or Business<br></br> Critical SLAs
+                Premium plan SLAs
               </p>
             </div>
           </div>

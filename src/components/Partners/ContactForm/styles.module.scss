@@ -1,188 +1,7 @@
-.contactBackground {
-  background: #111111;
-  padding: clamp(4rem, 8vw, 7rem) 0;
-}
-
-.contactContainer {
-  display: flex;
-  justify-content: center;
-}
-
-.contactSection {
-  position: relative;
-  overflow: hidden;
-  width: min(100%, 860px);
-  padding: clamp(2rem, 5vw, 4rem);
-  border-radius: 2rem;
-  background: linear-gradient(
-    180deg,
-    rgba(26, 26, 26, 0.98),
-    rgba(20, 20, 20, 0.98)
-  );
-
-  border: 1px solid rgba(255, 255, 255, 0.06);
-
-  box-shadow:
-    0 24px 80px rgba(0, 0, 0, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.03);
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-
-    background:
-      radial-gradient(
-        circle at top left,
-        rgba(0, 254, 107, 0.08),
-        transparent 34%
-      ),
-      linear-gradient(135deg, rgba(0, 254, 107, 0.03), rgba(0, 183, 226, 0.04));
-
-    pointer-events: none;
-  }
-
-  > * {
-    position: relative;
-    z-index: 1;
-  }
-
-  h2 {
-    color: #ddebf2 !important;
-    font-family: "Plus Jakarta Sans", sans-serif !important;
-    font-weight: 700 !important;
-    line-height: 110%;
-    letter-spacing: -0.05em;
-    margin: 0 0 1rem;
-  }
-
-  p {
-    color: #b9c8de !important;
-    font-family: Inter, sans-serif !important;
-    font-size: 1rem;
-    line-height: 170%;
-    margin: 0;
-  }
-}
-
-.tabs {
-  display: inline-flex;
-  align-items: center;
-  margin-bottom: 2rem;
-  padding: 6px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.tab {
-  min-height: 42px;
-  padding: 0 1.25rem;
-  border: none;
-  border-radius: 999px;
-  background: transparent;
-  color: #b9c8de;
-  cursor: pointer;
-  font-family: Inter, sans-serif;
-  font-size: 0.95rem;
-  font-weight: 700;
-  transition:
-    background 0.2s ease,
-    color 0.2s ease,
-    transform 0.2s ease;
-
-  &:hover {
-    color: #ddebf2;
-  }
-}
-
-.activeTab {
-  background: #e8eef5;
-  color: #111111 !important;
-}
-
-/* HubSpot basic wrapping */
-
-.contactSection :global(#hubspotForm) {
-  margin-top: 1rem;
-}
-
-.contactSection :global(iframe) {
-  width: 100% !important;
-}
-
-/* If HubSpot renders inline rather than iframe */
-
-.contactSection :global(.hs-form-field label),
-.contactSection :global(label) {
-  color: #b9c8de !important;
-  font-family: Inter, sans-serif !important;
-}
-
-.contactSection :global(.hs-richtext),
-.contactSection :global(.hs-richtext p),
-.contactSection :global(.legal-consent-container),
-.contactSection :global(.hs-error-msg) {
-  color: #b9c8de !important;
-}
-
-.contactSection :global(input),
-.contactSection :global(textarea),
-.contactSection :global(select) {
-  width: 100% !important;
-  min-height: 50px;
-  background: rgba(255, 255, 255, 0.03) !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  border-radius: 0.85rem !important;
-  color: #ddebf2 !important;
-  padding: 0.8rem 1rem !important;
-  font-family: Inter, sans-serif !important;
-}
-
-.contactSection :global(textarea) {
-  min-height: 130px;
-  resize: none;
-}
-
-.contactSection :global(.hs-button) {
-  min-height: 52px;
-  border: none !important;
-  border-radius: 0.85rem !important;
-  background: linear-gradient(90deg, #00fe6b 0%, #00b7e2 100%) !important;
-  color: #111111 !important;
-  font-family: Inter, sans-serif !important;
-  font-size: 1rem !important;
-  font-weight: 700 !important;
-  padding: 0 1.5rem !important;
-  transition:
-    transform 0.2s ease,
-    opacity 0.2s ease;
-
-  &:hover {
-    opacity: 0.94;
-    transform: translateY(-2px);
-  }
-}
-
-@media screen and (max-width: 640px) {
-  .tabs {
-    width: 100%;
-    display: grid;
-    grid-template-columns: 1fr;
-    border-radius: 1rem;
-  }
-
-  .tab {
-    width: 100%;
-    border-radius: 0.75rem;
-  }
-}
-
 .hubspotForm {
   margin-top: 1rem;
 }
 
-/* Scoped only to this component */
 .hubspotForm :global(label),
 .hubspotForm :global(label span),
 .hubspotForm :global(.hs-form-field label),
@@ -190,9 +9,18 @@
 .hubspotForm :global(.hs-field-desc),
 .hubspotForm :global(.legal-consent-container),
 .hubspotForm :global(.legal-consent-container span),
-.hubspotForm :global(.legal-consent-container p) {
+.hubspotForm :global(.legal-consent-container p),
+.hubspotForm :global(.hs-form .hs-form-radio-display span),
+.hubspotForm :global(.hs-form .hs-form-required),
+.hubspotForm :global([data-hs-forms-root="true"] span) {
   color: #b9c8de !important;
   font-family: Inter, sans-serif !important;
+}
+
+.hubspotForm :global(.hs-richtext),
+.hubspotForm :global(.hs-richtext p),
+.hubspotForm :global(.hs-error-msg) {
+  color: #b9c8de !important;
 }
 
 .hubspotForm :global(input),
@@ -223,17 +51,12 @@
   font-size: 1rem !important;
   font-weight: 700 !important;
   padding: 0 1.5rem !important;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
 }
 
-.hubspotForm :global(.hs-form label span),
-.hubspotForm :global(.hs-form .hs-form-field label span),
-.hubspotForm :global(.hs-form .hs-form-radio-display span),
-.hubspotForm :global(.hs-form .hs-field-desc),
-.hubspotForm :global(.hs-form .hs-form-required) {
-  color: #b9c8de !important;
-  font-family: Inter, sans-serif !important;
-}
-
-.hubspotForm :global([data-hs-forms-root="true"] span) {
-  color: #b9c8de !important;
+.hubspotForm :global(.hs-button:hover) {
+  opacity: 0.94;
+  transform: translateY(-2px);
 }

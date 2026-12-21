@@ -13,7 +13,7 @@
   },
   {
     "question": "How is Weaviate priced?",
-    "answer": "Weaviate is open source and can be used free of charge. When you are ready to move to production and want to use a managed service, we offer the ability to have us manage everything for you in the Weaviate Cloud or to have us manage Weaviate for you in your VPC. We also offer support contracts for open source users."
+    "answer": "Open-source Weaviate is free to self-host. Weaviate Cloud has a Free plan, a pay-as-you-go Flex plan from $45 per month, and a prepaid Premium plan on Shared Cloud or Dedicated Cloud. See the pricing page at weaviate.io/pricing for details."
   },
   {
     "question": "Is the open source Weaviate the same as that used on Weaviate Cloud?",
@@ -37,7 +37,7 @@
   },
   {
     "question": "How does Multi-tenancy work in Weaviate?",
-    "answer": "If you want to use a single Weaviate cluster to store data that is segregated from other data in the cluster, use multi-tenancy. When multi-tenancy is enabled, Weaviate uses partition shards to store each tenant's data.\n\n Sharding has several benefits: \n - Data isolation \n - Fast, efficient querying\n- Easy and robust setup and clean up\n\nMulti-tenancy is especially useful when you want to store data for multiple customers, or when you want to store data for multiple projects."
+    "answer": "If you want to use a single Weaviate database to store data that is segregated from other data in the database, use multi-tenancy. When multi-tenancy is enabled, Weaviate uses partition shards to store each tenant's data.\n\n Sharding has several benefits: \n - Data isolation \n - Fast, efficient querying\n- Easy and robust setup and clean up\n\nMulti-tenancy is especially useful when you want to store data for multiple customers, or when you want to store data for multiple projects."
   },
   {
     "question": "Which indexing algorithm does Weaviate use?",

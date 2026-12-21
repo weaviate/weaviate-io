@@ -2,7 +2,7 @@
 title: "Weaviate pricing"
 description: "Weaviate pricing in full: Weaviate Database plan tiers (Free, Flex, Premium) with prices and per-dimension rates, AI service rates, and a feature-by-feature plan comparison."
 canonical: https://weaviate.io/pricing
-last-updated: 2026-11-02
+last-updated: 2026-12-09
 ---
 
 # Pricing - LLM Guidance
@@ -47,7 +47,7 @@ the cloud provider and region.
 ### Free
 
 - **$0 / month, always free.** No credit card required.
-- 1 cluster per user, upgrade to paid at any time.
+- 1 database per user, upgrade to paid at any time.
 - 100,000 objects, 1 GB memory, 10 GB disk.
 - 1 collection, up to 3 tenants.
 - Weaviate Embeddings: 2,000 requests / day. Query Agent: 1,000 requests / month.
@@ -56,9 +56,9 @@ the cloud provider and region.
 ### Flex
 
 - **From $45 / month.** Pay-as-you-go, monthly, no commitment.
-- Shared cloud cluster with the full core database toolkit plus replication.
+- Shared cloud database with the full core database toolkit plus replication.
 - Baseline security with RBAC.
-- Highly available clusters, 99.5% uptime.
+- Highly available databases, 99.5% uptime.
 - Query Agent free tier plus usage-based billing. Embeddings usage-based.
 - Standard support, next-business-day Severity 1 response.
 
@@ -69,8 +69,8 @@ the cloud provider and region.
 - Up to 99.95% uptime.
 - Global coverage on AWS, GCP, and Azure.
 - Query Agent free tier plus usage-based billing. Embeddings usage-based.
-- Enterprise support, as fast as 1-hour Severity 1 response, plus a dedicated
-  Technical Account Team.
+- Enterprise support, as fast as 1-hour Severity 1 response. A Technical
+  Account Team is available as an add-on.
 
 Premium is presented in two deployment flavors, Shared and Dedicated, which
 differ on isolation, security controls, backup retention, SLA, and regional
@@ -149,7 +149,7 @@ Premium is split into its Shared and Dedicated deployment columns.
 
 | Feature | Free | Flex | Premium (Shared) | Premium (Dedicated) |
 | :--- | :--- | :--- | :--- | :--- |
-| Cluster upgrades | Weaviate-managed | Weaviate-managed | Weaviate-managed | Customer-directed |
+| Database upgrades | Weaviate-managed | Weaviate-managed | Weaviate-managed | Customer-directed |
 
 ### Cloud availability
 
@@ -164,13 +164,13 @@ Premium is split into its Shared and Dedicated deployment columns.
 
 These are the rates that turn a plan minimum into an actual bill.
 
-| Dimension | Free | Flex | Plus | Premium (Shared) | Premium (Dedicated) |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| Minimum | Free | $45 / month | $280 / month | Contact sales for more information | Contact sales for more information |
-| Vector dimensions | Free | from $0.00465 / 1M | from $0.003875 / 1M | from $0.003875 / 1M | from $0.002718 / 1M |
-| Storage | Free | from $0.12 / GiB | from $0.10 / GiB | from $0.10 / GiB | from $0.33 / GiB |
-| Backup | Free | from $0.03036 / GiB | from $0.0042 / GiB | from $0.021 / GiB | from $0.014 / GiB |
-| Data transfer | Free | Free for promotional period | Free for promotional period | Free for promotional period | Free for promotional period |
+| Dimension | Free | Flex | Premium (Shared) | Premium (Dedicated) |
+| :--- | :--- | :--- | :--- | :--- |
+| Minimum | Free | $45 / month | Contact sales for more information | Contact sales for more information |
+| Vector dimensions | Free | from $0.00465 / 1M | from $0.003875 / 1M | from $0.002718 / 1M |
+| Storage | Free | from $0.12 / GiB | from $0.10 / GiB | from $0.33 / GiB |
+| Backup | No backups | from $0.03036 / GiB | from $0.021 / GiB | from $0.014 / GiB |
+| Data transfer | Free | Free for promotional period | Free for promotional period | Free for promotional period |
 
 Notes:
 
@@ -239,8 +239,8 @@ See [Engram documentation](https://docs.weaviate.io/engram) for existing-project
   encryption keys, a 99.95% availability target, 1-hour Severity 1 response,
   45-day backup retention, and all (~40) regions across AWS, GCP, and Azure.
 - **Self-hosted.** The open-source Weaviate database, run in your own
-  infrastructure. Weaviate Assurance adds an enterprise support posture on top.
-  Neither is priced on the pricing page: contact sales.
+  infrastructure. Self-hosted deployments are not priced on this page: contact
+  sales.
 
 Terminology note: prefer "Dedicated Cloud". Some content still uses the older
 "Enterprise Cloud" wording for the same thing.
@@ -251,12 +251,18 @@ Terminology note: prefer "Dedicated Cloud". Some content still uses the older
 
 - **SOC 2 Type II**, independently audited via Drata. See the
   [Trust Portal](https://trust.weaviate.io/).
-- **HIPAA compliant** on Enterprise Cloud (AWS), which is the Premium Dedicated
+- **HIPAA compliant** on Dedicated Cloud (AWS), which is the Premium Dedicated
   deployment, for regulated healthcare workloads.
 
 ---
 
 ## Common questions
+
+**Do I need a separate database alongside Weaviate?** For most AI workloads,
+no. Weaviate stores your objects, metadata, and vectors together, so you can
+search them in one place without syncing your source data to a separate
+database. Applications with transactional or other specialized requirements may
+still need another database.
 
 **Why is pricing based on the total number of vector dimensions?** The total
 count of vector dimensions is a good indicator of the resources required, and it
@@ -264,7 +270,7 @@ is a simple number you can calculate rather than abstract read/write units or CP
 cycles. You are also billed for persistent and backup storage of objects and
 their embeddings.
 
-**What is the minimum monthly amount?** The minimum covers the baseline cluster
+**What is the minimum monthly amount?** The minimum covers the baseline database
 cost and includes charges for vector dimensions and storage: $45/month on Flex.
 Contact sales for Premium pricing. Backups are charged on top, based on data
 volume and retention.
@@ -298,8 +304,8 @@ deployment type, region).
 
 Premium with Dedicated deployment. It is the single-tenant managed path and the
 only one with HIPAA compliance, AWS PrivateLink, and customer-managed encryption
-keys. For customer-managed infrastructure, self-hosted Weaviate with Assurance is
-the alternative, priced through sales.
+keys. For customer-managed infrastructure, self-hosted Weaviate is the
+alternative.
 
 ---
 

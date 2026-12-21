@@ -9,7 +9,7 @@ export default function Study() {
           <section>
             <h2>Summary</h2>
             <p>
-              Weaviate operates isolated, dedicated clusters for its customers.
+              Weaviate operates isolated, dedicated databases for its customers.
               Each environment needs enough storage headroom for changing
               workloads, but unused capacity can accumulate and EBS volumes
               cannot natively shrink. Datafy now automatically rightsizes
@@ -29,8 +29,8 @@ export default function Study() {
               relevant Weaviate infrastructure was approximately 35%.
             </p>
             <p>
-              Manually reviewing and adjusting storage across dedicated clusters
-              did not scale. And because those clusters run live customer AI
+              Manually reviewing and adjusting storage across dedicated databases
+              did not scale. And because those databases run live customer AI
               services, any solution had to protect production reliability while
               avoiding additional operational burden.
             </p>

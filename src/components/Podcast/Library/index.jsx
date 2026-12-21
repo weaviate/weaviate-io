@@ -1,9 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import podcasts from '/data/podcasts.json';
 import styles from './styles.module.scss';
+import ConsentIframe from '@site/src/components/ConsentIframe';
 
 const ytWatchUrl = (id) => `https://www.youtube.com/watch?v=${id}`;
-const ytEmbedUrl = (id) => `https://www.youtube.com/embed/${id}`;
+const ytEmbedUrl = (id) => `https://www.youtube-nocookie.com/embed/${id}`;
 
 function parsePodcastDate(dateStr) {
   const parts = String(dateStr || '')
@@ -122,7 +123,11 @@ export default function PodcastLibrary() {
 
               <div className={styles.playerFrame}>
                 {selected?.youtube ? (
-                  <iframe
+                  // YouTube sets cookies as soon as the frame loads, so the frame is
+                  // only rendered after the visitor allows marketing cookies.
+                  <ConsentIframe
+                    category="marketing"
+                    placeholder="Allow marketing cookies to watch this video"
                     key={selected.youtube}
                     src={ytEmbedUrl(selected.youtube)}
                     title={selected.title}

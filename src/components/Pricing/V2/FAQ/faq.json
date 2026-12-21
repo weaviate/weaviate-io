@@ -1,7 +1,7 @@
 [
   {
     "question": "What pricing dimensions are affected by the minimum amount?",
-    "answer": "The minimum monthly amount covers the baseline cluster cost and includes charges for both <b>Vector Dimensions</b> and <b>Storage</b>. These are the primary usage dimensions that count toward your minimum spend. <b>Backups</b> are charged on top of the minimum amount based on data volume and retention."
+    "answer": "The minimum monthly amount covers the baseline database cost and includes charges for both <b>Vector Dimensions</b> and <b>Storage</b>. These are the primary usage dimensions that count toward your minimum spend. <b>Backups</b> are charged on top of the minimum amount based on data volume and retention."
   },
   {
     "question": "Can I move tenants to different storage tiers?",
@@ -17,7 +17,7 @@
   },
   {
     "question": "How can I determine the total number of vector dimensions?",
-    "answer": "The number of vector dimensions is calculated by multiplying the number of objects by the vector dimensionality of each index. This value is further multiplied by the replication factor to account for data replicas, as all clusters are highly available with replicas."
+    "answer": "The number of vector dimensions is calculated by multiplying the number of objects by the vector dimensionality of each index. This value is further multiplied by the replication factor to account for data replicas, as all databases are highly available with replicas."
   },
   {
     "question": "What are the differences between 'Accuracy' and 'Cost'?",

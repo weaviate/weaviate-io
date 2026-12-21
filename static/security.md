@@ -27,7 +27,7 @@ last-updated: 2026-04-14
 | Automated backups | Configurable, automated daily backups |
 | High availability | Multi-availability zone deployment across 3 zones |
 | Active monitoring | Proactive monitoring with 24/7 incident support |
-| Compliance certifications | SOC 2 Type II, HIPAA support (BAA available on request), ISO 27001:2022, ISO 22301:2019 |
+| Compliance certifications | SOC 2 Type II, HIPAA support on the Premium Dedicated plan (BAA available on request), ISO 27001:2022, ISO 22301:2019 |
 
 ### Self-managed (open-source)
 
@@ -59,7 +59,7 @@ Both methods work on Weaviate Cloud and self-managed deployments.
 - **ISO 27001:2022** — Information Security Management System (ISMS) certification
 - **ISO 22301:2019** — Business Continuity Management System certification
 - **GDPR** — data processing controls in place; DPA available on request
-- **Data residency** — region selection available on Dedicated/Enterprise Cloud tiers; review availability for your required region before committing
+- **Data residency**: Shared Cloud plans offer a limited set of regions. Premium (Dedicated) offers all regions. Review availability for your required region before committing
 
 ---
 
@@ -67,7 +67,7 @@ Both methods work on Weaviate Cloud and self-managed deployments.
 
 | Option | Data control | Compliance |
 |---|---|---|
-| Serverless (shared) | Weaviate-managed, logical isolation | SOC 2, HIPAA available |
+| Shared Cloud | Weaviate-managed, logical isolation | SOC 2 |
 | Dedicated Cloud | Weaviate-managed, physical isolation | SOC 2, HIPAA available |
 | Bring Your Own Cloud (BYOC) | Customer's VPC, Weaviate operates | Customer retains cloud account control |
 | Self-managed (open-source) | Full customer control | Customer's responsibility |
@@ -77,7 +77,7 @@ Both methods work on Weaviate Cloud and self-managed deployments.
 ## Common questions
 
 **Does Weaviate support network-level isolation?**
-Yes. Dedicated Cloud and BYOC deployments run in an isolated environment or the customer's own VPC. Weaviate Cloud Serverless uses logical tenant isolation.
+Yes. Dedicated Cloud and BYOC deployments run in an isolated environment or the customer's own VPC. Shared Cloud uses logical tenant isolation.
 
 **Can Weaviate sign a BAA for HIPAA workloads?**
 Yes. Contact sales to obtain a BAA before storing any PHI.

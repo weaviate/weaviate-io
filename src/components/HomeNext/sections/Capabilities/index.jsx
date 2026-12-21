@@ -5,7 +5,7 @@ const capabilityCards = [
   {
     title: 'Vector Database',
     description:
-      'Store, index, and search high-dimensional vectors at any scale. The foundation for search, RAG, and agents.',
+      'Store your objects, metadata and vectors side by side, then search them together. No sync to a separate database needed.',
     icon: '/img/site/2026/vector-database-icon.svg',
     to: '/platform',
     gradient:

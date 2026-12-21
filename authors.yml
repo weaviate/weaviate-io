@@ -102,6 +102,11 @@ jola:
   title: Product Designer
   url: https://www.linkedin.com/in/jolanta-marczewska/
   image_url: /img/people/icon/jola.jpeg
+jose:
+  name: Jose Luis Franco
+  title: Lead QA Engineer
+  url: https://www.linkedin.com/in/joseluisfrancoarza/
+  image_url: /img/people/icon/jose.jpg
 laura:
   name: Laura Ham
   title: Developer Advocate
@@ -170,7 +175,7 @@ zain:
 john:
   name: John Trengrove
   title: Head of Applied Research
-  url: https://github.com/trengrj
+  url: https://www.linkedin.com/in/trengrj/
   image_url: /img/people/icon/john.jpg
 shukri:
   name: Mohd Shukri Hasan

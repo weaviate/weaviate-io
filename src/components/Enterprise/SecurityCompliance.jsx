@@ -12,6 +12,15 @@ const cards = [
     },
   },
   {
+    badge: "ISO",
+    title: "ISO 27001 certified",
+    text: "See our",
+    link: {
+      href: "https://trust.weaviate.io/",
+      label: "Trust Portal.",
+    },
+  },
+  {
     badge: "HIPAA",
     title: "HIPAA compliant",
     text: "Available on Dedicated Cloud (AWS) for regulated healthcare workloads.",

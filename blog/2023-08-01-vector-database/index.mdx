@@ -4,7 +4,7 @@ slug: what-is-a-vector-database
 authors: [leonie, zain]
 date: 2023-08-01
 last_update:
-  date: 2026-09-10
+  date: 2026-12-02
 image: ./img/hero.png
 hide_table_of_contents: true
 tags: ["concepts"]
@@ -23,7 +23,7 @@ faq:
   - question: "Do you need a vector database for RAG?"
     answer: "Not always. Small or static RAG applications can use an in-memory index or a database that already supports vector search. A vector database becomes useful when retrieval must support frequent updates, metadata filters, multiple users or tenants, low latency, high availability, or large datasets."
   - question: "Can a traditional database store vectors?"
-    answer: "Yes. Many relational, document, and search databases now support vector columns and similarity indexes. The right choice depends on how central vector retrieval is to the application and on requirements such as scale, filtering, hybrid search, operations, security, and cost."
+    answer: "Yes. Many general-purpose databases now offer vector columns and similarity indexes. Keeping vector search in an existing database can simplify operations and consistency. A purpose-built system may offer deeper retrieval features or more predictable performance when vector search is the primary workload. Using a dedicated vector database doesn't have to mean running two systems. Weaviate stores objects and vectors together, so your AI data can live in one place. Some applications still keep a transactional database for other workloads."
 ---
 
 import Tabs from "@theme/Tabs";
@@ -36,6 +36,10 @@ import TSCode from "!!raw-loader!/_includes/code/automated-testing.ts";
 
 A vector database is a data system designed to store, index, and query vector embeddings. It retrieves objects whose vectors are closest to a query vector, enabling similarity search over text, images, audio, video, and other data.
 
+:::info Weaviate stores data and vectors together
+In Weaviate, objects are stored with their properties, metadata, and vectors. This means Weaviate can be the primary store for your AI data, not just a search index.
+:::
+
 Vector databases have become a core retrieval technology for applications that need to search text, images, audio, video, and other data by meaning or similarity. They are widely used in semantic and hybrid search, recommendations, [**retrieval augmented generation (RAG)**](/blog/introduction-to-rag), and agentic systems that retrieve private or changing knowledge.
 
 That demand is increasingly visible in production AI systems. [Menlo Ventures' 2024 enterprise AI report](https://menlovc.com/wp-content/uploads/2025/11/menlo_ventures_enterprise_ai_report-2024.pdf) found that RAG appeared in 51% of the production workloads it studied, up from 31% the previous year. Vector databases are not required for every RAG system, but they are a common way to make the retrieval layer fast, filterable, and continuously updatable.
@@ -47,6 +51,8 @@ This article explains core concepts such as [vector embeddings](/blog/vector-emb
 ## What is a Vector Database?
 
 Production vector databases typically combine vector search with the original objects or references to them, metadata filters, updates, access controls, replication, and operational tooling. Many also provide keyword and hybrid search. Teams use these capabilities to retrieve context for RAG, power recommendations, and build search experiences that understand meaning rather than relying only on exact terms.
+
+Under the hood, Weaviate organizes objects into collections and shards. Each shard stores the objects together with the keyword and vector indexes used to search them.
 
 ![Definition](img/definition.png)
 
@@ -190,7 +196,7 @@ A production vector database usually coordinates several components: object stor
 Below you can see an example of the [Weaviate vector database architecture](https://docs.weaviate.io/weaviate/concepts#weaviate-architecture).
 ![Database architecture](img/database_architecture.png)
 
-In Weaviate, data is organized into collections and shards that can be distributed and replicated across nodes. Each shard coordinates object, inverted, and vector storage. Features such as multi-tenancy provide isolation between tenants, while replication and backups support production resilience. The exact architecture differs across vector database products, so evaluate operational characteristics alongside benchmark results.
+In Weaviate, collections and shards can be distributed and replicated across nodes. Features such as multi-tenancy provide isolation between tenants, while replication and backups support production resilience. The exact architecture differs across vector database products, so evaluate operational characteristics alongside benchmark results.
 
 :::info Security and access control
 Production vector search should be protected like any other data service, especially when it contains private documents or user-specific context. Weaviate supports API key and OIDC authentication, and role-based access control (RBAC) has been generally available since `v1.29`. RBAC includes predefined roles and custom roles with granular permissions for resources such as collections, tenants, objects, backups, and cluster operations. For production deployments, disable anonymous access and grant people and applications only the permissions they require.
@@ -266,6 +272,8 @@ Many vector databases store embeddings alongside source objects and metadata. So
 
 Many SQL, NoSQL, and search databases now provide vector data types and ANN indexes. They can be a good fit when vectors must stay close to existing transactional data, governance, and operations. A purpose-built vector database may be preferable when vector and hybrid retrieval are central to the workload or when the application needs specialized indexing, filtering, multi-tenancy, compression, or distributed scaling. Test representative data and queries rather than assuming one category is always faster.
 
+A dedicated vector database only means running two systems if your source data stays elsewhere. Weaviate stores objects and vectors together, so for AI data it can be the single system.
+
 ### Vector Database vs. Vector Indexing Library​
 
 [Vector indexing libraries](https://weaviate.io/blog/vector-library-vs-vector-database) provide algorithms and data structures for nearest-neighbor search. Depending on the library, indexes may run in memory or persist to disk, and some support updates. What they generally do not provide as a complete package is database operations such as authorization, replication, backups, multi-tenancy, metadata management, and managed scaling.
@@ -311,6 +319,8 @@ Not always. Small or static RAG applications can use an in-memory index or vecto
 ### Can a traditional database store vectors?
 
 Yes. Many general-purpose databases now offer vector columns and similarity indexes. Keeping vector search in an existing database can simplify operations and consistency. A purpose-built system may offer deeper retrieval features or more predictable performance when vector search is the primary workload.
+
+Using a dedicated vector database doesn't have to mean running two systems. Weaviate stores objects and vectors together, so your AI data can live in one place. Some applications still keep a transactional database for other workloads.
 
 ## Summary​
 

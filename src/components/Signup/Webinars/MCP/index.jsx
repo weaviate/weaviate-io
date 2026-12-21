@@ -1,5 +1,6 @@
 import React from "react";
 import styles from "./styles.module.scss";
+import ConsentIframe from "@site/src/components/ConsentIframe";
 
 const VIDEO_ID = "VZjicnVSfVs";
 
@@ -25,7 +26,11 @@ export default function WebinarOnDemand() {
 
           <section className={styles.video} aria-label="Webinar recording">
             <div className={styles.videoFrame}>
-              <iframe
+              {/* YouTube sets cookies as soon as the frame loads, so the frame is
+                  only rendered after the visitor allows marketing cookies. */}
+              <ConsentIframe
+                category="marketing"
+                placeholder="Allow marketing cookies to watch this video"
                 src={`https://www.youtube-nocookie.com/embed/${VIDEO_ID}`}
                 title="Inside Weaviate's MCP Ecosystem"
                 allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"

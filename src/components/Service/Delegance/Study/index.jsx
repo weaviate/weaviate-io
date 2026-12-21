@@ -59,7 +59,7 @@ export default function Study() {
             <ul className={styles.whyWeaviate}>
               <li>
                 <strong>Self-serve signup:</strong> Ledbetter could stand up a
-                cluster on a startup budget without navigating a sales process.
+                database on a startup budget without navigating a sales process.
               </li>
               <li>
                 <strong>Headless-first workflow:</strong> He could do everything

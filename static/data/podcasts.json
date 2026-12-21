@@ -1,5 +1,29 @@
 [
   {
+    "title": "Context Language Models with Rulin Shao - Weaviate Podcast #153",
+    "description": "Rulin Shao joins the Weaviate Podcast to discuss Context Language Models (CLMs), a bitter lesson for context management in which the language model takes direct control over its own context!",
+    "youtube": "q9xhY2zrBdo",
+    "date": "26-12-13",
+    "cover_image": "/img/podcasts/podcast-153.jpg",
+    "is_use_case": false
+  },
+  {
+    "title": "BiltzRank and Jev with Collin Prather - Weaviate Podcast #152",
+    "description": "Collin Prather joins the Weaviate Podcast to discuss BiltzRank and Jev, two innovative approaches in the field of information retrieval and recommendation systems.",
+    "youtube": "ynIpF0spHxo",
+    "date": "26-12-10",
+    "cover_image": "/img/podcasts/podcast-152.jpg",
+    "is_use_case": false
+  },
+  {
+    "title": "Relational Vector Databases w/ Abolfazl Asudeh, Mohsen Dehghankar, Mahdi Erfanian - Weaviate Podcast #151",
+    "description": "Abolfazl Asudeh, Mohsen Dehghankar, and Mahdi Erfanian from the University of Illinois Chicago join the Weaviate Podcast to discuss their paper, Relational Vector Databases (RVecDB), which brings the idea of a schema into the vector embedding itself!",
+    "youtube": "0eo4znZNkbs",
+    "date": "26-12-07",
+    "cover_image": "/img/podcasts/podcast-151.jpg",
+    "is_use_case": false
+  },
+  {
     "title": "ZeroEntropy with Ghita Houir Alami - Weaviate Podcast #150",
     "description": "Ghita Houir Alami, Co-Founder of ZeroEntropy and now leading Model Research at Notion, joins the Weaviate Podcast to discuss training rerankers, calibrated relevance, and where search models fit in the age of agents.",
     "youtube": "mQgYPtctNG8",

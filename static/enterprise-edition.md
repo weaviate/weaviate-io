@@ -2,7 +2,7 @@
 title: "30-day Weaviate Enterprise Edition trial"
 description: "Try Weaviate Enterprise Edition for 30 days on your own infrastructure. Request a trial license key for your self-hosted deployment."
 canonical: https://weaviate.io/enterprise-edition
-last-updated: 2026-10-30
+last-updated: 2026-12-09
 ---
 
 # Try Weaviate Enterprise Edition for 30 days
@@ -11,7 +11,6 @@ last-updated: 2026-10-30
 
 - Request a trial license key valid for 30 days for your self-hosted deployment.
 - Weaviate Enterprise Edition adds features for teams running Weaviate on their own infrastructure at scale.
-- Enterprise Edition is included with Weaviate Assurance, Weaviate's enterprise subscription for self-hosted teams.
 - Community Edition and Enterprise Edition use the same Docker image and binary. A license key selects the edition when Weaviate starts; without a key, it runs Community Edition.
 - On Weaviate v1.40 or later, activate Enterprise Edition by requesting a license key and restarting Weaviate with the key, then configure the features you want to use. No separate image or binary is needed.
 - License keys apply to self-hosted deployments. Weaviate Cloud customers do not need a license key.
@@ -32,13 +31,11 @@ Weaviate is open source. Enterprise Edition provides additional features for lar
 ## Deployment and subscription scope
 
 - **Self-hosted Weaviate:** Enterprise Edition license keys are used to activate the edition on customer-managed infrastructure.
-- **Weaviate Assurance:** Enterprise Edition is included with Assurance, Weaviate's enterprise subscription for self-hosted teams.
 - **Weaviate Cloud:** Cloud customers do not need a license key; the license-key process is for self-hosted deployments.
 
 ## Further information
 
 - [Enterprise Edition documentation](https://docs.weaviate.io/deploy/enterprise#frequently-asked-questions) — activation, environment variables, and the current feature list.
-- [Weaviate Assurance](https://weaviate.io/product/assurance) — enterprise subscription and support for self-hosted Weaviate.
 - [Request your 30-day Enterprise Edition trial](https://weaviate.io/enterprise-edition) — request a self-hosted trial license key.
 
 ## Features to evaluate
@@ -49,7 +46,7 @@ Available from Weaviate v1.40: Shard Self-Recovery, Namespaces, and deduplicated
 
 ### Who is the trial for?
 
-Teams evaluating Enterprise Edition on their own infrastructure. Enterprise Edition is included with Weaviate Assurance, our enterprise subscription for self-hosted teams.
+Teams evaluating Enterprise Edition on their own infrastructure.
 
 ### Is this a Weaviate Cloud trial?
 

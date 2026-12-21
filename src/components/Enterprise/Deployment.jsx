@@ -10,7 +10,7 @@ const cards = [
     points: [
       "Isolated, dedicated instance for security and consistency",
       "Up to 99.95% uptime on AWS, GCP & Azure",
-      "Dedicated Success Manager and 24/7 monitoring",
+      "24/7 monitoring, with a Technical Account Team as an add-on",
     ],
     link: "/deployment/dedicated",
     cta: "Explore Dedicated Cloud",
@@ -24,23 +24,10 @@ const cards = [
     points: [
       "Zero infrastructure to operate",
       "Scales from prototype to production",
-      "Available on Flex, Plus, and Premium plans",
+      "Available on Flex and Premium plans",
     ],
     link: "/deployment/shared",
     cta: "Explore Shared Cloud",
-  },
-  {
-    eyebrow: "Maximum control",
-    title: "Self-Hosted + Assurance",
-    description:
-      "Run open-source Weaviate in your own environment and back it with Weaviate Assurance: enterprise SLAs and a direct line to our core engineering team.",
-    points: [
-      "Full control over infrastructure and data residency",
-      "24×7 incident response with 1-hour P1 SLA",
-      "Proactive upgrade and lifecycle guidance",
-    ],
-    link: "/product/assurance",
-    cta: "Explore Weaviate Assurance",
   },
 ];
 
@@ -63,7 +50,7 @@ export default function DeploymentOptions() {
           </p>
         </div>
 
-        <div className="tw-grid tw-gap-6 lg:tw-grid-cols-3">
+        <div className="tw-grid tw-gap-6 lg:tw-grid-cols-2">
           {cards.map((card) => (
             <article
               key={card.title}

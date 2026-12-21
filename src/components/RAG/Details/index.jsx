@@ -11,26 +11,24 @@ export default function Details() {
         <div className={styles.header}>
           <h2>RAG with Weaviate</h2>
           <p>
-            Retrieval Augmented Generation (RAG) incorporates external knowledge
-            into a Large Language Model (LLM) to improve the accuracy of
-            AI-generated content. Weaviate's design caters specifically to the
-            demands of vector data, enabling unparalleled scalability and
-            performance. This scalability is key in RAG applications, where the
-            volume of data and the need for rapid retrieval is significant.
-            Weaviate maintains high performance at scale, ensuring that the LLMs
-            are always fed with the most relevant and timely data.
+            Retrieval Augmented Generation (RAG) uses your own data to ground
+            AI-generated content. Weaviate stores your documents, metadata, and
+            vectors together, so you can retrieve relevant context for an LLM
+            without syncing documents from a separate database. Vector and
+            hybrid search, metadata filtering, and scalable infrastructure help
+            you scale RAG applications as your data grows.
           </p>
         </div>
         <div className={styles.typeContainer}>
           <div className={styles.typeBox}>
             <div className={styles.typeIcon}>
               <div className={styles.homeIcon}></div>
-              <h2>Keep data safe within your own environment</h2>
+              <h2>Choose where to run Weaviate</h2>
             </div>
             <div className={styles.typeText}>
               <p>
-                Weaviate can be self-hosted, or we can host and manage it for
-                you within your own VPC environment.
+                Self-host Weaviate in your own environment, or use Weaviate
+                Cloud for a fully managed deployment.
               </p>
             </div>
           </div>

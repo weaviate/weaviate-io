@@ -27,8 +27,9 @@ export default function Details() {
             </div>
             <div className={styles.typeText}>
               <p>
-                Extract value from any data modality, including documents,
-                images, audio files, and videos.
+                Store documents, images, audio, and video alongside their
+                vectors. Combine keyword search on text properties with vector
+                search over the same objects, in one query.
               </p>
             </div>
           </div>

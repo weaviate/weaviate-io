@@ -1,5 +1,6 @@
 import React from 'react';
 import styles from './styles.module.scss';
+import ConsentIframe from '@site/src/components/ConsentIframe';
 
 export default function Video() {
   return (
@@ -16,15 +17,19 @@ export default function Video() {
         <div className={styles.techContainer}>
           <br></br>
 
-          <iframe
+          {/* YouTube sets cookies as soon as the frame loads, so the frame is
+              only rendered after the visitor allows marketing cookies. */}
+          <ConsentIframe
+            category="marketing"
+            placeholder="Allow marketing cookies to watch this video"
             width="720"
             height="400"
-            src="https://www.youtube.com/embed/NObCyVszHdo"
+            src="https://www.youtube-nocookie.com/embed/NObCyVszHdo"
             title="YouTube video player"
-            frameborder="0"
+            frameBorder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; controls"
-            allowfullscreen
-          ></iframe>
+            allowFullScreen
+          />
         </div>
       </div>
     </div>

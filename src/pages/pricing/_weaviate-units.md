@@ -15,7 +15,7 @@ Each Weaviate Unit represents **$1 USD in value**.
 
 WUs provide a consistent and unified way to measure and bill usage across Weaviate’s ecosystem:
 
-- **Weaviate Cloud** – costs associated with Shared and Dedicated clusters  
+- **Weaviate Cloud** – costs associated with Shared and Dedicated databases
 - **Embedding Service** – generating text, image, or multimodal embeddings  
 - **Query Agent** – executing Ask and Search queries  
 - **Education** – access to Weaviate Academy and training resources  
@@ -67,7 +67,7 @@ Organizations on prepaid plans can view purchased, used, and remaining WUs in:
 
 ### **2. Usage and Deduction**
 
-- As clusters run or queries execute, WU usage is tracked  
+- As databases run or queries execute, WU usage is tracked
 - Monthly deductions occur automatically from credit balances  
 
 ### **3. Overage**

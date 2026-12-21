@@ -1,6 +1,6 @@
 ---
 title: "DocsBot case study"
-description: "How DocsBot scaled to 50,000+ isolated tenants in a single Weaviate cluster and answered 6.1 million customer questions in a year with one founder."
+description: "How DocsBot scaled to 50,000+ isolated tenants in a single Weaviate database and answered 6.1 million customer questions in a year with one founder."
 canonical: https://weaviate.io/case-studies/docsbot
 last-updated: 2026-08-13
 ---
@@ -10,7 +10,7 @@ last-updated: 2026-08-13
 ## TL;DR
 - DocsBot turns a company's documentation into a custom AI support chatbot using retrieval-augmented generation (RAG).
 - Solo founder Aaron Edwards needed strict per-customer data isolation across tens of thousands of small indexes, without an infrastructure team.
-- Weaviate Cloud's multi-tenancy handled 50,000+ tenants in a single cluster.
+- Weaviate Cloud's multi-tenancy handled 50,000+ tenants in a single database.
 - DocsBot answered more than 6.1 million customer questions in a year on this stack.
 
 ## The challenge
@@ -33,7 +33,7 @@ DocsBot handles document ingestion, chunking, and embedding generation, then sto
 ## Results
 
 - 6.1 million+ customer questions answered in a year.
-- 50,000+ tenants in a single Weaviate cluster.
+- 50,000+ tenants in a single Weaviate database.
 - A solo founder freed from database operations to work on the product.
 
 ## What is multi-tenancy?

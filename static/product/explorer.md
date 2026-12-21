@@ -14,7 +14,7 @@ last-updated: 2026-08-12
 - Use a Weaviate client library or API for repeatable application logic, automated testing, or production queries.
 
 ## What Explorer is
-Explorer provides an interactive interface for developers and non-technical users to examine object data within a collection on a Weaviate Cloud cluster. It is intended for direct exploration and validation rather than application-side query implementation.
+Explorer provides an interactive interface for developers and non-technical users to examine object data within a collection on a Weaviate Cloud database. It is intended for direct exploration and validation rather than application-side query implementation.
 
 ## When to use
 - Inspect whether imported objects and properties appear as expected.
@@ -30,12 +30,12 @@ Explorer provides an interactive interface for developers and non-technical user
 
 ## Requirements
 - A Weaviate Cloud account.
-- Access to the relevant cluster and collection.
+- Access to the relevant database and collection.
 - Permission to view or query the required data.
 
 ## How to start
 1. Open the Weaviate Cloud Console.
-2. Select the relevant cluster.
+2. Select the relevant database.
 3. Open Explorer.
 4. Choose a collection and inspect or search its objects.
 5. Move validated query behaviour into application code when it needs to be reused.

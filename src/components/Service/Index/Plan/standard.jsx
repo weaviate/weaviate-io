@@ -7,7 +7,7 @@ export default function PricingStandard() {
     <div className={styles.boxContainer}>
       <Link className={styles.box} to="/deployment/shared">
         <div className={styles.title}>
-          <h3>Serverless Cloud</h3>
+          <h3>Shared Cloud</h3>
         </div>
         <div className={styles.price}>
           <p>We manage everything for you in the Weaviate Cloud.</p>
@@ -16,15 +16,15 @@ export default function PricingStandard() {
         <div className={styles.features}>
           <li>
             <div className={styles.checkIcon}></div>
-            <span>Serverless SaaS deployment</span>
+            <span>Managed SaaS on shared infrastructure</span>
           </li>
           <li>
             <div className={styles.checkIcon}></div>
-            <span>Based on # vectors and objects stored</span>
+            <span>Based on vector dimensions, storage, and backups</span>
           </li>
           <li>
             <div className={styles.checkIcon}></div>
-            <span>Pay-as-you-go, on consumption</span>
+            <span>Pay-as-you-go on Flex, prepaid on Premium</span>
           </li>
         </div>
         <br />

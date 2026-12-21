@@ -6,6 +6,21 @@
   --paraFont: "Inter";
 }
 
+.page {
+  --case-page: #0b0e15;
+  --case-surface: #11141c;
+  --case-surface-raised: #161b25;
+  --case-border: rgba(255, 255, 255, 0.07);
+  --case-border-hover: rgba(255, 255, 255, 0.14);
+  --case-heading: #ecf4f8;
+  --case-title: #ddebf2;
+  --case-body: #b6bed0;
+  --case-muted: #8b95ad;
+  --case-accent: #6be38c;
+  --case-gradient: linear-gradient(223deg, #43e2c5, #70ee62);
+  background: var(--case-page) !important;
+}
+
 .headerSecurity {
   background: #ededed;
 
@@ -2023,10 +2038,6 @@
   height: 100%;
 
   border-radius: 0.625rem;
-  background-color: #f7f9fd !important;
-  background-image: none !important;
-  box-shadow: 0 3px 5px 0 rgba(79, 150, 172, 0.1);
-  border: 1px solid rgba(19, 12, 73, 0.08);
   text-decoration: none;
   position: relative;
   min-height: 14rem;
@@ -2117,129 +2128,201 @@
 
 .headerSecurity {
   background:
-    radial-gradient(circle at top, rgba(67, 226, 197, 0.06), transparent 34%),
-    #eef2f7;
+    radial-gradient(circle at 15% 20%, rgba(168, 139, 250, 0.08), transparent 35%),
+    radial-gradient(circle at 85% 45%, rgba(67, 226, 197, 0.06), transparent 35%),
+    radial-gradient(circle at 25% 80%, rgba(107, 227, 140, 0.06), transparent 35%),
+    var(--case-page);
+  color: var(--case-body);
 }
 
-.row .bentoSmall {
-  border-radius: 1.25rem;
-  overflow: hidden;
-  border: 1px solid rgba(19, 12, 73, 0.08);
-  box-shadow: 0 18px 48px rgba(19, 12, 73, 0.12);
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    border-color 0.25s ease;
-}
-
-.row .bentoSmall:hover {
-  transform: translateY(-4px);
-  border-color: rgba(67, 226, 197, 0.3);
-  box-shadow: 0 24px 70px rgba(19, 12, 73, 0.18);
-}
-
-/* controlled colour pass */
-.row .bentoSmall.BS01,
-.row .bentoSmall.BS04,
-.row .bentoSmall.BS08 {
-  background:
-    radial-gradient(
-      circle at top left,
-      rgba(107, 227, 140, 0.18),
-      transparent 48%
-    ),
-    #baf4c8;
-}
-
-.row .bentoSmall.BS02,
-.row .bentoSmall.BS09,
-.row .bentoSmall.BS15 {
-  background:
-    radial-gradient(
-      circle at top left,
-      rgba(168, 139, 250, 0.2),
-      transparent 48%
-    ),
-    #cfc7f4;
-}
-
-.row .bentoSmall.BS03,
-.row .bentoSmall.BS10 {
-  background:
-    radial-gradient(
-      circle at top left,
-      rgba(67, 226, 197, 0.18),
-      transparent 48%
-    ),
-    #b8ecf5;
-}
-
-.row .bentoSmall.BS05,
-.row .bentoSmall.BS13,
-.row .bentoSmall.BS14 {
-  background:
-    radial-gradient(
-      circle at top left,
-      rgba(67, 226, 197, 0.12),
-      transparent 48%
-    ),
-    #130c49;
-}
-
-.row .bentoSmall.BS06 {
-  background:
-    radial-gradient(
-      circle at top left,
-      rgba(107, 227, 140, 0.22),
-      transparent 48%
-    ),
-    #6be38c;
-}
-
-.row .bentoSmall.BS07,
-.row .bentoSmall.BS11,
-.row .bentoSmall.BS12 {
-  background: linear-gradient(180deg, #ffffff, #eef3f8);
-}
-
-/* typography safety */
-.row .bentoSmall .bentoText h3 {
+.box h2 {
+  color: var(--case-heading);
   letter-spacing: -0.03em;
-}
-
-.row .bentoSmall.BS05 .bentoText h3,
-.row .bentoSmall.BS13 .bentoText h3,
-.row .bentoSmall.BS14 .bentoText h3 {
-  color: #ecf4f8;
-}
-
-/* stop CTA floating through title */
-.buttons {
-  z-index: 2;
-}
-
-.csLink {
-  color: #130c49;
-  text-decoration: none;
-}
-
-.csLight {
-  color: #43e2c5;
-}
-
-.csLink:hover,
-.csLight:hover {
-  color: #43e2c5 !important;
 }
 
 .searchInput {
   border-radius: 0.75rem;
+  border-color: rgba(255, 255, 255, 0.1);
+  background: var(--case-surface);
+  color: var(--case-heading);
+
+  &::placeholder {
+    color: var(--case-muted);
+    opacity: 1;
+  }
+
+  &:focus {
+    border-color: var(--case-accent);
+    box-shadow: 0 0 0 3px rgba(107, 227, 140, 0.2);
+  }
+}
+
+.clearBtn,
+.tagPill {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: var(--case-body);
 }
 
 .tagPill {
   font-size: 0.8rem;
 }
 
-.row .bentoSmall:hover {
-  transform: translateY(-3px);
+.clearBtn:hover,
+.tagPill:hover,
+.tagPillActive {
+  background: rgba(107, 227, 140, 0.12);
+  border-color: var(--case-accent);
+  color: var(--case-accent);
+}
+
+.row .bentoSmall[class],
+.filteredCard {
+  --card-glow: rgba(67, 226, 197, 0.16);
+  --card-base: var(--case-surface);
+  border: 1px solid var(--case-border);
+  border-radius: 0.625rem;
+  background: radial-gradient(circle at 0% 0%, var(--card-glow), transparent 55%), var(--card-base);
+  box-shadow: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.row .bentoSmall.BS01,
+.row .bentoSmall.BS04,
+.row .bentoSmall.BS06,
+.row .bentoSmall.BS08,
+.filteredCard.BS01,
+.filteredCard.BS04,
+.filteredCard.BS06,
+.filteredCard.BS08 {
+  --card-glow: rgba(107, 227, 140, 0.18);
+}
+
+.row .bentoSmall.BS02,
+.row .bentoSmall.BS09,
+.row .bentoSmall.BS15,
+.row .bentoSmall.BS17,
+.row .bentoSmall.BS18,
+.filteredCard.BS02,
+.filteredCard.BS09,
+.filteredCard.BS15,
+.filteredCard.BS17,
+.filteredCard.BS18 {
+  --card-glow: rgba(168, 139, 250, 0.22);
+}
+
+.row .bentoSmall.BS05,
+.row .bentoSmall.BS13,
+.row .bentoSmall.BS14,
+.filteredCard.BS05,
+.filteredCard.BS13,
+.filteredCard.BS14 {
+  --card-base: #130c49;
+}
+
+.row .bentoSmall.BS16,
+.filteredCard.BS16 {
+  --card-base: #130c49;
+  background: linear-gradient(120deg, #130c49 0%, #1e3563 52%, #130c49 145%);
+}
+
+.row .bentoSmall:hover,
+.filteredCard:hover {
+  transform: translateY(-2px);
+  border-color: var(--case-border-hover);
+  box-shadow: 0 10px 32px var(--card-glow);
+  --card-base: var(--case-surface-raised);
+}
+
+.row .bentoSmall[class] .bentoText h3,
+.filteredTitle {
+  color: var(--case-title);
+  letter-spacing: -0.03em;
+}
+
+.row .bentoSmall .bentoLogo {
+  filter: brightness(0) invert(1);
+  opacity: 0.9;
+}
+
+.row .bentoSmall .logoLight {
+  filter: none;
+}
+
+.row .bentoSmall.BS02 .bentoLogo {
+  background-image: url("/img/site/HP-logos/build_logo_Kapa_AI.svg");
+}
+
+.row .bentoSmall.BS04 .bentoLogo {
+  background-image: url("/img/site/finster-logo-white.svg");
+}
+
+.row .bentoSmall.BS08 .bentoLogo {
+  background-image: url("/img/site/stackai-logo-white.svg");
+}
+
+.buttons {
+  z-index: 2;
+}
+
+.csLink,
+.csLight,
+.csLink:hover,
+.csLight:hover,
+.filteredCta {
+  color: var(--case-accent) !important;
+  text-decoration: none;
+}
+
+.csLink::after,
+.filteredCta::after {
+  content: " →";
+  display: inline-block;
+  white-space: pre;
+  transition: transform 0.25s ease;
+}
+
+.bentoSmall:hover .csLink::after,
+.filteredCard:hover .filteredCta::after {
+  transform: translateX(3px);
+}
+
+.filteredTag {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--case-body);
+}
+
+.noResults {
+  color: var(--case-body);
+}
+
+.bento06 {
+  background: radial-gradient(circle at 0% 0%, rgba(67, 226, 197, 0.16), transparent 55%), var(--case-surface);
+  border: 1px solid var(--case-border);
+  border-radius: 0.625rem;
+
+  .bentoText h3 {
+    color: var(--case-heading);
+    letter-spacing: -0.03em;
+  }
+}
+
+.buttonContainer .buttonDark {
+  background: var(--case-gradient);
+  color: #0b0e15;
+}
+
+.buttonContainer .buttonLight {
+  background: var(--case-surface-raised);
+  border-color: var(--case-border-hover);
+  color: var(--case-heading);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row .bentoSmall:hover,
+  .filteredCard:hover,
+  .bentoSmall:hover .csLink::after,
+  .filteredCard:hover .filteredCta::after {
+    transform: none;
+  }
 }

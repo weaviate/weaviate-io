@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import Link from '@docusaurus/Link';
 import styles from './styles.module.scss';
+import ConsentIframe from '@site/src/components/ConsentIframe';
 
 export default function ContactForm() {
   useEffect(() => {
@@ -30,7 +31,7 @@ export default function ContactForm() {
         {/* Newsletter top bar */}
         <div className={styles.newsletterBar}>
           <h3>Stay updated and subscribe to our newsletter</h3>
-          <iframe
+          <ConsentIframe
             src="https://embeds.beehiiv.com/15b21ebd-decd-433b-ada8-2d405e345f2e?slim=true"
             data-test-id="beehiiv-embed"
             frameBorder="0"
@@ -42,7 +43,8 @@ export default function ContactForm() {
               height: '53px',
               backgroundColor: 'transparent',
             }}
-          ></iframe>
+            placeholder="Allow preference cookies to show the newsletter signup form"
+          />
         </div>
 
         {/* Main contact area */}

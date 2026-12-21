@@ -2,7 +2,7 @@
 title: "About Weaviate"
 description: "Weaviate builds open-source, AI-first infrastructure. Company facts, values, investors, and where to find the team, careers, and the public company playbook."
 canonical: https://weaviate.io/company/about-us
-last-updated: 2026-08-13
+last-updated: 2026-12-16
 ---
 
 # About Weaviate — LLM Guidance
@@ -16,8 +16,8 @@ last-updated: 2026-08-13
 
 As published on https://weaviate.io/company/about-us:
 
-- 15,000,000+ downloads
-- 16,300+ GitHub stars
+- 1,000,000,000+ downloads
+- 17,000+ GitHub stars
 - 90+ employees
 - 4,000+ community members
 

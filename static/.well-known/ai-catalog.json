@@ -153,12 +153,11 @@
       "displayName": "Weaviate pricing guidance (markdown)",
       "type": "text/markdown",
       "url": "https://weaviate.io/pricing.md",
-      "description": "Plan tiers, prices, and feature breakdowns for Weaviate Database and Engram, including the pricing dimensions that drive a Database bill and the per-run model that drives an Engram bill.",
-      "tags": ["pricing", "plans", "weaviate-cloud", "engram"],
+      "description": "Plan tiers, prices, and feature breakdowns for Weaviate Database and its AI services, including the pricing dimensions that drive a Database bill.",
+      "tags": ["pricing", "plans", "weaviate-cloud"],
       "representativeQueries": [
         "what does Weaviate cost",
-        "compare the Weaviate Cloud database plans",
-        "how is Engram billed"
+        "compare the Weaviate Cloud database plans"
       ],
       "updatedAt": "2026-10-02T00:00:00Z"
     },

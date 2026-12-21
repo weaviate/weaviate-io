@@ -6,7 +6,7 @@ const devItems = [
     icon: "/img/site/2026/database-code-icon-01.svg",
     title: "Set up a collection",
     description:
-      "Import data from any source. Define the schema and configure your collection.",
+      "Import data from any source, define your schema, and Weaviate stores it with its vectors.",
   },
   {
     icon: "/img/site/2026/database-code-icon-02.svg",
@@ -57,7 +57,7 @@ export default function DeveloperExperience() {
                 color: "#DDEBF2",
               }}
             >
-              Spin up a cluster, point it at your data, and go
+              Spin up a database, store your data in it, and go
             </h2>
 
             <p

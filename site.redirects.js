@@ -237,15 +237,11 @@ const siteRedirects = {
         },
         {
             to: '/product/explorer',
-            from: '/workbench/explorer',
+            from: ['/workbench/explorer', '/workbench/query', '/product/query'],
         },
         {
             to: '/product/personalization-agent',
             from: '/workbench/personalization-agent',
-        },
-        {
-            to: '/product/query',
-            from: '/workbench/query',
         },
         {
             to: '/product/query-agent',

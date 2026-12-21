@@ -12,7 +12,7 @@ const navItems = [
     iconActive: "/img/site/2026/Quickstart.svg",
     iconPressed: "/img/site/2026/Quickstart-3.svg",
     description:
-      "Use SDKs for Python, Go, TypeScript, or JavaScript, or connect to GraphQL or REST APIs.",
+      "Use SDKs for Python, Go, TypeScript, or JavaScript, or connect to REST APIs.",
   },
   {
     id: "agent-skills",
@@ -236,9 +236,9 @@ function DeploymentPanel() {
   const sharedCloud = [
     "Fully-managed SaaS on shared infrastructure",
     "Automatic scalability based on vector memory",
-    "Simple one-click cluster management",
+    "Simple one-click database management",
     "Consumption-based pricing (vector dimensions, storage, backups)",
-    "Available across five cloud regions",
+    "Available across seven cloud regions",
     "99.5% - 99.9% uptime SLA",
   ];
 
@@ -246,8 +246,8 @@ function DeploymentPanel() {
     "Dedicated instance with isolated infrastructure",
     "Enhanced security and compliance (SOC II, HIPAA)",
     "Predictable performance with dedicated resources",
-    "99.9% - 99.95% uptime SLA",
-    "Dedicated Success Manager included",
+    "99.95% uptime SLA",
+    "Technical Account Team available as an add-on",
     "24/7 professional support",
   ];
 
@@ -585,7 +585,7 @@ export default function DeveloperExperience() {
           className="tw-mt-5 tw-max-w-4xl tw-text-[18px] tw-leading-8 tw-text-[#B9C8DE]"
           style={{ fontFamily: "Inter, sans-serif" }}
         >
-          Spin up a cluster, point it at your data, and go. Weaviate can take
+          Spin up a database, store your data in it, and go. Weaviate can take
           care of embeddings, ranking, and auto-scaling so you can ship
           features, not infrastructure.
         </p>

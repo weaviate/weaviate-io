@@ -1,57 +1,38 @@
-import React from 'react';
-import { ButtonContainer } from '../../../../theme/Buttons';
-import styles from './styles.module.scss';
-import { LinkButton } from '/src/theme/Buttons';
-import Link from '@docusaurus/Link';
+import React from "react";
+import BenefitCards from "/src/components/ProductPageTemplate/BenefitCards";
 
-export default function enterpriseSupport() {
+export default function EnterpriseSupport() {
   return (
-    <div className={styles.benefits}>
-      <div className="container">
-        <div className={styles.header}>
-          <h2>
-            End-to-end vector search and<br></br> generative AI apps, faster
-          </h2>
-          <p>
-            Weaviate is an open source database that's purpose-built for AI.
-            Weaviate cloud service is natively built on Google Cloud and scales
-            using Google Kubernetes Engine. Integrations with Google AI
-            Workbench and Vertex AI, including the latest Foundation Models like
-            Gemini Pro and Ultra LLMs, help developers build and deploy
-            production-ready generative AI applications with less hassle.
-          </p>
-        </div>
-        <div className={styles.features}>
-          <div className={styles.box}>
-            <div className={styles.icon1}></div>
-            <h4 className={styles.title}>AI architecture</h4>
-
-            <p className={styles.subTitle}>
-              Sub-second semantic search performance and ability to scale to
-              handle billions of vectors and millions of tenants.
-            </p>
-          </div>
-          <div className={styles.box}>
-            <div className={styles.icon2}> </div>
-            <h4 className={styles.title}>Modular integration framework</h4>
-
-            <p className={styles.subTitle}>
-              Natively integrate with Gemini Pro and Ultra, PaLM, Vertex AI, and
-              model providers like Cohere, OpenAI, Hugging Face, and more. Or,
-              use custom models.
-            </p>
-          </div>
-          <div className={styles.box}>
-            <div className={styles.icon3}> </div>
-            <h4 className={styles.title}>Secure deployment on GCP</h4>
-
-            <p className={`${styles.subTitle} ${styles.text3} `}>
-              Weaviate is available in the GCP marketplace and allows one-click
-              container based scalable deployment inside the customers’ tenant.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
+    <BenefitCards
+      heading="End-to-end vector search and generative AI apps, faster"
+      intro="Weaviate is an open source database that's purpose-built for AI. Weaviate cloud service is natively built on Google Cloud and scales using Google Kubernetes Engine. Integrations with Google AI Workbench and Vertex AI, including the latest Foundation Models like Gemini Pro and Ultra LLMs, help developers build and deploy production-ready generative AI applications with less hassle."
+      cardGridClassName="md:tw-grid-cols-2 lg:tw-grid-cols-3"
+      cards={[
+        {
+          title: "AI architecture",
+          description:
+            "Sub-second semantic search performance and ability to scale to handle billions of vectors and millions of tenants.",
+          icon: "/img/site/aws-feature-1.svg",
+          iconClassName: "tw-sepia",
+          iconPanel: true,
+        },
+        {
+          title: "Modular integration framework",
+          description:
+            "Natively integrate with Gemini Pro and Ultra, PaLM, Vertex AI, and model providers like Cohere, OpenAI, Hugging Face, and more. Or, use custom models.",
+          icon: "/img/site/aws-feature-2.svg",
+          iconClassName: "tw-sepia",
+          iconPanel: true,
+        },
+        {
+          title: "Secure deployment on GCP",
+          description:
+            "Weaviate is available in the GCP marketplace and allows one-click container based scalable deployment inside the customers’ tenant.",
+          icon: "/img/site/gcp-features.svg",
+          iconClassName: "tw-sepia",
+          iconPanel: true,
+        },
+      ]}
+    />
   );
 }

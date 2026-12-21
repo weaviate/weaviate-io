@@ -80,11 +80,6 @@
     "photo": "Jeronimo.jpg"
   },
   {
-    "name": "Jobi George",
-    "location": { "lat": 37.3392, "lng": -121.8873 },
-    "photo": "jobi.jpg"
-  },
-  {
     "name": "John Trengrove",
     "location": { "lat": -27.4708, "lng": 153.0261 },
     "photo": "john.jpg"

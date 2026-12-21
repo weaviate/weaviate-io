@@ -1,58 +1,38 @@
-import React from 'react';
-import { ButtonContainer } from '../../../../theme/Buttons';
-import styles from './styles.module.scss';
-import { LinkButton } from '/src/theme/Buttons';
-import Link from '@docusaurus/Link';
+import React from "react";
+import BenefitCards from "/src/components/ProductPageTemplate/BenefitCards";
 
-export default function enterpriseSupport() {
+export default function EnterpriseSupport() {
   return (
-    <div className={styles.benefits}>
-      <div className="container">
-        <div className={styles.header}>
-          <h2>Build intuitive AI applications with less risk</h2>
-          <p>
-            Weaviate is an open source AI database that's used to power modern
-            AI use cases like semantic and multimodal search and retrieval
-            augmented generation (RAG). Integration with Snowflake’s platform
-            helps enterprises leverage the power of GenAI while ensuring data
-            privacy.
-          </p>
-        </div>
-        <div className={styles.features}>
-          <div className={styles.box}>
-            <div className={styles.icon1}></div>
-            <h4 className={styles.title}>
-              Run Weaviate in Snowpark Container Services (SPCS)
-            </h4>
-
-            <p className={styles.subTitle}>
-              Ensure all data operations, including embeddings and vector
-              searches, remain within your secure environment.
-            </p>
-          </div>
-          <div className={styles.box}>
-            <div className={styles.icon2}> </div>
-            <h4 className={styles.title}>Connect your data with LLMs safely</h4>
-
-            <p className={styles.subTitle}>
-              Augment Large Language Models (LLMs) with your own data. Deliver
-              reliable answers using built-in modules for Cohere, OpenAI, and
-              more.
-            </p>
-          </div>
-          <div className={styles.box}>
-            <div className={styles.icon3}> </div>
-            <h4 className={styles.title}>
-              Build end-to-end applications faster
-            </h4>
-
-            <p className={styles.subTitle}>
-              Develop Python apps faster by integrating Weaviate and Streamlit.
-              Create interactive interfaces using your data and ML models.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
+    <BenefitCards
+      heading="Build intuitive AI applications with less risk"
+      intro="Weaviate is an open source AI database that's used to power modern AI use cases like semantic and multimodal search and retrieval augmented generation (RAG). Integration with Snowflake’s platform helps enterprises leverage the power of GenAI while ensuring data privacy."
+      cardGridClassName="md:tw-grid-cols-2 lg:tw-grid-cols-3"
+      cards={[
+        {
+          title: "Run Weaviate in Snowpark Container Services (SPCS)",
+          description:
+            "Ensure all data operations, including embeddings and vector searches, remain within your secure environment.",
+          icon: "/img/site/sf-icon-01.svg",
+          iconClassName: "tw-sepia",
+          iconPanel: true,
+        },
+        {
+          title: "Connect your data with LLMs safely",
+          description:
+            "Augment Large Language Models (LLMs) with your own data. Deliver reliable answers using built-in modules for Cohere, OpenAI, and more.",
+          icon: "/img/site/sf-icon-02.svg",
+          iconClassName: "tw-sepia",
+          iconPanel: true,
+        },
+        {
+          title: "Build end-to-end applications faster",
+          description:
+            "Develop Python apps faster by integrating Weaviate and Streamlit. Create interactive interfaces using your data and ML models.",
+          icon: "/img/site/sf-icon-03.svg",
+          iconClassName: "tw-sepia",
+          iconPanel: true,
+        },
+      ]}
+    />
   );
 }

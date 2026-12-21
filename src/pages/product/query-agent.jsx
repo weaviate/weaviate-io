@@ -68,7 +68,7 @@ const steps = [
   {
     title: "Connect your collections",
     description:
-      "Point the Query Agent at the collections in your Weaviate Cloud cluster",
+      "Point the Query Agent at the collections in your Weaviate Cloud database",
     icon: "/img/site/2026/choose.svg",
   },
   {

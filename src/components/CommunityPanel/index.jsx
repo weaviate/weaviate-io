@@ -1,6 +1,7 @@
 import Link from '@docusaurus/Link';
 import React from 'react';
 import styles from './styles.module.scss';
+import ConsentIframe from '@site/src/components/ConsentIframe';
 
 export default function CommunityPanel() {
   return (
@@ -50,7 +51,7 @@ export default function CommunityPanel() {
             </span>
 
             <div className={styles.communityForm}>
-              <iframe
+              <ConsentIframe
                 src="https://embeds.beehiiv.com/15b21ebd-decd-433b-ada8-2d405e345f2e?slim=true"
                 data-test-id="beehiiv-embed"
                 frameBorder="0"
@@ -63,7 +64,8 @@ export default function CommunityPanel() {
                   width: '100%',
                   important: false,
                 }}
-              ></iframe>
+                placeholder="Allow preference cookies to show the newsletter signup form"
+              />
             </div>
           </div>
         </div>

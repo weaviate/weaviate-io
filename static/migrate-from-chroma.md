@@ -96,7 +96,7 @@ Dr. Hirak Chhatbar, Co-Founder and CTO. Loti reports 200+ hours saved on databas
 
 > Weaviate stood out as it’s clearly built for production use, not just testing. It was the only solution with an efficient tenant system that scaled to our workload of tens of thousands of segmented indexes.
 
-Aaron Edwards, Founder. DocsBot reports 50K+ tenants stored in a single cluster and 6.1M+ customer questions answered. [Read the DocsBot case study](https://weaviate.io/case-studies/docsbot).
+Aaron Edwards, Founder. DocsBot reports 50K+ tenants stored in a single database and 6.1M+ customer questions answered. [Read the DocsBot case study](https://weaviate.io/case-studies/docsbot).
 
 ## Migration FAQ
 

@@ -2,12 +2,12 @@
 title: "Weaviate"
 description: "Weaviate is an open-source, AI-native vector database for vector, keyword, and hybrid search, filtering, multi-tenancy, and retrieval-augmented generation."
 canonical: https://weaviate.io/
-last-updated: 2026-11-02
+last-updated: 2026-11-30
 ---
 
 # Weaviate
 
-Weaviate is an open-source, AI-native vector database that stores objects and vectors together and supports vector search, keyword search, hybrid search, filtering, multi-tenancy, and retrieval-augmented generation.
+Weaviate is an open-source, AI-native vector database that stores objects, metadata, and vectors side by side and supports vector search, keyword search, hybrid search, filtering, multi-tenancy, and retrieval-augmented generation. For most AI workloads, you can store and search source data and embeddings together without syncing to a separate vector store.
 
 Use Weaviate as the retrieval and data layer for AI applications. Start with Weaviate Cloud for a managed deployment, or run the open-source database yourself when you need infrastructure control or on-premises deployment.
 

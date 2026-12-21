@@ -36,11 +36,11 @@ export default function AboutUsHeader() {
       <div className={styles.bottomBar}>
         <div className={styles.innerBar}>
           <div className={styles.barText}>
-            15,000,000+<br></br>
+            1,000,000,000+<br></br>
             <span>Downloads</span>
           </div>
           <div className={styles.barText}>
-            16,300+<br></br>
+            17,000+<br></br>
             <span>GitHub stars</span>
           </div>
           <div className={styles.barText}>

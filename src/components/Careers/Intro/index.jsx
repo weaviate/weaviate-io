@@ -17,7 +17,7 @@ export default function Intro() {
               learning to organize and search data in a completely new way.
             </p>
             <p>
-              With over 1.6 million downloads, Weaviate continues to grow. We
+              With over 1 billion downloads, Weaviate continues to grow. We
               are looking for ambitious people globally. Join us, so we can
               expand and grow our community of users!
             </p>

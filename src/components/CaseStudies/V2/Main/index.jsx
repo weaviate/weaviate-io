@@ -2,6 +2,7 @@ import Link from '@docusaurus/Link';
 import React from 'react';
 import styles from './styles.module.scss';
 import { LinkButton, ButtonContainer } from '/src/theme/Buttons';
+import ConsentIframe from '@site/src/components/ConsentIframe';
 
 export default function Main() {
   return (
@@ -181,14 +182,15 @@ export default function Main() {
                 <h3>
                   We’d love to give you a live demo of what Weaviate can do
                 </h3>
-                <iframe
+                <ConsentIframe
                   className={styles.embed}
                   src="https://embeds.beehiiv.com/15b21ebd-decd-433b-ada8-2d405e345f2e?slim=true"
                   data-test-id="beehiiv-embed"
                   height="52"
-                  frameborder="0"
+                  frameBorder="0"
                   scrolling="no"
-                ></iframe>
+                  placeholder="Allow preference cookies to show the newsletter signup form"
+                />
                 <div className={styles.subscribe}>
                   <input type="checkbox" id="newsletter" />
                   <label>Sign me up for the weekly newsletter</label>

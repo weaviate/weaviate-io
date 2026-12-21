@@ -10,7 +10,11 @@ description: "Learn how the new Transformation Agent will change the way we mana
 
 ![Introducing the Weaviate Transformation Agent](./img/hero.png)
 
-Following our introduction of the [**`QueryAgent`**](/blog/query-agent) last week, we’re back with yet another one: The **`TransformationAgent`** is now ready in public preview for all [Weaviate Serverless Cloud](/deployment/shared) users (including free Sandbox users)!
+:::caution Outdated
+Published 2025-03-11. The Transformation Agent is being sunset and is not recommended for new workloads. The availability described in this post is from 2025.
+:::
+
+Following our introduction of the [**`QueryAgent`**](/blog/query-agent) last week, we’re back with yet another one: The **`TransformationAgent`** is now ready in public preview for all [Weaviate Shared Cloud](/deployment/shared) users (including free database users)!
 
 When we talk about AI agents, we often discuss them in the context of advanced information retrieval, assistants in our research if you will. But, agentic AI has so much more to offer. What if we could create agents that not only do research for us, but also take actions or complete tasks for us? The Transformation Agent is an example of one of these agentic workflows. Simply put, it’s an agentic database management application which uses natural language instructions and LLMs to transform data in Weaviate collections.
 
@@ -89,7 +93,7 @@ In the accompanying recipe, you can get access to this dataset and write it to a
 
 We can use the `TransformationAgent` to add more properties to this collection such as “topics”, which lists the topics covered in the paper, “french_abstract”, which is a translation of the abstract, and more.
 
-To get started, we need to install the Weaviate Python client. The `TransformationAgent` (as well as the `QueryAgent`) is now ready to preview via the Weaviate Python client, for all Serverless Weaviate Cloud users (including free Sandboxes).
+To get started, we need to install the Weaviate Python client. The `TransformationAgent` (as well as the `QueryAgent`) is now ready to preview via the Weaviate Python client, for all Weaviate Shared Cloud users (including free databases).
 
 ```bash
 pip install weaviate-client[agents]

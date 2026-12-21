@@ -1,4 +1,5 @@
 import React from "react";
+import ConsentIframe from '@site/src/components/ConsentIframe';
 
 const socialLinks = [
   [
@@ -40,13 +41,14 @@ export default function NewsletterPanel() {
           Sign up for our bi-weekly newsletter to stay updated!
         </p>
         <div className="tw-h-[53px] tw-max-w-[380px] tw-overflow-hidden tw-rounded-lg tw-border-[0.5px] tw-border-solid tw-border-[#6E6B91] tw-bg-[#080a0e]">
-          <iframe
+          <ConsentIframe
             className="tw-h-[53px] tw-w-full"
             src={BEEHIIV_EMBED_URL}
             title="Newsletter signup"
             data-test-id="beehiiv-embed"
             frameBorder="0"
             scrolling="no"
+            placeholder="Allow preference cookies to show the newsletter signup form"
           />
         </div>
       </div>

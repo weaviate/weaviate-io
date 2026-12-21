@@ -113,7 +113,7 @@ export default function Study() {
               DocsBot scaled retrieval with Weaviate Cloud to handle massive
               query volume, directly enabling DocsBot’s core business.
             </p>
-            <h3>Scaled to 50,000+ Tenants in a Single Cluster</h3>
+            <h3>Scaled to 50,000+ Tenants in a Single Database</h3>
             <p>
               DocsBot successfully solved its unique multi-tenancy challenge,
               proving Weaviate's ability to handle an extreme number of small,

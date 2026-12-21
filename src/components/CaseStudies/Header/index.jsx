@@ -72,13 +72,12 @@ export default function StudyHeader() {
           <div className={styles.left}>
             <span>Case Study</span>
             <h1>
-              How MetaBuddy Boosted User Engagement by 3x and Cut Trainer
-              Analysis Time by 60% with AI Coaching
+              How Booking.com selected Weaviate as its vector database standard
             </h1>
             <div className={styles.headerBox}>
               <div className={styles.buttons}>
                 <Link
-                  to="/case-studies/metabuddy"
+                  to="/case-studies/booking"
                   className={styles.buttonDark}
                 >
                   Read the case study
@@ -90,7 +89,17 @@ export default function StudyHeader() {
             </div>
           </div>
           <div className={styles.right}>
-            <div className={styles.image}></div>
+            <div
+              className={styles.image}
+              role="img"
+              aria-label="A natural-language search connects to three stays, with the closest match highlighted."
+            >
+              <img
+                className={styles.bookingLogo}
+                src="/img/site/2026/Booking-com_Logo.svg"
+                alt=""
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -101,7 +110,7 @@ export default function StudyHeader() {
           {[...logosBottom, ...logosBottom, ...logosBottom].map((file, i) => (
             <div
               key={`line2-${i}`}
-              className={logoStyles.logo}
+              className={`${logoStyles.logo} ${styles.carouselLogo}`}
               style={{ backgroundImage: `url('/img/site/HP-logos/${file}')` }}
               aria-label={file}
               role="img"

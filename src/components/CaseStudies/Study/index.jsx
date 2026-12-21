@@ -87,7 +87,7 @@ export default function Study() {
               </li>
               <li>
                 <strong>Strong support:</strong> Weaviate has cultivated an
-                engaged, open source community with over 6M downloads and tens
+                engaged, open source community with over 1B downloads and tens
                 of thousands of organizations using the platform. Over 5K
                 developers have direct access to the experts and comprehensive
                 documentation they need to quickly problem solve as they build
@@ -115,7 +115,7 @@ export default function Study() {
           <div className={styles.topSection}>
             <h2>Rapid performance</h2>
             <p>
-              Instabase is able to store 50K+ tenants in the Weaviate cluster
+              Instabase is able to store 50K+ tenants in the Weaviate database
               and query data from specific tenants within milliseconds.
             </p>
             <h2>Scales to unlimited document size</h2>

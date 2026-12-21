@@ -57,7 +57,7 @@ export default function DeveloperExperience() {
                 color: "#DDEBF2",
               }}
             >
-              Spin up a cluster, point it at your data, and go
+              Spin up a database, point it at your data, and go
             </h2>
 
             <p

@@ -57,12 +57,10 @@ export default function Introduction() {
         <div>
           <h3>About the guide</h3>
           <p>
-            Deciding which vector storage technology to use requires
-            understanding more about how LLMs and similar algorithms work as
-            well as what the different capabilities are of vector storage
-            technologies. This guide hopes to walk you through this decision as
-            well as inform you enough to choose the best technology for your
-            application.
+            Choosing a database for AI means considering how it stores and
+            searches your data, metadata, and vectors, and whether they can live
+            in one place. This guide explains the technologies and trade-offs
+            to help you choose the right database for your application.
           </p>
           <br></br>
           <ul>
