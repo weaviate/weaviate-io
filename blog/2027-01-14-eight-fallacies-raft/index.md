@@ -1,5 +1,5 @@
 ---
-title: "Eight fallacies walk into a Raft log: mistakes to avoid in distributed systems"
+title: "Eight fallacies walk aboard a Raft: mistakes to avoid in distributed systems"
 slug: eight-fallacies-raft
 date: 2027-01-14
 authors: [mooga]
@@ -7,7 +7,7 @@ tags: ["engineering", "concepts"]
 image: ./img/hero.png
 ---
 
-# Eight fallacies aboard a Raft: mistakes to avoid in distributed systems
+# Eight fallacies walk aboard a Raft: mistakes to avoid in distributed systems
 
 Weaviate is a distributed vector database. You store your data once, and it spreads across many nodes, so it survives failures and handles a lot of load.
 
