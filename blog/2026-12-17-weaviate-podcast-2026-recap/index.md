@@ -22,6 +22,8 @@ Across 22 episodes, the topics covered in the 2026 season can be broadly abstrac
 - **[AI Experiences](#ai-experiences):** Weaviate user stories on how AI is reshaping commercial insurance and employee experience. How can we continue innovating on the search experience? We explored everything from per-token highlighting with Late Interaction to generative UIs and search systems that learn from their users. This section also explores humans&’s Persimmon model and the new AI experiences it enables, such as group chats with AIs.
 - **[Experiences for AI](#experiences-for-ai):** How does AI use Databases and Search differently from humans?
 
+You can also find a narrated version of this recap on [YouTube](https://youtu.be/AfwdN4dQrdw), [Spotify](https://spotifycreators-web.app.link/e/pvtyA1Ue38b), or [Apple Podcasts](https://podcasts.apple.com/us/podcast/weaviate-podcast-2026-recap/id1680897946?i=1000808679864)!
+
 <!-- truncate -->
 
 ## AI Databases
@@ -230,7 +232,7 @@ The Search section described how late interaction lets an agent see which parts 
 
 ## Conclusion
 
-The 2026 season came down to five themes: AI Databases, Agents, Search, AI Experiences, and Experiences for AI. In AI Databases, we argue that vectors are the primary data AI works with. We also saw databases specialized and even synthesized for a single workload, and agents that keep reorganizing a database between queries. In Agents, Recursive Language Models and Context Language Models handed task decomposition and context management to the model itself, and Scaling Discovery showed that forgetting keeps a long optimization run improving. In Search, late interaction shows tremendous promise for the future of vector search, four episodes followed reranking through its second and third stages, and search agents stepped outside the pipeline altogether. In AI Experiences, RAG reached industries such as commercial insurance and employee experience, the search experience continues to evolve, and user models such as Persimmon made new kinds of AI experiences possible. In Experiences for AI, agents emerged as the main users of databases and search engines, and both will need to be rethought for them.
+The 2026 season came down to five themes: [AI Databases](#ai-databases), [Agents](#agents), [Search](#search), [AI Experiences](#ai-experiences), and [Experiences for AI](#experiences-for-ai). In AI Databases, we argue that vectors are the primary data AI works with. We also saw databases specialized and even synthesized for a single workload, and agents that keep reorganizing a database between queries. In Agents, Recursive Language Models and Context Language Models handed task decomposition and context management to the model itself, and Scaling Discovery showed that forgetting keeps a long optimization run improving. In Search, late interaction shows tremendous promise for the future of vector search, four episodes followed reranking through its second and third stages, and search agents stepped outside the pipeline altogether. In AI Experiences, RAG reached industries such as commercial insurance and employee experience, the search experience continues to evolve, and user models such as Persimmon made new kinds of AI experiences possible. In Experiences for AI, agents emerged as the main users of databases and search engines, and both will need to be rethought for them.
 
 Thank you again to every guest and every listener. See you in 2027! 💚🎙️
 
