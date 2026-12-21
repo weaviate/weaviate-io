@@ -69,7 +69,7 @@ Raft guarantees that every node applies the same changes in the same order. It d
 In Raft, a change is committed, the leader applies it, and every follower applies it soon after. Fine, right? But what if a user creates a collection and, the moment the success response arrives, sends a request that reads or changes it, and that request lands on a follower that hasn't applied it yet? We spent a good part of a year finding the places that were assumed otherwise, which would then trigger an "shard not found" or "class not found" error for a collection that definitely existed. The fix is a simple contract, and how it applies depends on the request:
 
 * **Writes carry a version.** Every schema change has a version: its position in the Raft log (the log index). Requests between nodes carry the version the sender saw, and the receiver waits until it has applied that version. That usually takes tens of milliseconds, and Weaviate does it by default.
-* **Collection definitions come from the leader.** When a node needs a collection's definition to serve a data request, it asks the leader by default (COLLECTION\_RETRIEVAL\_STRATEGY=LeaderOnly). That's the strongly consistent choice, and it isn't free: every such request becomes a round trip to the leader, and the leader can become the bottleneck. If your schema rarely changes, LeaderOnMismatch only asks the leader for version numbers and fetches the full definition when its own copy is out of date, and LocalOnly never asks and accepts being slightly behind. If your code makes frequent automated schema changes and uses them straight away, keep the default. There's no free lunch: pick your poison between strong consistency and a busier leader.
+* **Collection definitions come from the leader.** When a node needs a collection's definition to serve a data request, it asks the leader by default (COLLECTION\_RETRIEVAL\_STRATEGY=LeaderOnly). That round trip can make the leader a bottleneck. If that's a concern, `LeaderOnMismatch` checks the version with the leader and fetches the full definition only if the local copy is stale. LocalOnly skips the round trip but risks using a stale definition.
 * **Schema reads ask the leader too.** Reading the schema through the API goes to the leader by default (GET /v1/schema, with the consistency header defaulting to true). If a slightly stale answer is fine, set it to false and the node answers from its local copy.
 
 Asking the leader is safe. But the leader is one node, which brings us to the next section.
@@ -92,7 +92,7 @@ Raft applies log entries one at a time, in order. For each committed entry, Raft
 
 ### How we mitigated leadership instability
 
-**Relax the heartbeats.** We're not the first to hit this; Consul and Nomad hit it on the same library. The [Consul docs](https://developer.hashicorp.com/consul/docs/reference/architecture/server) say it plainly: "Leadership instability can also be caused by under-provisioned CPU resources." In a [Consul issue](https://github.com/hashicorp/consul/issues/1969) about constant re-elections, a HashiCorp engineer explained that they tuned the default on "a t2.micro out of CPU credits". On the HashiCorp forum, a [Nomad user](https://discuss.hashicorp.com/t/nomad-server-leader-change-per-minute-when-high-workload/23395) watched leadership change every minute or two under a load test while average CPU looked fine. Consul's answer is raft\_multiplier, which scales the heartbeat, election and leader-lease timeouts. Its default is 5, and it recommends 1 only on dedicated, well-provisioned servers.
+We're not the first to hit this. [Consul](https://github.com/hashicorp/consul/issues/1969) and [Nomad](https://discuss.hashicorp.com/t/nomad-server-leader-change-per-minute-when-high-workload/23395) users saw frequent elections under load with the same Raft library. [Consul's answer](https://developer.hashicorp.com/consul/docs/reference/architecture/server) is raft\_multiplier, which scales the heartbeat, election and leader-lease timeouts.
 
 Our Raft doesn't get dedicated servers: it shares every node with the database doing imports and vector indexing. So we borrowed the idea: we added RAFT\_TIMEOUTS\_MULTIPLIER, and since 1.34 it defaults to 5, so heavily loaded clusters get relaxed timeouts out of the box:
 
@@ -114,9 +114,9 @@ The fix: on startup, each node takes the last command in its local log (or its l
 
  ![](./img/image-6.png)
 
-There's a related trap. Raft doesn't care whether an \`Apply\` operation succeeded: once an entry is committed, it moves on. If a follower fails to apply it to storage, only that follower knows, and users only ever see the leader's errors. That's how we met **zombie tenants**: tenants switched off in the schema that came back to life, and empty shards that appeared on nodes that didn’t own them. The cause was  code paths that should only look at a shard created or activated instead.
+There's a related trap. If a follower fails to apply a committed entry to storage, only that follower knows. Even a lookup can leave storage out of sync with the schema.
 
- We closed those paths one by one. Reads served for other nodes never create shards, background jobs and internal lookups no longer wake switched-off tenants, and writes are routed only to the nodes the schema assigns. Every node also exports how far it has applied the log, so a node that falls behind shows up on a dashboard instead of in a support ticket.
+We met **zombie tenants** that came back to life after we'd switched them off, and found empty shards on nodes that didn't own them. Code that should only look up a shard could create or activate it instead. Reads served for other nodes no longer create shards, and background jobs and internal lookups leave switched-off tenants alone.
 
 Snapshots are part of startup too. Once the log passes 8,192 entries (the default; user can change it), Raft compacts it into a snapshot, and a restarting node loads that snapshot first. When RBAC moved into Raft, snapshots kept saving only the schema. Roles lived in the log but not in the snapshot, so once old entries were compacted away, a node rebuilt from a snapshot came back without them. Dev clusters rarely get that far. Anything you put into Raft needs a test for snapshot and restore, not just for \`Apply\`. Snapshot and Restore are two of the three methods of the FSM interface, and they deserve the same respect as Apply.
 
@@ -135,7 +135,7 @@ they are right now.
 
 Our first fix had Weaviate hand Raft a deliberately invalid address for any peer that memberlist didn't know, so it would never dial a stale IP. That caused its own trouble during rollouts, so we removed it once mTLS was in place. Today, mTLS in our cloud's network layer, outside Weaviate, refuses connections between clusters. If you self-host several clusters on a shared network, you need an equivalent control.
 
-You also aren't the only administrator. In another case, someone reconfigured a load balancer, a hard-coded address changed, and the Raft configuration ended up listing members that were no longer reachable. There weren't enough voters to elect a leader. While a quorum still exists, wiping a broken node's Raft data and letting the leader refill it is safe. Without a quorum, recovery is manual. Use static addresses, or a separate network per cluster.
+You also aren't the only administrator. In another case, someone reconfigured a load balancer, a hard-coded address changed, and the Raft configuration ended up listing members that were no longer reachable. There weren't enough voters to elect a leader. Use static addresses, or a separate network per cluster.
 
 An IP address by itself is not an identity.
 
@@ -171,8 +171,6 @@ Raft guarantees that every node agrees on the same changes in the same order. Th
 * For everything new you put in the log, test snapshot and restore, upgrades and downgrades.
 * Treat the leader as a scarce resource, and cache what you can.
 
-Distributed systems are hard and full of unknown unknowns. Raft is a great tool for building them, but it's not a silver bullet: use it wisely, and know its pitfalls and edge cases. Running Weaviate on Raft has been quite a journey, for the team and for me personally, and the learning never stops.
-
-The good news is that the hard lessons are getting easier to learn early. AI is making formal methods such as TLA+ far more practical. Our friends at Antithesis, for example, used AI, TLA+ and their own testing platform to [verify formal models of two Raft implementations](https://antithesis.com/blog/2026/verifying-formal-models/), including HashiCorp's Raft, the library Weaviate uses. They found bugs in both, some of them new. So even the layer underneath us is code written by people, with its own assumptions. Raft's promise holds on paper. Everything between that promise and your disk is yours to test.
+Our friends at Antithesis used AI, TLA+ and their own testing platform to [verify formal models of two Raft implementations](https://antithesis.com/blog/2026/verifying-formal-models/), including HashiCorp's Raft, the library Weaviate uses. They found bugs in both. Raft's promise holds on paper. Everything between that promise and your disk is yours to test.
 
 Test as if every fallacy on Sun's list will come true, because sooner or later each one does. Then build so that when it happens, your users never notice.
