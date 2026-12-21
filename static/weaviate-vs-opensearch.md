@@ -11,11 +11,21 @@ Weaviate is an AI-native database for vector search and application workflows; O
 
 [Start free](https://console.weaviate.io/signup) · [Talk to our team](/contact)
 
-## Weaviate vs OpenSearch at a glance
+## Match the engine to your workload
 
-- **Choose Weaviate** for vector-first applications with hybrid search, model integrations, and database-level multi-tenancy.
-- **Choose OpenSearch** when you need a flexible search and analytics engine, or want vector search alongside existing OpenSearch workloads.
-- **OpenSearch makes sense** if your team already operates it and its search, logging, or analytics capabilities meet your needs.
+**Choose Weaviate if:**
+- Your data changes all day: prices, stock, reviews, user content.
+- Search must stay fast while updates run, not just when idle.
+- New and changed items must be searchable in milliseconds.
+- You load or re-index large datasets often.
+- Write traffic is spiky and can't be throttled or dropped.
+
+**Choose OpenSearch if:**
+- Your data changes rarely, or in scheduled batches.
+- The smallest hardware footprint matters most.
+- A ~10 s delay before updates show up is acceptable.
+- You already run OpenSearch and can tune its settings.
+- Your search latency target is measured on a mostly idle index.
 
 ## Weaviate vs OpenSearch: feature comparison
 
@@ -34,41 +44,33 @@ Weaviate is an AI-native database for vector search and application workflows; O
 
 OpenSearch supports vector and hybrid search; compare setup and operational fit for your workload. See the [OpenSearch vector search](https://docs.opensearch.org/latest/vector-search/) and [hybrid search](https://docs.opensearch.org/latest/vector-search/ai-search/hybrid-search/) documentation, and Weaviate’s [hybrid search](/hybrid-search) and [vector index documentation](https://docs.weaviate.io/weaviate/concepts/vector-index).
 
-## Why teams choose Weaviate over OpenSearch
+## Weaviate vs OpenSearch at 100M vectors, under live updates
 
-### Hybrid search, one query.
+- 0.86 s p99 search while updating.
+- 31–43× faster p99 than OpenSearch while updating.
+- 22× lower P99 latency at 100 threads in Booking.com's ~100M-object test.
+- 0.021 s median update visibility, vs. 10.3 s.
+- 3.7 min to accept 100M objects.
+- 0 failed searches at 6,738 updates/s.
 
-Blend keyword and vector relevance through Weaviate’s hybrid search.
+[Go to Benchmarks](/case-studies/booking)
 
-### Multi-tenancy built in.
+## Why teams move to Weaviate
 
-Isolate customer data with tenant-level database support.
-
-### Model integrations.
-
-Connect vectorizer, reranker, and generative AI integrations to retrieval.
-
-### An AI database.
-
-Build around vectors, structured data, and generative workflows.
-
-### Choose how to run it.
-
-Use Shared or Dedicated Weaviate Cloud, or self-manage with Community, Enterprise or Platform Edition.
-
-### Free to evaluate.
-
-Start with Weaviate Cloud; see current plan limits on [pricing](/pricing).
+- [Hybrid search](/hybrid-search) combines vector and keyword search.
+- Multi-tenancy keeps customer data separate.
+- Run open source under BSD-3, or use fully managed Weaviate Cloud.
+- Replication and role-based access control support production; Weaviate Cloud is audited for SOC 2 Type II.
+- The [Query Agent](/product/query-agent) turns plain-language questions into database operations, with 1,000 free requests a month.
+- A [free cloud database](/pricing) supports 100,000 objects with no credit card.
 
 ## Enterprise teams building with Weaviate
 
 Customer quotes, stats, and the customer logo strip are displayed in the page trust section.
 
-## Evaluate Weaviate alongside OpenSearch
+## How to migrate to Weaviate
 
-1. **Start with one collection or index.** Copy a representative dataset and its metadata.
-2. **Compare search results.** Test the same queries and filters; assess relevance, latency, and cost.
-3. **Move traffic gradually.** Validate writes and reads before shifting more workload.
+Move your data in three steps: start with one collection, compare search results, and move your traffic. The [Migration Service](/migrate) handles schema mapping, data transfer and validation, with minimal downtime.
 
 Start with the [Weaviate data import docs](https://docs.weaviate.io/weaviate/manage-data/import) and [talk with our team](/contact) about your evaluation. Explore [hybrid search](/hybrid-search), [pricing](/pricing), [what is an AI database](/learn/what-is-an-ai-database), and the [Query Agent](/product/query-agent).
 
@@ -98,11 +100,4 @@ Yes. Weaviate combines vector search and BM25F keyword search and lets you confi
 
 Yes. Community Edition is BSD-3-Clause, with no time limits or usage caps. Managed Weaviate Cloud and other editions are also available.
 
-## Related comparisons
-
-- [Weaviate vs pgvector](/compare/weaviate-vs-pgvector)
-- [Migrate from Chroma Cloud](/migrate-from-chroma)
-
-## Talk to our team about your evaluation
-
-Compare Weaviate with your OpenSearch workload, queries, and deployment requirements. [Talk to our team](/contact).
+Explore [Weaviate vs pgvector](/compare/weaviate-vs-pgvector) and [migrating from Chroma Cloud](/migrate-from-chroma).

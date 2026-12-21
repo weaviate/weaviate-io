@@ -11,11 +11,21 @@ pgvector adds vector similarity search to PostgreSQL; Weaviate is a dedicated AI
 
 [Start free](https://console.weaviate.io/signup) · [Talk to our team](/contact)
 
-## Weaviate vs pgvector at a glance
+## Match the engine to your workload
 
-- **Choose Weaviate** when vector search is a core workload and you need database features designed around it.
-- **Choose pgvector** to keep vectors and relational data together in an existing PostgreSQL application.
-- **pgvector makes sense** for many production workloads when PostgreSQL fits your application and benchmarks meet your needs.
+**Choose Weaviate if:**
+- Vector search is the core of your product, not a side feature.
+- You want hybrid search (keywords + meaning) in one query.
+- Your data outgrows a single server and needs to scale out.
+- You serve many tenants, each with isolated data.
+- You want vectorization and RAG built in, not bolted on.
+
+**Choose pgvector if:**
+- You already run Postgres and want vectors next to your data.
+- You need transactions and SQL joins across vectors and tables.
+- Your dataset fits comfortably on one Postgres server.
+- Vector search is one feature among many in your app.
+- Your team prefers SQL and fewer systems to run.
 
 ## Weaviate vs pgvector: feature comparison
 
@@ -35,41 +45,37 @@ pgvector adds vector similarity search to PostgreSQL; Weaviate is a dedicated AI
 
 pgvector supports exact and approximate search, with HNSW and IVFFlat indexes. Its documentation notes HNSW build-time and memory trade-offs. See the [pgvector documentation](https://github.com/pgvector/pgvector) and Weaviate’s [hybrid search](/hybrid-search) and [vector index documentation](https://docs.weaviate.io/weaviate/concepts/vector-index).
 
-## Why teams choose Weaviate over pgvector
+## Built for data that never sits still
 
-### Hybrid search built in.
+Head-to-head tests on real production workloads. Same data, same traffic, and we publish where the other engine wins.
 
-Combine keyword and vector rankings with one search API.
+If your index changes all day, search has to keep up. In our 100M-object benchmark, Weaviate stayed fast, fresh and available while updates ran.
 
-### Designed around vector workloads.
+- 0.86 s p99 search while updating.
+- 31–43× faster p99 under live updates.
+- 22× lower P99 latency at 100 threads in Booking.com's ~100M-object test.
+- 0.021 s median update visibility, vs. 10.3 s.
+- 3.7 min to accept 100M objects.
+- 0 failed searches at 6,738 updates/s.
 
-Store your data and vectors in a database purpose-built for AI applications.
+These benchmark results compare Weaviate with OpenSearch, not pgvector. [Go to Benchmarks](/case-studies/booking).
 
-### Multi-tenancy from day one.
+## Why teams move to Weaviate
 
-Use tenant-level isolation without designing it from scratch.
-
-### Connect model providers.
-
-Add vectorization, reranking, or generative integrations to retrieval.
-
-### Keep Postgres where it fits.
-
-Keep Postgres for transactional workloads. Store your AI data and its vectors in Weaviate, with no sync pipeline.
-
-### Free to evaluate.
-
-Start with Weaviate Cloud; see current plan limits on [pricing](/pricing).
+- [Hybrid search](/hybrid-search) combines vector and keyword search.
+- Multi-tenancy keeps customer data separate.
+- Run open source under BSD-3, or use fully managed Weaviate Cloud.
+- Replication and role-based access control support production; Weaviate Cloud is audited for SOC 2 Type II.
+- The [Query Agent](/product/query-agent) turns plain-language questions into database operations, with 1,000 free requests a month.
+- A [free cloud database](/pricing) supports 100,000 objects with no credit card.
 
 ## Enterprise teams building with Weaviate
 
 Customer quotes, stats, and the customer logo strip are displayed in the page trust section.
 
-## Evaluate Weaviate alongside PostgreSQL
+## How to migrate to Weaviate
 
-1. **Start with one collection or table.** Copy representative records and vectors.
-2. **Compare search results.** Test matching queries, filters, relevance, latency, and resource use.
-3. **Move traffic deliberately.** Keep PostgreSQL for relational workloads and route vector retrieval to Weaviate where it fits.
+Move your data in three steps: start with one collection, compare search results, and move your traffic. The [Migration Service](/migrate) handles schema mapping, data transfer and validation, with minimal downtime.
 
 Start with the [Weaviate data import docs](https://docs.weaviate.io/weaviate/manage-data/import) and [talk with our team](/contact) about your evaluation. Explore [hybrid search](/hybrid-search), [pricing](/pricing), [what is an AI database](/learn/what-is-an-ai-database), and the [Query Agent](/product/query-agent).
 
@@ -99,11 +105,4 @@ It depends on your schema, SQL queries, and application code. Start with a repre
 
 Yes. Community Edition is BSD-3-Clause, with no time limits or usage caps. Managed Weaviate Cloud and other editions are also available.
 
-## Related comparisons
-
-- [Weaviate vs OpenSearch](/compare/weaviate-vs-opensearch)
-- [Migrate from Chroma Cloud](/migrate-from-chroma)
-
-## Talk to our team about your evaluation
-
-Keep PostgreSQL for what it does well and evaluate Weaviate for your vector workload. [Talk to our team](/contact).
+Explore [Weaviate vs OpenSearch](/compare/weaviate-vs-opensearch) and [migrating from Chroma Cloud](/migrate-from-chroma).

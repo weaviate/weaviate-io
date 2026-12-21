@@ -118,12 +118,12 @@ export const useCaseCards = [
   },
 ];
 
-export function UseCaseCard({ card, compact = false, trust = false }) {
+export function UseCaseCard({ card, compact = false, trust = false, compare = false }) {
   return (
     <article
       className={
         trust
-          ? "tw-h-full tw-min-h-[300px] tw-rounded-[1.25rem] tw-bg-[#1A1A1A] tw-p-6"
+          ? `tw-h-full ${compare ? "" : "tw-min-h-[300px]"} tw-rounded-[1.25rem] tw-bg-[#1A1A1A] tw-p-6`
           : "tw-h-full tw-min-h-[420px] tw-rounded-[28px] tw-border tw-border-white/20 tw-bg-[#151515] tw-p-6 md:tw-p-7 lg:tw-min-h-[362px] lg:tw-p-8"
       }
       style={trust ? { border: "0.5px solid #6E6B91" } : undefined}
@@ -243,7 +243,7 @@ export function UseCaseCard({ card, compact = false, trust = false }) {
   );
 }
 
-export default function UseCasesV2() {
+export default function UseCasesV2({ compare = false }) {
   const cards = useCaseCards.map((card) =>
     card.id === "loti"
       ? {
@@ -257,8 +257,8 @@ export default function UseCasesV2() {
   const scrollingCards = [...cards, ...cards];
 
   return (
-    <section className="tw-overflow-hidden tw-bg-[#111111] tw-py-12 md:tw-py-20 lg:tw-py-24">
-      <div className="tw-mx-auto tw-max-w-[1320px] tw-px-6">
+    <section className="tw-overflow-hidden tw-bg-[#111111] tw-py-12 md:tw-py-20 lg:tw-py-24" style={compare ? { padding: "var(--compare-section-padding) 0" } : undefined}>
+      <div className={compare ? "container" : "tw-mx-auto tw-max-w-[1320px] tw-px-6"}>
         <div className="tw-max-w-4xl">
           <p
             className="tw-m-0 tw-mb-4 tw-text-[0.9rem] tw-font-semibold tw-uppercase tw-tracking-[0.12em] md:tw-mb-6 md:tw-text-[1rem]"
@@ -275,6 +275,7 @@ export default function UseCasesV2() {
             style={{
               fontFamily: '"Plus Jakarta Sans", sans-serif',
               color: "#DDEBF2",
+              ...(compare ? { margin: 0 } : {}),
             }}
           >
             Enterprise teams building with Weaviate
@@ -291,16 +292,18 @@ export default function UseCasesV2() {
         </div>
       </div>
 
-      <div className="tw-marquee-wrapper tw-mt-10 md:tw-mt-12">
-        <div className="tw-marquee-track">
-          {scrollingCards.map((card, index) => (
-            <div
-              key={`${card.id}-${index}`}
-              className="tw-marquee-item tw-w-[calc(100vw-48px)] tw-max-w-[666px] tw-shrink-0 md:tw-w-[666px]"
-            >
-              <UseCaseCard card={card} trust />
-            </div>
-          ))}
+      <div>
+        <div className="tw-marquee-wrapper tw-mt-10 md:tw-mt-12" style={compare ? { paddingLeft: 0, paddingRight: 0, marginTop: "2rem" } : undefined}>
+          <div className="tw-marquee-track" style={compare ? { marginLeft: "-80px" } : undefined}>
+            {scrollingCards.map((card, index) => (
+              <div
+                key={`${card.id}-${index}`}
+                className="tw-marquee-item tw-w-[calc(100vw-48px)] tw-max-w-[666px] tw-shrink-0 md:tw-w-[666px]"
+              >
+                <UseCaseCard card={card} trust compare={compare} />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

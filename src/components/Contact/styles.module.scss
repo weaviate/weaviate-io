@@ -298,6 +298,7 @@
   .rightForm :global(.form-columns-2) {
     grid-template-columns: 1fr !important;
   }
+
 }
 
 .supportNotice {
@@ -332,6 +333,25 @@
   &:hover {
     color: #6be38c !important;
   }
+}
+
+.supportIcon {
+  display: inline-block;
+  width: 42px;
+  height: 42px;
+  margin-right: 0.75rem;
+  vertical-align: middle;
+}
+
+.supportLinks {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 3rem;
+  row-gap: 0.75rem;
+}
+
+.supportEmail {
+  color: #ddebf2 !important;
 }
 
 @media screen and (max-width: 700px) {
@@ -376,4 +396,18 @@
     margin-top: 1.5rem;
     gap: 0.75rem;
   }
+}
+
+.compare {
+  padding: var(--compare-section-padding) 0;
+
+  .contactSplit {
+    background: #1a1a1a;
+    box-shadow: none;
+
+    &::before { content: none; }
+  }
+
+  .leftContent h2 { letter-spacing: normal; }
+  .supportNotice h3 { font-size: 1.2rem; letter-spacing: normal; }
 }

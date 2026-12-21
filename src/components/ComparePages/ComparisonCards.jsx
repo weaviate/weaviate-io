@@ -1,47 +1,30 @@
 import React from "react";
 import Link from "@docusaurus/Link";
+import opensearch from "./opensearch";
+import pgvector from "./pgvector";
+import { LogoTile } from "./shared";
+import styles from "./styles.module.scss";
 
-const cards = [
-  {
-    title: "Weaviate vs OpenSearch",
-    description:
-      "Compare an AI-native vector database with a search and analytics engine that also supports vector search.",
-    to: "/compare/weaviate-vs-opensearch",
-  },
-  {
-    title: "Weaviate vs pgvector",
-    description:
-      "Compare a dedicated AI database with PostgreSQL vector search for your application and scaling needs.",
-    to: "/compare/weaviate-vs-pgvector",
-  },
-  {
-    title: "Migrate from Chroma Cloud",
-    description:
-      "Plan a migration, compare search results, and move your application traffic to Weaviate.",
-    to: "/migrate-from-chroma",
-  },
-];
+// TODO: Confirm whether the Chroma migration page should also appear here.
+const competitors = [opensearch, pgvector];
 
-export default function ComparisonCards({ exclude, headingLevel = "h3" }) {
-  const Heading = headingLevel;
+export default function ComparisonCards() {
   return (
-    <div className="tw-grid tw-gap-4 md:tw-grid-cols-2 lg:tw-grid-cols-3">
-      {cards
-        .filter(({ to }) => to !== exclude)
-        .map(({ title, description, to }) => (
-          <Link
-            key={to}
-            to={to}
-            className="tw-group tw-rounded-2xl tw-border tw-border-white/10 tw-bg-[#1a1a1a] tw-p-6 tw-no-underline hover:tw-border-white/30 hover:tw-no-underline"
-          >
-            <Heading className="!tw-mb-4 tw-text-[#DDEBF2] group-hover:tw-text-white">
-              {title}
-            </Heading>
-            <p className="tw-m-0 tw-leading-relaxed tw-text-[#B9C8DE]">
-              {description}
-            </p>
-          </Link>
-        ))}
+    <div className={styles.comparisonCards}>
+      {competitors.map((page) => (
+        <article className={styles.card} key={page.path}>
+          <div className={styles.logoPair} aria-hidden="true">
+            <LogoTile />
+            <svg className={styles.bolt} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M13.5 2 3 14h7l-.5 8L21 10h-7z" />
+            </svg>
+            <LogoTile page={page} />
+          </div>
+          <h3>Weaviate vs {page.competitor}</h3>
+          <p>{page.cardDescription}</p>
+          <Link to={page.path}>Read the comparison →</Link>
+        </article>
+      ))}
     </div>
   );
 }
