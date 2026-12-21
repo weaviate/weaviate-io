@@ -58,6 +58,7 @@ const footerGroups = {
     { label: 'Databricks', to: '/partners/databricks' },
     { label: 'Weaviate Migration Service', to: '/migrate' },
     { label: 'Migrate from Chroma Cloud', to: '/migrate-from-chroma' },
+    { label: 'Compare Weaviate', to: '/compare' },
     { label: 'Weaviate vs OpenSearch', to: '/compare/weaviate-vs-opensearch' },
     { label: 'Weaviate vs pgvector', to: '/compare/weaviate-vs-pgvector' },
     { label: 'Security', to: '/security' },
