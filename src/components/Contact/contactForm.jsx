@@ -5,6 +5,8 @@ import styles from "./styles.module.scss";
 export default function ContactForm({
   title: requestedTitle,
   cloudSupport = false,
+  description,
+  compare = false,
 }) {
   const [title, setTitle] = useState(requestedTitle || "Get in touch with us");
 
@@ -84,65 +86,94 @@ export default function ContactForm({
     }
   `;
 
+      if (compare) {
+        style.innerHTML += `
+    @font-face {
+      font-family: Inter;
+      src: url("/fonts/Inter-Regular.ttf");
+      font-display: swap;
+    }
+    body, label, label span, input, textarea, select, button,
+    .legal-consent-container, .legal-consent-container p, .legal-consent-container span {
+      font-family: Inter, sans-serif !important;
+    }
+    label, label span, .hs-form-field label, .hs-form-field label span,
+    .legal-consent-container, .legal-consent-container p, .legal-consent-container span {
+      font-size: 14px !important;
+      font-weight: 400 !important;
+    }
+    input[type="checkbox"] {
+      appearance: auto !important;
+      color-scheme: dark;
+      accent-color: #43e2c5;
+      width: 18px !important;
+      height: 18px !important;
+      min-height: 0 !important;
+      padding: 0 !important;
+    }
+        `;
+      }
+
       iframeDoc.head.appendChild(style);
     };
 
     return () => {
       document.body.removeChild(script);
     };
-  }, [requestedTitle]);
+  }, [requestedTitle, compare]);
 
   return (
-    <section className={styles.contactBackground} id="contact-sales">
+    <section className={`${styles.contactBackground} ${compare ? styles.compare : ""}`} id="contact-sales">
       <div className="container">
         <div className={styles.contactSplit}>
           <div className={styles.leftContent}>
             <h2>{title}</h2>
             <p>
-              Tell us a little about what you’re building and our team will help
-              you find the right path forward.
+              {description || "Tell us a little about what you’re building and our team will help you find the right path forward."}
             </p>
 
             {cloudSupport ? (
               <>
                 <div className={styles.supportNotice}>
-                  <h3>Weaviate Cloud Support</h3>
+                  <h3>{compare && <img className={styles.supportIcon} src="/img/site/2026/enterprise-cloud.svg" alt="" />}Weaviate Cloud Support</h3>
                   <p>
                     Need technical support, troubleshooting, or account
                     assistance? Get direct help from the Weaviate support team
                     for Cloud users and customers.
                   </p>
-                  <Link
-                    className={styles.supportLink}
-                    to="https://docs.weaviate.io/support"
-                  >
-                    Support Center
-                  </Link>
-                  {" · "}
-                  <a
-                    className={styles.supportLink}
-                    href="mailto:support@weaviate.io"
-                  >
-                    support@weaviate.io
-                  </a>
+                  <div className={compare ? styles.supportLinks : undefined}>
+                    <Link
+                      className={styles.supportLink}
+                      to="https://docs.weaviate.io/support"
+                    >
+                      Support Center{compare && " →"}
+                    </Link>
+                    {!compare && " · "}
+                    <a
+                      className={`${styles.supportLink} ${compare ? styles.supportEmail : ""}`}
+                      href="mailto:support@weaviate.io"
+                    >
+                      support@weaviate.io
+                    </a>
+                  </div>
                 </div>
                 <div className={styles.supportNotice}>
-                  <h3>Developer Support</h3>
+                  <h3>{compare && <img className={styles.supportIcon} src="/img/site/2026/enterprise-support.svg" alt="" />}Developer Support</h3>
                   <p>
-                    Ask technical questions, get help with your database, share
-                    ideas, and connect with other developers and the Weaviate
-                    team.
+                    Ask technical questions, get help with your {compare ? "cluster" : "database"}, share ideas, and connect with other developers and the Weaviate team.
                   </p>
-                  <Link
-                    className={styles.supportLink}
-                    to="https://forum.weaviate.io/"
-                  >
-                    Community Forum
-                  </Link>
-                  {" · "}
-                  <Link className={styles.supportLink} to="/learn">
-                    Learning Center
-                  </Link>
+                  <div className={compare ? styles.supportLinks : undefined}>
+                    <Link
+                      className={styles.supportLink}
+                      to="https://forum.weaviate.io/"
+                    >
+                      Community Forum{compare && " →"}
+                    </Link>
+                    {!compare && " · "}
+                    <Link className={styles.supportLink} to="/learn">
+                      Learning Center{compare && " →"}
+                    </Link>
+                  </div>
                 </div>
               </>
             ) : (

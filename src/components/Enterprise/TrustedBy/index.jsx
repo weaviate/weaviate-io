@@ -35,12 +35,12 @@ function LogoCard({ logo, mobile = false }) {
   );
 }
 
-export default function TrustedBy() {
+export default function TrustedBy({ compare = false }) {
   return (
-    <section className="tw-bg-[#111111] tw-pb-10 tw-pt-2 md:tw-pb-12 md:tw-pt-2">
+    <section className="tw-bg-[#111111] tw-pb-10 tw-pt-2 md:tw-pb-12 md:tw-pt-2" style={compare ? { padding: "var(--compare-section-padding) 0" } : undefined}>
       <div className="tw-mx-auto tw-max-w-7xl tw-px-6">
         {/* mobile / tablet marquee */}
-        <div className="tw-relative tw-mt-6 tw-overflow-hidden lg:tw-hidden">
+        <div className={`tw-relative tw-overflow-hidden lg:tw-hidden ${compare ? "" : "tw-mt-6"}`}>
           <div className="tw-pointer-events-none tw-absolute tw-bottom-0 tw-left-0 tw-top-0 tw-z-10 tw-w-10 tw-bg-[linear-gradient(90deg,#111111_0%,rgba(17,17,17,0)_100%)]" />
           <div className="tw-pointer-events-none tw-absolute tw-bottom-0 tw-right-0 tw-top-0 tw-z-10 tw-w-10 tw-bg-[linear-gradient(270deg,#111111_0%,rgba(17,17,17,0)_100%)]" />
 
@@ -56,7 +56,7 @@ export default function TrustedBy() {
         </div>
 
         {/* desktop marquee */}
-        <div className="tw-relative tw-mt-6 tw-hidden tw-overflow-hidden lg:tw-block">
+        <div className={`tw-relative tw-hidden tw-overflow-hidden lg:tw-block ${compare ? "" : "tw-mt-6"}`}>
           <div className="tw-pointer-events-none tw-absolute tw-bottom-0 tw-left-0 tw-top-0 tw-z-10 tw-w-24 tw-bg-[linear-gradient(90deg,#111111_0%,rgba(17,17,17,0)_100%)]" />
           <div className="tw-pointer-events-none tw-absolute tw-bottom-0 tw-right-0 tw-top-0 tw-z-10 tw-w-24 tw-bg-[linear-gradient(270deg,#111111_0%,rgba(17,17,17,0)_100%)]" />
 
