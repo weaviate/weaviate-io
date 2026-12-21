@@ -7,15 +7,21 @@ tags: ["engineering", "concepts"]
 image: ./img/hero.png
 ---
 
-# Eight fallacies walk into a Raft log: mistakes to avoid in distributed systems
+# Eight fallacies aboard a Raft: mistakes to avoid in distributed systems
 
 Weaviate is a distributed vector database. You store your data once, and it spreads across many nodes, so it survives failures and handles a lot of load.
 
 To do this, nodes **must** agree on the metadata: which collections exist, how many shards each one has, which node owns which shard, and who is in the cluster.
 
-Fortunately, there's a well-established solution to this problem: Raft, a distributed consensus algorithm. Weaviate 1.25 adopted Raft in May 2024 to manage the cluster metadata. It made metadata changes fault tolerant and laid the foundation for a whole host of new features.
+Fortunately, there's a well-established solution to this problem: Raft, a distributed consensus algorithm.
 
-But as it turns out, solving consensus is only the beginning. Since then, we've learned a lot about what it takes to build and operate a distributed database on top of Raft, sometimes the hard way. What could possibly go wrong? Eight things, officially. In the 1990s, engineers at Sun Microsystems wrote down the [fallacies of distributed computing](https://en.wikipedia.org/wiki/Fallacies_of_distributed_computing), the assumptions everyone makes on day one and regrets by day thirty:
+We adopted Raft in May 2024 to manage the cluster metadata. Raft did exactly what we needed it to do: get our nodes to agree on the same changes in the same order. It made metadata changes fault tolerant and made several new features possible.
+
+But as it turns out, solving consensus is only the beginning.
+
+Since then, we've learned a lot about what it takes to build and operate a distributed database on top of Raft, sometimes the hard way.
+
+The lessons we learned maps surprisingly well to the  [fallacies of distributed computing](https://en.wikipedia.org/wiki/Fallacies_of_distributed_computing), mapped by engineers at Sun Microsystems in the 1990s on:
 
 1. The network is reliable.
 2. Latency is zero.
@@ -26,7 +32,7 @@ But as it turns out, solving consensus is only the beginning. Since then, we've 
 7. Transport cost is zero.
 8. The network is homogeneous.
 
-We have stepped on every one of them. Spoiler: Raft kept every promise it made. The trouble was always in how it was used. This post covers our key lessons learned, with a checklist at the end for anyone building on Raft or any other consensus log.
+A key thread was that Raft kept every promise it made. The trouble was always in how it was used. This post covers our key lessons learned, with a checklist at the end for anyone building on Raft or any other consensus log.
 
 ![](./img/image-1.png)
 
@@ -36,7 +42,7 @@ We have stepped on every one of them. Spoiler: Raft kept every promise it made. 
 
 Until 1.25 (May 2024), Weaviate had no leader and no log. Every node kept its own full copy of the schema, and a change worked like a group chat. The node that got the request proposed the change to everyone, waited for every node to reply OK, and then told everyone to apply it. This is a textbook two-phase commit.
 
-It worked on a good day. But note what used to happen with:
+It worked on a good day. On a bad day:
 
 * **Two changes at once?** The second one failed. Only one schema change could be in flight across the whole cluster.
 * **One node down?** Nobody could change anything. Every node had to say yes, and each node remembered every peer it had ever seen. Even a node you removed on purpose blocked schema changes until the others restarted.
@@ -46,11 +52,11 @@ That's two fallacies in one design: it assumed every message arrives, and that t
 
  ![](./img/image-2.png)
 
-In 1.25 we moved the schema onto [HashiCorp's Raft library](https://github.com/hashicorp/raft), the same one behind Consul and Nomad. This meant one leader, one ordered log, and a change only needs a majority. The leader keeps re-sending changes until followers catch up. That alone made schema changes fault tolerant: with three voting nodes, the schema can still change with any one of them down, and with five, with any two down. A node that was down catches up from the log when it comes back, instead of waiting for a restart to repair it. Consensus: solved. (New to Raft? [The Secret Lives of Data](http://thesecretlivesofdata.com/raft/) explains it visually, step by step.)
+In 1.25 we moved the schema onto [HashiCorp's Raft library](https://github.com/hashicorp/raft), the same one behind Consul and Nomad. This meant one leader, one ordered log, and a change only needs a majority. The leader keeps re-sending changes until followers catch up. With three voting nodes, the cluster can still accept schema changes if one goes down. With five, it can tolerate two failures. A node that was down catches up from the log when it comes back, instead of waiting for a restart to repair it. Consensus: solved. (New to Raft? [The Secret Lives of Data](http://thesecretlivesofdata.com/raft/) explains it visually, step by step.)
 
-Raft also became the backbone for much more than the schema. Over time, Raft became the backbone for managing much more of Weaviate's cluster metadata, well beyond the schema. With one log that every node agrees on, each new feature that needs the whole cluster to agree builds on it instead of inventing its own protocol, and gets the same fault tolerance.
+Over time, Raft became the backbone for managing much more of Weaviate's cluster metadata, well beyond the schema. We could build new features on the same log, without designing a separate consensus protocol for each one.
 
-But there's a flip side: every feature built on Raft also inherits whatever mistakes you make around it.
+But there's a flip side: a mistake in how we used Raft could affect all of those features.
 
 ## Consensus is the beginning, not the end
 
@@ -64,9 +70,11 @@ Raft's guarantees still hold. Solving those problems is up to you. Let me tell y
 
 *Fallacy: Latency is zero*
 
-Raft guarantees that every node applies the same changes in the same order. It doesn't guarantee they apply them at the same moment. A change is committed once a majority (a quorum) has it, and each node applies it to its local copy shortly after, usually within tens of milliseconds.
+Raft guarantees that every node applies the same changes in the same order. It doesn't guarantee they apply them at the same moment. A change is committed once a majority (a quorum) has it, and each node applies it to its local copy shortly after, usually within tens of milliseconds. But that means that some may not have caught up for those milliseconds.
 
-In Raft, a change is committed, the leader applies it, and every follower applies it soon after. Fine, right? But what if a user creates a collection and, the moment the success response arrives, sends a request that reads or changes it, and that request lands on a follower that hasn't applied it yet? We spent a good part of a year finding the places that were assumed otherwise, which would then trigger an "shard not found" or "class not found" error for a collection that definitely existed. The fix is a simple contract, and how it applies depends on the request:
+Say you create a collection. If you get a success response, it means the leader has applied the change to itself. But - if your next request lands on a follower that hasn't caught up yet, you could get a "shard not found" or "class not found" error for a collection that definitely exists.
+
+We spent a good part of a year tracking down places where our code assumed every node was already up to date. Here's how we handle each type of request:
 
 * **Writes carry a version.** Every schema change has a version: its position in the Raft log (the log index). Requests between nodes carry the version the sender saw, and the receiver waits until it has applied that version. That usually takes tens of milliseconds, and Weaviate does it by default.
 * **Collection definitions come from the leader.** When a node needs a collection's definition to serve a data request, it asks the leader by default (COLLECTION\_RETRIEVAL\_STRATEGY=LeaderOnly). That round trip can make the leader a bottleneck. If that's a concern, `LeaderOnMismatch` checks the version with the leader and fetches the full definition only if the local copy is stale. LocalOnly skips the round trip but risks using a stale definition.
@@ -76,41 +84,41 @@ Asking the leader is safe. But the leader is one node, which brings us to the ne
 
  ![](./img/image-4.png)
 
-##
-
 ## Workload pressure destabilizes consensus: nodes are suffocating and getting voted out \[HELP\!\]
 
 *Fallacy: Bandwidth is infinite · Transport cost is zero*
 
-Raft applies log entries one at a time, in order. For each committed entry, Raft calls a function we implement, called \`Apply\`, which updates the node's local state. There's also exactly one leader. Both of these design choices have implications for performance., and there's exactly one leader. There are two easy ways to break that.
+Our system has one leader. And on each node, Raft calls our `Apply` method to update local state, one committed log entry at a time. In this arrangement, we found two ways that updates can be stalled:
 
  ![](./img/image-5.png)
 
-**Do something slow inside \`Apply\`.** Anything slow there stalls every change queued behind it. One bug left \`Apply\` waiting forever on a lock. Heartbeats kept flowing, so nobody called an election: schema changes just queued up and never returned. And when the stuck node was replaced, the next leader could hit the same race, because every node applies the same log. A bug in apply never stays on one node. The rule: nothing slow happens inside \`Apply\`. Write a transitional state through Raft, do the heavy work in the background, and then write the final state through the leader.
+**Do something slow inside \`Apply\`.** Anything slow there stalls every change queued behind it. When one bug left \`Apply\` waiting forever on a lock, heartbeats kept flowing, and nobody called an election. So schema changes just queued up and never returned. Even when the stuck node was replaced, the next leader could hit the same race because every node applies the same log.
 
-**Hammer the leader.** Heavy imports, queries, reindexing or any other heavy workload already squeeze CPU, memory and the network. When heartbeats arrive late, followers decide the leader is dead and start an election. In an undersized cluster, that turns into round-robin elections. Add a hot path that asks the leader something on every request, and you've built a single point of failure on purpose. Every one of those questions is a network round trip, and the leader pays for all of them. When our distributed task manager started recording progress through Raft, it capped how often each unit can write instead of writing on every step.
+In other words, nothing slow should happen inside \`Apply\`. Write a transitional state through Raft, do the heavy work in the background, and then write the final state through the leader.
+
+**Hammer the leader.** Heavy imports, queries, reindexing or any other heavy workload already squeeze CPU, memory and the network. When heartbeats arrive late, followers decide the leader is dead and start an election. In an undersized cluster, that turns into round-robin elections.
+
+If every request also needs a round trip to the leader, the leader can quickly become a bottleneck. Every one of those questions is a network round trip, and the leader pays for all of them. When our distributed task manager started recording progress through Raft, it capped how often each unit can write instead of writing on every step.
 
 ### How we mitigated leadership instability
 
 We're not the first to hit this. [Consul](https://github.com/hashicorp/consul/issues/1969) and [Nomad](https://discuss.hashicorp.com/t/nomad-server-leader-change-per-minute-when-high-workload/23395) users saw frequent elections under load with the same Raft library. [Consul's answer](https://developer.hashicorp.com/consul/docs/reference/architecture/server) is raft\_multiplier, which scales the heartbeat, election and leader-lease timeouts.
 
-Our Raft doesn't get dedicated servers: it shares every node with the database doing imports and vector indexing. So we borrowed the idea: we added RAFT\_TIMEOUTS\_MULTIPLIER, and since 1.34 it defaults to 5, so heavily loaded clusters get relaxed timeouts out of the box:
+Our Raft doesn't get dedicated servers: it shares every node with the database doing imports and vector indexing. We borrowed this idea from Consul and introduced `RAFT_TIMEOUTS_MULTIPLIER`. Since Weaviate 1.34, it defaults to 5.
 
 A follower now waits at least 5 seconds without hearing from the leader before calling an election, instead of 1\. The price is that a leader that really died takes a few seconds longer to replace. We'll take a slow, rare failover over a fast, constant one.
-
-Raft's capacity is finite. Treat the leader like a shared database, not a free function call.
 
 ## Replay deletes the wrong collection's files: history repeats itself
 
 *Fallacy: A ninth one, not on Sun's list  (Every command runs exactly once)*
 
-Sun's list stops at eight, but we found a ninth the hard way: don’t assume a command in the Raft logruns only once. It may replay commands when a node starts up.
+Sun's list stops at eight, but we found a ninth the hard way: don’t assume a command in the Raft log runs only once. A node may replay it at startup.
 
 At startup a node rebuilds its state by replaying the Raft log. The schema lives in memory, so rebuilding it from the log is deterministic and always safe. The data lives on disk, and that's where it gets exciting.
 
 Picture this log: create Books, delete Books, create Books again with new data inside. Replay it line by line with side effects, and the old "delete Books" happily wipes the new Books. (We happily caught this one in testing, not in production.)
 
-The fix: on startup, each node takes the last command in its local log (or its latest snapshot) as the point its storage already reflects. It replays everything up to there into memory only, rebuilds storage from that schema, and applies newer entries to disk as usual.
+The fix: on startup, each node takes the last command in its local log (or its latest snapshot) as the last change it assumes has already reached disk. It replays everything up to there into memory only, rebuilds storage from that schema, and applies newer entries to disk as usual.
 
  ![](./img/image-6.png)
 
@@ -118,7 +126,7 @@ There's a related trap. If a follower fails to apply a committed entry to storag
 
 We met **zombie tenants** that came back to life after we'd switched them off, and found empty shards on nodes that didn't own them. Code that should only look up a shard could create or activate it instead. Reads served for other nodes no longer create shards, and background jobs and internal lookups leave switched-off tenants alone.
 
-Snapshots are part of startup too. Once the log passes 8,192 entries (the default; user can change it), Raft compacts it into a snapshot, and a restarting node loads that snapshot first. When RBAC moved into Raft, snapshots kept saving only the schema. Roles lived in the log but not in the snapshot, so once old entries were compacted away, a node rebuilt from a snapshot came back without them. Dev clusters rarely get that far. Anything you put into Raft needs a test for snapshot and restore, not just for \`Apply\`. Snapshot and Restore are two of the three methods of the FSM interface, and they deserve the same respect as Apply.
+Snapshots are part of startup too. Once the log passes 8,192 entries (the default; user can change it), Raft compacts it into a snapshot, and a restarting node loads that snapshot first. When RBAC moved into Raft, snapshots kept saving only the schema. Roles lived in the log but not in the snapshot. Once Raft compacted away the old entries, nodes restored from a snapshot lost those roles. Dev clusters rarely get that far. Anything you put into Raft needs a test for snapshot and restore, not just for \`Apply\`. Test all three methods of the FSM interface: `Apply`, `Snapshot` and `Restore`.
 
 ## Cross-cluster Raft traffic after an IP swap: wrong cluster, right IP \[who are you?\]
 
@@ -127,8 +135,6 @@ Snapshots are part of startup too. Once the log passes 8,192 entries (the defaul
 Take two clusters that share one pool of dynamic IPs. Two nodes from different clusters restart at the same time and swap IPs. Raft knows its peers by address, which is like recognising your friends by the chair they sit in. It cheerfully keeps talking to the old IP, which now belongs to a node in someone else's cluster. Nothing about a TCP connection says "wrong cluster".
 
 ![](./img/image-7.png)
-
-
 
 Weaviate also runs [memberlist](https://github.com/hashicorp/memberlist), a gossip protocol that tracks which nodes are alive and where
 they are right now.
@@ -143,11 +149,11 @@ An IP address by itself is not an identity.
 
 *Fallacy: The network is homogeneous*
 
-During a rolling update your cluster is bilingual. Old and new nodes share one Raft log, and after a downgrade the old version has to read what the new one wrote. So Raft commands can grow but never change. Each one is a protobuf envelope, mostly with a JSON payload inside: adding a field is fine, while removing, renaming or reusing one breaks the rollout.
+During a rolling update your cluster is bilingual. Old and new nodes share one Raft log, and after a downgrade the old version has to read what the new one wrote. Any changes to the command format must still let older nodes read the log. Each one is a protobuf envelope, mostly with a JSON payload inside: adding a field is fine, while removing, renaming or reusing one breaks the rollout.
 
  ![](./img/image-8.png)
 
-Unit tests don't prove much here. The real test is upgrades, downgrades and rolling restarts in our chaos pipeline. If a Raft change passes those, we believe it. Still, backward compatibility is a must, and it's hard: be careful with every change to what goes into the Raft log. In effect, you keep a record of every version's format and what it can read, either in your code or in metadata stored in the log itself. We're planning more work here, so that nodes in a cluster know which versions their peers are running.
+Unit tests don't prove much here. The real test is upgrades, downgrades and rolling restarts in our chaos pipeline. If a Raft change passes those, we believe it. Still, backward compatibility is a must, and it's hard: be careful with every change to what goes into the Raft log. You need to track which command formats each version can read, either in your code or in metadata stored in the log itself. We're planning more work here, so that nodes in a cluster know which versions their peers are running.
 
 ## What one log made possible: everybody on the Raft
 
