@@ -51,11 +51,9 @@ It worked well on a good day. But any of these could cause bad days:
 
 That's two fallacies in one design: it assumed every message arrives, and that the set of nodes never changes.
 
-![Before 1.25, Node A asks Node B and Node C to approve adding a collection; with Node C down, no schema change can proceed for anyone.](./img/before-raft.png)
+![Before 1.25, Node A asks Node B and Node C to agree on adding a collection; with Node C down, no schema change can proceed for anyone.](./img/before-raft.png)
 
-In 1.25 we moved the schema onto [HashiCorp's Raft library](https://github.com/hashicorp/raft), the same one behind Consul and Nomad. This meant one leader, one ordered log, and a change only needs a majority. The leader keeps re-sending changes until followers catch up.
-
-With three voting nodes, the cluster can still accept schema changes if one goes down. With five, it can tolerate two failures. A node that was down catches up from the log when it comes back, instead of waiting for a restart to repair it. Consensus: solved.
+In 1.25 we moved the schema onto [HashiCorp's Raft library](https://github.com/hashicorp/raft), the same one behind Consul and Nomad. Now one leader keeps one ordered log, and a change commits once a majority (quorum) of voting nodes has it. Three voters tolerate one failure, five tolerate two, and a node that was down catches up from the log when it returns. Consensus: solved.
 
 :::tip New to Raft?
 [The Secret Lives of Data](http://thesecretlivesofdata.com/raft/) explains Raft visually, step by step.
@@ -81,16 +79,13 @@ Raft's guarantees still hold. Solving those problems is up to you. Let me tell y
 
 Raft guarantees that every node applies the same changes in the same order. It doesn't guarantee they apply them at the same moment. A change is committed once a majority (a quorum) has it, and each node applies it to its local copy shortly after, usually within tens of milliseconds. During those milliseconds, some followers may still be behind when a request arrives.
 
-Say you create a collection. If you get a success response, it means the leader has applied the change to itself. But if your next request lands on a follower that hasn't caught up yet, you could get a "shard not found" or "class not found" error for a collection that definitely exists.
+Say you create a collection and get a success response. That means a majority of nodes has stored the change and the leader has applied it. But if your next request lands on a follower that hasn't applied it yet, you could get a "class not found" or "shard not found" error for a collection that definitely exists.
 
-We spent a good part of a year tracking down places where our code assumed every node was already up to date. Here's how we handle each type of request:
+We spent a good part of a year tracking down places where our code assumed every node was already up to date.
 
-* **Writes carry a version.** Every schema change has a version: its position in the Raft log (the log index). When one node sends a write to another, it attaches the schema version it used, and the receiving node waits until its log catches up to that version.
+The fix was to wait for the right version. Every schema change has a version, its position in the Raft log. When one node forwards a request to another, it sends the schema version it's working from, and the receiving node waits until it has applied that version before answering.
 
-* **Internal metadata lookups ask the leader.** When a node needs a collection's schema to serve a data request, it asks the leader by default. You can relax this with `COLLECTION_RETRIEVAL_STRATEGY` to check only the version with the leader, or read locally and accept brief staleness.
-* **Schema reads ask the leader too.** Reading the schema through the API goes to the leader by default (`GET /v1/schema`, with the `consistency` header defaulting to `true`). If a slightly stale answer is fine, set it to `false` and the node answers from its local copy.
-
-Asking the leader is safe. But the leader is one node, which brings us to the next section.
+When a node needs the latest schema directly, such as for a schema read or metadata lookup, it can ask the leader instead. Asking the leader is safe. But the leader is one node, which brings us to the next section.
 
 ![Eventual consistency: the leader has schema v42 with "Books" on its way to a follower still on v41; a write carrying v42 makes the follower wait for v42 before writing.](./img/eventual-consistency.png)
 
@@ -108,13 +103,17 @@ Our system has one leader. To integrate with HashiCorp's Raft library, Weaviate 
 
 So, keep `Apply` fast: write a transitional state through Raft, do the heavy work in the background, and then write the final state through the leader.
 
-**Hammer the leader.** Heavy imports, queries, reindexing or any other heavy workload already squeeze CPU, memory and the network. When heartbeats arrive late, followers decide the leader is dead and start an election. In an undersized cluster, that turns into round-robin elections.
+**Hammer the leader.** Imports, queries and reindexing compete with Raft for CPU time, memory and network bandwidth. If a follower goes too long without hearing from the leader, it starts an election. In an undersized cluster, the next leader can run into the same problem.
 
 If every request also needs a round trip to the leader, the leader quickly becomes a bottleneck. The same applies to frequent writes: when our distributed task manager started recording progress through Raft, we capped how often each work unit can write instead of writing on every step.
 
 ### How we mitigated leadership instability
 
-We're not the first to hit this. [Consul](https://github.com/hashicorp/consul/issues/1969) and [Nomad](https://discuss.hashicorp.com/t/nomad-server-leader-change-per-minute-when-high-workload/23395) users saw frequent elections under load with the same Raft library. [Consul's answer](https://developer.hashicorp.com/consul/docs/reference/architecture/server) is `raft_multiplier`, which scales the heartbeat, election and leader-lease timeouts.
+We're not the first to hit this. [Consul](https://github.com/hashicorp/consul/issues/1969) and [Nomad](https://discuss.hashicorp.com/t/nomad-server-leader-change-per-minute-when-high-workload/23395) users saw frequent elections under load with the same Raft library.
+
+How can that happen when average CPU usage looks fine? A burst of activity (e.g. imports) can keep every core too busy send heartbeats. Under memory pressure, Or Go's garbage collector can run more often, leaving even less CPU time for Raft. In summary, a busy leader can look just like a dead one.
+
+The [Consul docs](https://developer.hashicorp.com/consul/docs/reference/architecture/server) warn that too little CPU can cause leadership instability. Consul's `raft_multiplier` scales the heartbeat, election and leader-lease timeouts. It defaults to 5, and Consul recommends 1 only on dedicated servers.
 
 Our Raft doesn't get dedicated servers: it shares every node with the database doing imports and vector indexing. We borrowed this idea from Consul and introduced `RAFT_TIMEOUTS_MULTIPLIER`. Since Weaviate 1.34, it defaults to 5.
 
@@ -135,6 +134,14 @@ Picture this log: create Books, delete Books, create Books again with new data i
 The fix: on startup, each node takes the last command in its local log (or its latest snapshot) as the last change it assumes has already reached disk. It replays everything up to there into memory only, rebuilds storage from that schema, and applies newer entries to disk as usual.
 
 ![Replay with side effects: replaying "#1 create Books", "#2 delete Books", and "#3 create Books (new data)" at startup lets the old delete wipe the new collection on disk unless earlier entries replay into memory only.](./img/replay-side-effects.png)
+
+There's a related trap: Raft keeps the schema in sync, not the storage underneath it. If a follower fails to apply a committed change to its storage, only that follower knows.
+
+Reads can cause the same drift. If `autoTenantActivation` is enabled, Weaviate automatically activates a COLD tenant when a user's request needs it. That's useful for user requests, but some internal lookups could trigger it too.
+
+We met **zombie tenants** that came back to life after we'd switched them off and found empty shards on nodes that didn't own them.
+
+The fix was to separate looking up a shard from creating or activating one. Reads served for other nodes no longer create shards, and background jobs and internal lookups leave COLD tenants alone.
 
 Snapshots are part of startup too. Once the log passes 8,192 entries (the default; user can change it), Raft compacts it into a snapshot, and a restarting node loads that snapshot first.
 
