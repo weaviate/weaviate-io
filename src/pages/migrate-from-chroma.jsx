@@ -80,19 +80,6 @@ const faqs = [
   ],
 ];
 
-const deadlines = [
-  {
-    icon: "deadline-writes",
-    title: "Before December 7, 2026",
-    body: "Redirect writes and verify that new and updated documents reach Weaviate. Chroma Cloud becomes read-only on December 7.",
-  },
-  {
-    icon: "deadline-reads",
-    title: "Before December 22, 2026",
-    body: "Finish exports, validate your collections, and switch application reads before Chroma Cloud stops serving queries.",
-  },
-];
-
 function Tile({ name, className = "" }) {
   return (
     <img
@@ -283,9 +270,10 @@ export default function ChromaMigrationPage() {
         <section className="tw-bg-[#111111] tw-py-12 tw-text-white">
           <div className="container">
             <div>
-              <h2 className="!tw-mb-10">Chroma Cloud deadlines</h2>
+              <h2 className="!tw-mb-10">Chroma Cloud wind-down</h2>
               <p className="!tw-mb-8 tw-text-[#B9C8DE]">
-                See{" "}
+                Chroma Cloud became read-only on December 7, 2026, and was
+                scheduled to stop serving queries on December 22, 2026. See{" "}
                 <a
                   href="https://www.trychroma.com/cloud-wind-down"
                   className="tw-text-[#43E2C5] tw-underline tw-underline-offset-4"
@@ -294,20 +282,17 @@ export default function ChromaMigrationPage() {
                 </a>{" "}
                 for the official dates.
               </p>
-              <div className="tw-grid tw-gap-4 md:tw-grid-cols-2">
-                {deadlines.map(({ icon, title, body }) => (
-                  <div
-                    key={icon}
-                    className="tw-flex tw-items-start tw-gap-4 tw-rounded-2xl tw-border tw-border-white/10 tw-bg-[#1a1a1a] tw-p-6"
-                  >
-                    <Tile name={icon} className="tw-shrink-0" />
-                    <div>
-                      <h3 className="!tw-mb-5">{title}</h3>
-                      <p className="tw-m-0 tw-text-[#B9C8DE]">{body}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
+              <p className="tw-mb-0 tw-text-[#B9C8DE]">
+                You can still migrate a self-hosted Chroma deployment or a local
+                Chroma directory. If you need help planning your move,{" "}
+                <a
+                  href="#contact-team"
+                  className="tw-text-[#43E2C5] tw-underline tw-underline-offset-4"
+                >
+                  talk to our team
+                </a>
+                .
+              </p>
             </div>
           </div>
         </section>

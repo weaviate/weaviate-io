@@ -13,7 +13,6 @@ const CHROMA_IMG = "/img/site/migrate-from-chroma";
 const REPO = "https://github.com/weaviate/to-weaviate";
 const DOCS = `${REPO}#readme`;
 const SOURCES_DOCS = `${REPO}/tree/main/docs/sources`;
-const REQUEST_SOURCE = `${REPO}/issues/new`;
 const WCD_CONSOLE = "https://console.weaviate.cloud/";
 
 const installCommand = "pip install to-weaviate";
@@ -92,7 +91,7 @@ const benefits = [
 const faqs = [
   [
     "Which databases can I migrate from?",
-    "to-weaviate currently migrates from Chroma: Chroma Cloud, distributed and single-node Chroma, or a Chroma directory on disk. To ask for another source, open an issue on GitHub, or talk to our team about your migration.",
+    "You can move to Weaviate from any vector database. Our open-source tool supports Chroma today, and our team can help you plan a move from Pinecone, pgvector, Elasticsearch, OpenSearch and others.",
   ],
   [
     "Do I have to re-embed my data?",
@@ -107,8 +106,8 @@ const faqs = [
     "Run copy again. It continues where the last run stopped, and because each object's UUID comes from its source ID, a rerun writes no duplicates.",
   ],
   [
-    "Can I migrate into a free Weaviate Cloud cluster?",
-    "Yes. Free (sandbox) clusters accept only the hfresh index type, so run inspect with --index hfresh. Your Weaviate server needs version 1.27.0 or later.",
+    "Can I migrate into a free Weaviate Cloud database?",
+    "Yes. Free (sandbox) databases accept only the hfresh index type, so run inspect with --index hfresh. Your Weaviate server needs version 1.27.0 or later.",
   ],
   [
     "Will my existing query code work with Weaviate?",
@@ -194,7 +193,7 @@ function SourceGrid() {
       ))}
       <li>
         <a
-          href={REQUEST_SOURCE}
+          href="#contact-team"
           className="tw-flex tw-aspect-square tw-flex-col tw-items-center tw-justify-center tw-gap-2 tw-rounded-lg tw-border tw-border-dashed tw-border-white/20 tw-p-2 tw-text-center tw-text-xs tw-text-[#B9C8DE] tw-no-underline hover:tw-border-[#43E2C5] hover:tw-text-[#DDEBF2] hover:tw-no-underline"
         >
           <span

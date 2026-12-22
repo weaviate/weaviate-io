@@ -2,7 +2,7 @@
 title: "Migrate from Chroma Cloud to Weaviate"
 description: "Plan a trial migration, verify your search results, and switch your application to Weaviate."
 canonical: https://weaviate.io/migrate-from-chroma
-last-updated: 2026-11-13
+last-updated: 2026-12-22
 ---
 
 # Migrate from Chroma Cloud to Weaviate
@@ -46,17 +46,11 @@ pip install to-weaviate
 2. Check the plan, then copy your records to Weaviate.
 3. Pause source writes, sync changes, and verify the copy before switching your application.
 
-## Chroma Cloud deadlines
+## Chroma Cloud wind-down
 
-See [Chroma's wind-down notice](https://www.trychroma.com/cloud-wind-down) for the official dates.
+Chroma Cloud became read-only on December 7, 2026, and was scheduled to stop serving queries on December 22, 2026. See [Chroma's wind-down notice](https://www.trychroma.com/cloud-wind-down) for the official dates.
 
-### Before December 7, 2026
-
-Redirect writes and verify that new and updated documents reach Weaviate. Chroma Cloud becomes read-only on December 7.
-
-### Before December 22, 2026
-
-Finish exports, validate your collections, and switch application reads before Chroma Cloud stops serving queries.
+You can still migrate a self-hosted Chroma deployment or a local Chroma directory. If you need help planning your move, [talk to our team](https://weaviate.io/migrate-from-chroma#contact-team).
 
 ## Why teams move to Weaviate
 
