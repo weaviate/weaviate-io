@@ -1,0 +1,188 @@
+---
+title: "Introducing weaviate-client-web: run the Weaviate Python client in the browser"
+slug: weaviate-python-web-client
+authors: [tommy,ian,ivan]
+date: 2026-12-17
+tags: ['engineering', 'release', 'Python', 'clients']
+image: ./img/hero.jpeg
+description: "Run the Weaviate Python client in the browser with weaviate-client-web on Pyodide, or try it with nothing to install in the new Weaviate Cloud notebooks."
+faq:
+  - question: "Can I run the Weaviate Python client in a browser?"
+    answer: "Yes. Under Pyodide, the Python runtime for WebAssembly, run micropip.install(\"weaviate-client[grpc-web]\"). This installs weaviate-client-web, which runs the async Python client in browser pages, marimo notebooks and Web Workers. The sync client is not available."
+  - question: "Which Weaviate version does the Python web client need?"
+    answer: "Weaviate 1.38.3 or later. From that version Weaviate serves gRPC-Web on the REST port under /v1/grpc-web, and the web client needs only that one HTTP or HTTPS endpoint."
+  - question: "Does the Python web client work with Weaviate Cloud?"
+    answer: "Yes. Connect with use_async_with_weaviate_cloud and the database's REST endpoint. For your own browser page or notebook, first turn on \"Allow all CORS origins\" for the database in the Weaviate Cloud console. Use an API key that holds only read permissions, because anyone who opens the page can read the key."
+  - question: "What are Weaviate Cloud notebooks?"
+    answer: "Guided Python notebooks in the Weaviate Cloud console. They run in your browser on the Python web client and query your own database. There is nothing to install. Open a database and pick Notebooks in the left sidebar."
+---
+
+![Introducing weaviate-client-web: run the Weaviate Python client in the browser](./img/hero.jpeg)
+
+**`weaviate-client-web` runs the Weaviate Python client in the browser.** You open a [marimo](https://marimo.io/) notebook in the browser to explore your collection, reach for the Weaviate Python client, and hit a wall. The client sends its queries over gRPC through `grpcio`, and `grpcio` has no build for the browser. So you start a local Python server, or a hosted kernel, just to run a query. `weaviate-client-web` removes that step. It runs the async Python client you already use under [Pyodide](https://pyodide.org/), Python compiled to [WebAssembly](https://webassembly.org/), and talks to Weaviate over one HTTPS endpoint.
+
+The first thing we built on it is **Notebooks** in Weaviate Cloud: guided Python notebooks that run in your browser against your own database. They are also the fastest way to try the web client, because there is nothing to install.
+
+:::info In short
+
+- Under Pyodide, install it with `await micropip.install("weaviate-client[grpc-web]")`. The first release is 4.25.1.
+- It has the same API as the async Python client, so your query code carries over.
+- It connects to one HTTP(S) endpoint. There is no gRPC port to configure.
+- It needs Weaviate 1.38.3 or later.
+- In a browser, use an API key with read-only permissions.
+- To try it with no setup, open a database in Weaviate Cloud and click **Notebooks**.
+- Start with the [Python web client docs](https://docs.weaviate.io/weaviate/client-libraries/python/web-client).
+
+:::
+
+## Why the Python client could not run in a browser
+
+The v4 Python client sends queries and batch imports over [gRPC](https://grpc.io/), a binary protocol that runs over HTTP/2. That ties it to `grpcio`, a compiled library with no Pyodide build. And code in a browser cannot open a native gRPC connection anyway.
+
+So a marimo notebook exported to WebAssembly, a Pyodide teaching page or a Web Worker could not use the client. [`@weaviate/web`](/blog/weaviate-web-client) closed the same gap for TypeScript. `weaviate-client-web` closes it for Python.
+
+## How does the Python web client work?
+
+Weaviate 1.38.3 and later serve [gRPC-Web](https://docs.weaviate.io/weaviate/api/grpc#grpc-web) on the REST port, under `/v1/grpc-web`. gRPC-Web is a variant of gRPC that travels in ordinary HTTP requests, so the browser's `fetch` can carry it. It is on by default. Operators can turn it off with the `grpc_web_enabled` runtime setting.
+
+The package keeps the client and swaps the transport underneath:
+
+- It installs a pure-Python `grpc` shim in place of `grpcio`.
+- It sends each request-response gRPC call as a gRPC-Web POST through `pyodide.http.pyfetch`, Pyodide's wrapper around the browser's `fetch`.
+- It sends REST calls through its own `fetch`-based [httpx](https://www.python-httpx.org/) transport.
+
+Under Pyodide, `import weaviate` loads all of this for you.
+
+The regular client uses two ports. The web client uses one.
+
+```mermaid
+flowchart LR
+  P["Python app (CPython)"] -- "REST" --> RP["REST port"]
+  P -- "gRPC" --> GP["gRPC port"]
+  RP --> W["Weaviate"]
+  GP --> W
+  B["Pyodide: browser page, marimo, Web Worker"] -- "REST + /v1/grpc-web" --> H["One HTTPS endpoint"]
+  H --> W
+  style P fill:#ffffff,stroke:#130C49,color:#130C49
+  style B fill:#ffffff,stroke:#130C49,color:#130C49
+  style RP fill:#ffffff,stroke:#B9C8DF,color:#130C49
+  style GP fill:#ffffff,stroke:#B9C8DF,color:#130C49
+  style H fill:#ffffff,stroke:#B9C8DF,color:#130C49
+  style W fill:#ffffff,stroke:#130C49,color:#130C49
+```
+
+## Run the Weaviate Python client in the browser
+
+Run this in any Pyodide environment that allows top-level `await`, such as a marimo notebook in WebAssembly mode. It connects to a local Weaviate on port 8080 and runs a [hybrid search](/blog/hybrid-search-explained) on a `Movies` collection with `title` and `description` properties, a vectorizer and data. Hybrid search blends keyword and vector results into one ranking.
+
+```python
+import micropip
+await micropip.install("weaviate-client[grpc-web]")
+
+import weaviate
+
+client = weaviate.use_async_with_local(port=8080)
+await client.connect()  # runs the gRPC health check over gRPC-Web
+
+movies = client.collections.use("Movies")
+response = await movies.query.hybrid(query="space adventure with a heist", limit=5)
+for movie in response.objects:
+    print(movie.properties["title"], "-", movie.properties["description"])
+
+await client.close()
+```
+
+The `grpc-web` extra only applies under Pyodide, so it installs nothing on regular CPython. `micropip.install("weaviate-client-web")` also works and pins `weaviate-client` to the same version.
+
+To connect to Weaviate Cloud, use the database's REST endpoint and an API key. For your own page or notebook, first turn on browser access for the database. See [CORS](#cors-and-custom-headers) below.
+
+```python
+import weaviate
+from weaviate.classes.init import Auth
+
+client = weaviate.use_async_with_weaviate_cloud(
+    cluster_url=weaviate_url,  # the database's REST endpoint
+    auth_credentials=Auth.api_key(weaviate_read_only_key),
+)
+await client.connect()
+```
+
+## Weaviate Cloud notebooks: try it with nothing to install
+
+The Notebooks in Weaviate Cloud are marimo notebooks running on Pyodide, and they connect through `weaviate-client-web`. To open them, open a database in the [Weaviate Cloud console](https://console.weaviate.cloud/) and click **Notebooks** in the left sidebar.
+
+![The Notebooks page in the Weaviate Cloud console, with cards for each guided notebook](./img/notebooks-list.jpg)
+
+Each notebook teaches one concept on a small sample collection. A **Create** button on each card adds that collection to your database. It took about 15 seconds when we tried it. Code is hidden by default. Use a cell's code toggle to read and edit the Python, and add your own cells.
+
+There are six notebooks:
+
+1. **Search, three ways** (5 min): keyword, vector and hybrid search side by side, with an alpha slider.
+2. **Filter and aggregate** (5 min): `near_text` with property filters, and aggregate queries.
+3. **Your vectors, visualised** (7 min): pulls embeddings out of the database and projects 1024 dimensions down to two.
+4. **Generative search** (7 min): single and grouped prompts, with your own OpenAI, Anthropic or Cohere key.
+5. **Ask the Query Agent** (6 min): plain-language questions, and the searches and aggregations the agent ran to answer them.
+6. **Your database as an MCP tool** (6 min): calls the database's built-in [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server over JSON-RPC, and shows how to connect Claude, Cursor or Codex.
+
+Free databases are limited to one collection. Four notebooks use the `SampleProducts` collection, an outdoor products catalog, and run on a Free database. **Filter and aggregate** and **Your database as an MCP tool** need a Shared database.
+{/* TODO(Ivan): re-check the six titles and times in the console before publishing */}
+
+### Search, three ways
+
+Type "something to keep my hands warm on a winter hike" and the notebook runs it three ways. All three columns put Glacier Glove Ice Bay Neoprene Gloves first. Below that they split. Keyword search ([BM25](https://en.wikipedia.org/wiki/Okapi_BM25)) puts Smartwool hike socks second, because they match the word "hike." Vector search puts toe warmers second, because they match the meaning. Hybrid search blends the two, and alpha sets the weight between them. The notebook starts at 0.5. A chart below then plots each product's rank as alpha moves from 0.0 (keyword only) to 1.0 (vector only).
+
+![The Search, three ways notebook: keyword, vector and hybrid results side by side for the same query](./img/notebook-search-three-ways.jpg)
+
+Further down is a cell to edit. `products` is the async collection object, and the cell awaits the query at the top level. Here it is with its import:
+
+```python
+from weaviate.classes.query import MetadataQuery
+
+results = await products.query.hybrid(
+    query="waterproof boots for a muddy trail",
+    alpha=0.6,
+    limit=3,
+    return_metadata=MetadataQuery(score=True),
+)
+[(obj.properties["name"], round(obj.metadata.score, 3)) for obj in results.objects]
+```
+
+It returns Men's Trail Model 4 Waterproof Hiking Boots at 1.0, then two more results at 0.862 and 0.69. Change the query, move `alpha`, run it again. This is the same code you would write in a browser page of your own.
+
+## What is different in the browser
+
+### Async only, and no streaming batch
+
+Only the async client runs under Pyodide. gRPC-Web has no bidirectional streaming, so `client.batch.stream()` raises at once. Use `collection.data.insert_many()` for bulk inserts, and keep large imports in a backend job. Embedded Weaviate does not run in the browser either.
+
+### One endpoint, and some settings are ignored
+
+The connect helpers send gRPC to the REST endpoint. `use_async_with_custom()` still requires the gRPC arguments. For the gRPC host, port and secure arguments, pass the same values as for HTTP. The client replaces any other values and warns you.
+
+The browser's `fetch` manages connections, so a few settings are accepted and ignored: proxies, connection pool sizing, `GrpcConfig.credentials` and `GrpcConfig.channel_options`.
+
+### CORS and custom headers
+
+Browsers enforce [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS), cross-origin resource sharing. Weaviate's default allow-list already covers model provider key headers such as `X-OpenAI-Api-Key`. Any other custom header fails the browser's check unless the operator lists it in [`CORS_ALLOW_HEADERS`](https://docs.weaviate.io/deploy/configuration/env-vars#CORS_ALLOW_HEADERS). Setting that variable replaces the default list, so include the defaults you still need. A request blocked by CORS looks like a network failure: `TypeError: Failed to fetch`.
+
+The Cloud notebooks need no setup. Your own page or notebook does. Open the database in the Weaviate Cloud console, turn on [Allow all CORS origins](https://docs.weaviate.io/cloud/manage-clusters/default-settings) in the Advanced configuration section, and click Save Configuration. The change takes a few minutes to apply.
+{/* TODO(Ivan): re-check the setting name, section and button label in the console before publishing */}
+
+### Use a read-only API key
+
+:::warning Everything in your browser page or notebook is visible
+Anyone who opens your page or notebook can read the keys it holds, including Weaviate and model provider API keys. Use a key with only the read permissions the app needs. Use [role-based access control (RBAC)](https://docs.weaviate.io/deploy/configuration/authorization) to give the key's user a read-only role. Never ship an admin key to a browser.
+:::
+
+Open a notebook, change a query, then take the code into a page of your own. Tell us how it goes on the [Weaviate forum](https://forum.weaviate.io). If something breaks under Pyodide, open an [issue on the client repo](https://github.com/weaviate/weaviate-python-client/issues) with your Pyodide version and the error.
+
+## Resources
+
+- [Python web client docs](https://docs.weaviate.io/weaviate/client-libraries/python/web-client)
+- [Python client docs](https://docs.weaviate.io/weaviate/client-libraries/python)
+- [`weaviate-client-web` on PyPI](https://pypi.org/project/weaviate-client-web/)
+- [Introducing @weaviate/web](/blog/weaviate-web-client), the TypeScript web client
+
+import WhatsNext from '/_includes/what-next.mdx';
+
+<WhatsNext />
